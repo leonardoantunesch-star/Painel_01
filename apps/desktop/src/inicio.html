@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
 <title>Painel Eder Modas</title>
 <link rel="stylesheet" href="inicio.css">
 </head>
 <body>
+<div class="foto" aria-hidden="true"><img src="foto.webp" alt=""></div>
 <main>
-  <img class="logo" src="logo.svg" alt="Eder Modas for man" width="260">
+  <img class="logo" src="logo.svg" alt="Eder Modas for man" width="240">
   <section id="sem-conexao" hidden aria-labelledby="h-sc">
     <h1 id="h-sc">Não foi possível abrir o painel</h1>
     <p>Confira a internet do computador. Se a internet estiver funcionando, o painel pode estar fora do ar por alguns minutos.</p>
     <div class="acoes"><button id="tentar" type="button">Tentar de novo</button><button id="trocar" type="button" class="linha">Trocar endereço do painel</button></div>
   </section>
   <form id="form" hidden aria-labelledby="h-form" novalidate>
-    <h1 id="h-form">Endereço do painel</h1>
+    <h1 id="h-form">Painel de gestão</h1>
     <p id="explica">Digite o endereço do painel da loja. Ele fica salvo neste computador e só é pedido uma vez.</p>
     <label for="endereco">Endereço</label>
     <input id="endereco" name="endereco" type="url" inputmode="url" autocomplete="url" placeholder="https://painel.edermodas.com.br" required aria-describedby="explica erro">

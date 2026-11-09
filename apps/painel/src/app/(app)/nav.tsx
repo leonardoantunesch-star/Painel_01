@@ -10,7 +10,9 @@ type Item = { href: string; nome: string; ic: string; grupo: string };
 export function Lateral({ itens, marca, nome, papel, children }: { itens: Item[]; marca: React.ReactNode; nome: string; papel: string; children: React.ReactNode }) {
   const p = usePathname();
   const [aberto, setAberto] = useState(false);
-  useEffect(() => { setAberto(false); }, [p]);
+  // Item clicado fica preto na hora, antes de a página nova chegar do servidor.
+  const [indo, setIndo] = useState<string | null>(null);
+  useEffect(() => { setAberto(false); setIndo(null); }, [p]);
   useEffect(() => {
     if (!aberto) return;
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setAberto(false); };
@@ -46,8 +48,10 @@ export function Lateral({ itens, marca, nome, papel, children }: { itens: Item[]
           <div className="grupo" key={g}>
             <p className="grupo-t" id={`g-${k}`}>{g}</p>
             <ul aria-labelledby={`g-${k}`}>{itens.filter((i) => i.grupo === g).map((i) => {
-              const on = i.href === '/' ? p === '/' : p.startsWith(i.href);
-              return <li key={i.href}><Link href={i.href} aria-current={on ? 'page' : undefined}><Icone n={i.ic} />{i.nome}</Link></li>;
+              const aqui = i.href === '/' ? p === '/' : p.startsWith(i.href);
+              const on = indo ? indo === i.href : aqui;
+              return <li key={i.href}><Link href={i.href} aria-current={aqui ? 'page' : undefined} data-on={on ? '' : undefined} data-indo={indo === i.href ? '' : undefined}
+                onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !aqui) setIndo(i.href); }}><Icone n={i.ic} />{i.nome}</Link></li>;
             })}</ul>
           </div>))}
         </nav>

@@ -56,7 +56,7 @@ function abrirPainel() {
 function criarJanela() {
   const b = boundsSalvos();
   janela = new BrowserWindow({
-    ...b, minWidth: 380, minHeight: 600, show: false, title: NOME, backgroundColor: '#F4F4F4',
+    ...b, minWidth: 380, minHeight: 600, show: false, title: NOME, backgroundColor: '#FFFFFF',
     icon: path.join(__dirname, 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, webSecurity: true, spellcheck: true },
   });
