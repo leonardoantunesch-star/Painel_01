@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { loja, catalogo } from '@/lib/dados';
 import { Suspense } from 'react';
 import { BotaoSacola } from '@/components/Sacola';
-import { MenuCelular } from '@/components/MenuCelular';
+import { Cabecalho } from '@/components/Cabecalho';
 import { LogoCompleta, Monograma } from '@/components/Marca';
 
 export const dynamic = 'force-dynamic';
@@ -22,17 +22,12 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR"><body>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
-      {process.env.LOJA_PUBLICADA !== '1' && <p className="aviso-exemplo">Loja em montagem: produtos e preços de exemplo.</p>}
-      <p className="faixa-topo">Compre pelo site e combine a entrega pelo WhatsApp</p>
-      <header className="hd"><div className="hd-in">
-        <Suspense fallback={null}><MenuCelular cats={cats} temOferta={temOferta} /></Suspense>
-        <Link className="logo" href="/" aria-label={`${l.nome}, página inicial`}><LogoCompleta className="logo-g" decorativa /><Monograma className="logo-p" decorativa /></Link>
-        <nav className="nav-d" aria-label="Categorias"><ul>{cats.map((c) => <li key={c}><Link href={`/?c=${encodeURIComponent(c)}#produtos`}>{c}</Link></li>)}{temOferta && <li><Link href="/?c=Ofertas#produtos">Ofertas</Link></li>}</ul></nav>
-        <div className="acoes">
-          <Link className="ico" href="/conta" aria-label="Minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></Link>
-          <BotaoSacola />
-        </div>
-      </div></header>
+      {process.env.LOJA_PUBLICADA !== '1' && <aside className="aviso-exemplo" aria-label="Aviso">Loja em montagem: produtos e preços de exemplo.</aside>}
+      <Suspense fallback={null}><Cabecalho cats={cats} temOferta={temOferta}
+        avisos={['Compre pelo site e combine a entrega pelo WhatsApp', l.cidade ? `Retire na loja em ${l.cidade}` : 'Retire na loja ou receba em casa', '7 dias para desistir da compra feita pelo site']}
+        marca={<><LogoCompleta className="logo-g" decorativa /><Monograma className="logo-p" decorativa /><span className="sr">{l.nome}, página inicial</span></>}
+        marcaMenu={<LogoCompleta className="logo-menu" titulo={l.nome} />}
+        sacola={<BotaoSacola />} /></Suspense>
       <main id="conteudo" tabIndex={-1}>{children}</main>
       <footer className="ft"><div className="wrap">
         <div className="cols">

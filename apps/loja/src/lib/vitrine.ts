@@ -1,8 +1,8 @@
-// Fotos da página inicial, em public/vitrine/ (WebP em 640, 1080 e 1600 px de largura).
+// Fotos da página inicial, em public/vitrine/ (WebP em 640 e 1080 px de largura).
 // Vêm das fotos da própria loja. Para trocar: gere os arquivos com os mesmos nomes ou edite esta lista.
 export type FotoVitrine = { nome: string; alt: string; larguras: number[]; foco?: string; w: number; h: number };
 
-const f = (nome: string, alt: string, opc: Partial<FotoVitrine> = {}): FotoVitrine => ({ nome, alt, larguras: [640, 1080, 1600], w: 1440, h: 1800, ...opc });
+const f = (nome: string, alt: string, opc: Partial<FotoVitrine> = {}): FotoVitrine => ({ nome, alt, larguras: [640, 1080], w: 1080, h: 1350, ...opc });
 
 export const F = {
   marinhoCampo: f('marinho-campo', 'Homem de camiseta azul-marinho com estampa de prancha e bermuda bege, em um gramado ao fim da tarde', { foco: '50% 30%' }),
@@ -16,6 +16,14 @@ export const F = {
   preta: f('preta-circulo', 'Homem de camiseta preta com estampa circular e bermuda jeans destroyed, em um campo'),
   begeLado: f('bege-lado', 'Homem de camiseta bege mescla com estampa de prancha em contorno, em um gramado'),
   claraCorpo: f('clara-corpo', 'Homem de camiseta clara com estampa de prancha e bermuda clara, de corpo inteiro, em um campo'),
+  capaVermelha: f('capa-vermelha', 'Homem de camiseta vermelha com estampa de prancha e calça branca, na porta da Eder Modas'),
+  capaAzul: f('capa-azul', 'Homem de camiseta azul royal e bermuda clara em um gramado ao fim da tarde'),
+  capaCaramelo: f('capa-caramelo', 'Homem de camiseta caramelo com estampa de flechas, dentro da loja'),
+  catCamisetas: f('cat-camisetas', 'Camiseta azul royal com estampa de prancha'),
+  catRegatas: f('cat-regatas', 'Regata amarela usada com bermuda clara'),
+  catPolos: f('cat-polos', 'Camisa polo caramelo'),
+  catMangaLonga: f('cat-manga-longa', 'Blusa de manga longa com gola alta, caramelo'),
+  lojaAreia: f('loja-areia', 'Homem de camiseta bege lisa em frente à vitrine da loja'),
   begePerto: f('bege-perto', 'Detalhe da camiseta bege mescla com estampa de prancha feita de letras, usada com óculos escuros'),
 };
 

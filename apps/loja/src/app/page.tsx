@@ -21,13 +21,18 @@ function Fileira({ id, titulo, texto, ps, novos, verTudo, fundo }: { id: string;
   );
 }
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
-  const { c } = await searchParams;
+export default async function Home({ searchParams }: { searchParams: Promise<{ c?: string; q?: string; todas?: string }> }) {
+  const { c, q, todas } = await searchParams;
   const [ps, vendidos, l] = await Promise.all([catalogo(), maisVendidos(10), loja()]);
   const cats = [...new Set(ps.map((p) => p.categoria))];
-  const filtro = c && (cats.includes(c) || c === 'Ofertas') ? c : null;
-  const lista = filtro === 'Ofertas' ? ps.filter((p) => p.precoPromo) : filtro ? ps.filter((p) => p.categoria === filtro) : ps;
+  const filtro = c && (cats.includes(c) || c === 'Ofertas' || c === 'Novidades') ? c : null;
   const recentes = [...ps].sort((a, b) => b.id - a.id);
+  // Busca: cada palavra precisa aparecer no nome, na categoria ou na cor (sem diferenciar acentos).
+  const sem = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const termos = sem(String(q ?? '').slice(0, 60)).split(/\s+/).filter(Boolean);
+  const busca = termos.length ? termos.join(' ') : null;
+  const lista = busca ? ps.filter((p) => { const t = sem([p.nome, p.categoria, ...p.cores].join(' ')); return termos.every((w) => t.includes(w)); })
+    : filtro === 'Ofertas' ? ps.filter((p) => p.precoPromo) : filtro === 'Novidades' ? recentes.slice(0, 12) : filtro ? ps.filter((p) => p.categoria === filtro) : ps;
   const novos = new Set(recentes.slice(0, 4).map((p) => p.id));
   const porId = new Map(ps.map((p) => [p.id, p]));
   const destaques = [...ps.filter((p) => p.destaque), ...recentes].filter((p, i, a) => a.indexOf(p) === i).slice(0, 10);
@@ -37,22 +42,31 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const temCamiseta = cats.includes('Camisetas');
   const pix = !!process.env.MP_ACCESS_TOKEN;
   const wa = l.whatsapp ? `https://wa.me/55${l.whatsapp.replace(/\D/g, '').replace(/^55/, '')}` : null;
-  const insta = l.instagram ? `https://www.instagram.com/${l.instagram.replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '')}/` : null;
 
   return (
     <>
       <Revelar />
-      <section className="capa2" aria-labelledby="h1">
-        <div className="capa2-txt">
+      <section className="capa3" aria-labelledby="h1">
+        <div className="capa3-fotos">
+          <div className="capa3-cel"><Foto f={F.capaVermelha} sizes="(max-width: 760px) 100vw, 34vw" prioridade /></div>
+          <div className="capa3-cel so-grande"><Foto f={F.capaAzul} sizes="34vw" prioridade /></div>
+          <div className="capa3-cel so-grande"><Foto f={F.capaCaramelo} sizes="34vw" prioridade /></div>
+        </div>
+        <div className="capa3-txt">
           <h1 id="h1">Roupa boa para o seu dia a dia</h1>
-          <p>Camisetas, camisas, calças e bermudas masculinas{l.cidade ? ` da ${l.nome}, em ${l.cidade}` : ''}. Escolha aqui e combine a entrega pelo WhatsApp.</p>
-          <div className="row" style={{ marginTop: 30 }}>
-            <Link className="btn" href="#destaques">Ver as peças</Link>
-            {wa && <a className="btn line" href={wa} target="_blank" rel="noopener">Falar no WhatsApp<span className="sr"> (abre em nova aba)</span></a>}
+          <p>Camisetas, regatas, polos e manga longa{l.cidade ? ` da ${l.nome}, em ${l.cidade}` : ''}. Escolha aqui e combine a entrega pelo WhatsApp.</p>
+          <div className="row">
+            <Link className="btn claro" href="#destaques">Ver as peças</Link>
+            {wa && <a className="btn contorno" href={wa} target="_blank" rel="noopener">Falar no WhatsApp<span className="sr"> (abre em nova aba)</span></a>}
           </div>
         </div>
-        <div className="capa2-foto"><Foto f={F.marinhoCampo} sizes="(max-width: 900px) 100vw, 58vw" prioridade /></div>
       </section>
+
+      <nav className="cats-sec wrap" aria-label="Comprar por categoria">
+        <ul className="cats">{[['Camisetas', F.catCamisetas], ['Regatas', F.catRegatas], ['Polos', F.catPolos], ['Manga longa', F.catMangaLonga]].filter(([k]) => cats.includes(k as string)).map(([k, f]) => (
+          <li key={k as string}><Link href={`/?c=${encodeURIComponent(k as string)}#produtos`}><Foto f={f as FotoVitrine} sizes="(max-width: 760px) 50vw, 25vw" /><span>{k as string}</span></Link></li>
+        ))}</ul>
+      </nav>
 
       <Fileira id="destaques" titulo="Destaques" texto="As peças que acabaram de chegar e as que a gente mais indica." ps={destaques} novos={novos} verTudo="/#produtos" />
 
@@ -71,7 +85,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       </section>
 
       <section className="loja-sec" aria-labelledby="h-loja">
-        <div className="loja-foto" data-revela><Foto f={F.caramelo} sizes="(max-width: 900px) 100vw, 50vw" /></div>
+        <div className="loja-foto" data-revela><Foto f={F.lojaAreia} sizes="(max-width: 900px) 100vw, 50vw" /></div>
         <div className="loja-txt">
           <h2 id="h-loja">A loja que você já conhece, agora também no site</h2>
           <p>Viu uma peça aqui e quer provar antes? Passe na {l.nome}{l.cidade ? ` em ${l.cidade}` : ''} ou chame a gente no WhatsApp para separar o seu tamanho.</p>
@@ -84,17 +98,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
       <Fileira id="mais-vendidos" titulo="Mais vendidos" texto="O que mais saiu nos últimos 90 dias." ps={topo} novos={novos} verTudo="/#produtos" />
 
-      <section className="faixa-fotos" aria-labelledby="h-faixa">
-        <div className="wrap sec-h"><div><h2 id="h-faixa">{insta ? 'Mais fotos no Instagram' : 'Mais da coleção'}</h2></div>{insta && <a className="ver-tudo" href={insta} target="_blank" rel="noopener">Seguir a loja<span className="sr"> no Instagram (abre em nova aba)</span></a>}</div>
-        <ul className="faixa-lista" tabIndex={0} aria-label="Fotos da coleção (role para o lado)">
-          {[F.verdeEstampa, F.begeLado, F.rosaFrente, F.azulLado, F.begePerto, F.verdeVitrine].map((x) => <li key={x.nome} data-revela><Foto f={x} sizes="(max-width: 700px) 60vw, 22vw" /></li>)}
-        </ul>
-      </section>
 
       <section className="wrap sec" id="produtos" aria-labelledby="h-prod">
-        <div className="sec-h"><h2 id="h-prod">{filtro ?? 'Todas as peças'}</h2><p className="small">{lista.length} {lista.length === 1 ? 'peça' : 'peças'}</p></div>
-        {ps.length > 0 && <nav className="chips" aria-label="Filtrar por categoria"><Link href="/#produtos" aria-current={!filtro ? 'page' : undefined}>Todas</Link>{cats.map((k) => <Link key={k} href={`/?c=${encodeURIComponent(k)}#produtos`} aria-current={filtro === k ? 'page' : undefined}>{k}</Link>)}{temOferta && <Link href="/?c=Ofertas#produtos" aria-current={filtro === 'Ofertas' ? 'page' : undefined}>Ofertas</Link>}</nav>}
-        {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : <div className="grid-p">{lista.map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>}
+        <div className="sec-h"><h2 id="h-prod">{busca ? `Busca: ${String(q).slice(0, 60)}` : filtro ?? 'Todas as peças'}</h2><p className="small">{lista.length} {lista.length === 1 ? 'peça' : 'peças'}</p></div>
+        {ps.length > 0 && <nav className="chips" aria-label="Filtrar por categoria"><Link href="/#produtos" aria-current={!filtro && !busca ? 'page' : undefined}>Todas</Link>{cats.map((k) => <Link key={k} href={`/?c=${encodeURIComponent(k)}#produtos`} aria-current={filtro === k ? 'page' : undefined}>{k}</Link>)}{temOferta && <Link href="/?c=Ofertas#produtos" aria-current={filtro === 'Ofertas' ? 'page' : undefined}>Ofertas</Link>}</nav>}
+        {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : lista.length === 0 ? <p className="vazio">Nenhuma peça encontrada. <Link href="/#produtos">Ver todas as peças</Link></p> : <><div className="grid-p">{(filtro || busca || todas ? lista : lista.slice(0, 12)).map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>
+          {!filtro && !busca && !todas && lista.length > 12 && <p className="mais"><Link className="btn line" href="/?todas=1#produtos">Ver todas as {lista.length} peças</Link></p>}</>}
       </section>
 
       <section className="vantagens cinza" aria-labelledby="h-vant">
