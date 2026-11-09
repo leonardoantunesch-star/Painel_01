@@ -1,0 +1,70 @@
+{
+  "name": "@eder/desktop",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Painel de gestão da Eder Modas para Windows",
+  "author": "Nexora",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "instalador": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.9.3",
+    "electron-builder": "26.18.0",
+    "resedit": "3.1.0"
+  },
+  "build": {
+    "appId": "br.com.nexora.edermodas.painel",
+    "productName": "Painel Eder Modas",
+    "copyright": "Eder Modas",
+    "directories": {
+      "output": "instalador",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "src/main.js"
+    },
+    "afterPack": "build/icone-exe.js",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "language": "1046",
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "Painel Eder Modas",
+      "uninstallDisplayName": "Painel Eder Modas",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Painel-Eder-Modas-Instalador-${version}.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false
+    },
+    "publish": null
+  }
+}

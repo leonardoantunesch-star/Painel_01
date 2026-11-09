@@ -1,0 +1,11 @@
+{
+  "name": "eder-modas",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:loja": "npm run dev -w @eder/loja",
+    "dev:painel": "npm run dev -w @eder/painel",
+    "db:push": "npm run push -w @eder/db",
+    "db:seed": "npm run seed -w @eder/db"
+  }
+}

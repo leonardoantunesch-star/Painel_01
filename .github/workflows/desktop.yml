@@ -1,0 +1,27 @@
+# Gera o instalador do programa de desktop (Windows) a cada versão marcada como "desktop-v*",
+# ou pelo botão "Run workflow" em Actions. O instalador fica anexado a um rascunho de release.
+name: Programa de desktop
+on:
+  push:
+    tags: ['desktop-v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run instalador -w @eder/desktop
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          draft: true
+          name: 'Painel Eder Modas ${{ github.ref_name }}'
+          body: 'Baixe o arquivo Painel-Eder-Modas-Instalador e abra no computador da loja.'
+          files: apps/desktop/instalador/*.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: instalador-windows, path: apps/desktop/instalador/*.exe }
