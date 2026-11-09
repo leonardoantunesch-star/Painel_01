@@ -2,7 +2,7 @@
 export default function Carregando() {
   return (
     <div className="carregando" role="status" aria-live="polite">
-      <span className="sr">Carregando a página...</span>
+      <h1 className="sr">Carregando a página...</h1>
       <div className="sk sk-h1" />
       <div className="sk sk-p" />
       <div className="grid g4" style={{ marginTop: 26 }}>{[0, 1, 2, 3].map((i) => <div key={i} className="sk sk-kpi" />)}</div>

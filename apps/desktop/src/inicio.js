@@ -8,8 +8,15 @@ function mostrarForm(trocar) {
   window.ederDesktop.enderecoAtual().then((a) => { if (a && !campo.value) campo.value = a; });
   campo.focus();
 }
-if (q.get('erro') === 'sem-conexao') { sc.hidden = false; document.getElementById('tentar').focus(); }
-else mostrarForm(q.get('erro') === 'trocar');
+if (q.get('erro') === 'sem-conexao') {
+  sc.hidden = false; document.getElementById('tentar').focus();
+  // Tenta de novo sozinho a cada 30 segundos, para voltar quando a internet voltar.
+  setInterval(() => { if (!sc.hidden) window.ederDesktop.tentarDeNovo(); }, 30000);
+} else if (q.get('erro') === 'nao-encontrado') {
+  mostrarForm(true);
+  document.getElementById('h-form').textContent = 'Painel não encontrado';
+  document.getElementById('explica').textContent = 'O painel não está mais nesse endereço. Digite o endereço novo (por exemplo, o que aparece na Vercel).';
+} else mostrarForm(q.get('erro') === 'trocar');
 
 document.getElementById('tentar').addEventListener('click', () => window.ederDesktop.tentarDeNovo());
 document.getElementById('trocar').addEventListener('click', () => mostrarForm(true));

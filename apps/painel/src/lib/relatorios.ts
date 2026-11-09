@@ -4,6 +4,7 @@ import { db, pedidos, lancamentos, contas, mensagens, relatorios, usuarios, conf
 import { and, desc, eq, gte, lt, lte, sql } from 'drizzle-orm';
 import { abc } from './gestao';
 import { LOGO_PATHS, LOGO_VIEWBOX } from './marca-pdf';
+import { cancelarPedidosVencidos } from './pedidos-vencidos';
 
 const CANAL: Record<string, string> = { loja: 'Loja online', whatsapp: 'WhatsApp', balcao: 'Balcão', maquininha: 'Maquininha', marketplace: 'Marketplace' };
 export { CANAL };
@@ -182,6 +183,7 @@ export async function gerarEEnviar(tipo: 'semana' | 'mes', opt: { forcar?: boole
 // Rotina diária (cron da Vercel às 8h): segunda gera a semana; dia 1 gera o mês. Cada um só se estiver ligado.
 export async function rotinaDiaria(ref = hoje()) {
   const c = await configRelatorios(); const feitos: string[] = [];
+  const vencidos = await cancelarPedidosVencidos(); if (vencidos) feitos.push(`pedidos-vencidos:${vencidos}`);
   const dow = new Date(ref + 'T12:00:00Z').getUTCDay();
   if (c.semanal && dow === 1) { const r = await gerarEEnviar('semana', { ref }); feitos.push(`semana:${r.novo ? 'enviado' : 'já existia'}`); }
   if (c.mensal && ref.endsWith('-01')) { const r = await gerarEEnviar('mes', { ref }); feitos.push(`mes:${r.novo ? 'enviado' : 'já existia'}`); }

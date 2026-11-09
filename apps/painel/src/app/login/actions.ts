@@ -19,7 +19,7 @@ export async function entrar(_: unknown, fd: FormData): Promise<{ erro: string; 
   const [u] = await db.select().from(usuarios).where(eq(usuarios.email, email));
   const ok = await bcrypt.compare(senha, u?.senhaHash ?? FALSO);
   if (!u || !ok || !u.ativo) { await registrarFalha(email); return { erro: 'E-mail ou senha incorretos.', email }; }
-  await criarSessao(u.id);
+  await criarSessao(u.id, u.senhaHash);
   redirect(u.trocarSenha ? '/senha' : '/');
 }
 

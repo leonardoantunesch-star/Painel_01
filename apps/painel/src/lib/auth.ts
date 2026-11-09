@@ -16,8 +16,11 @@ export function segredo() {
   return new TextEncoder().encode(s);
 }
 
-export async function criarSessao(id: number) {
-  const token = await new SignJWT({}).setProtectedHeader({ alg: 'HS256' }).setSubject(String(id)).setIssuedAt().setExpirationTime(`${DURACAO_H}h`).sign(segredo());
+// A sessão leva uma "versão" tirada da senha: quando a senha muda, todas as sessões antigas deixam de valer.
+const versao = (senhaHash: string) => createHash('sha256').update(senhaHash).digest('hex').slice(0, 16);
+
+export async function criarSessao(id: number, senhaHash: string) {
+  const token = await new SignJWT({ v: versao(senhaHash) }).setProtectedHeader({ alg: 'HS256' }).setSubject(String(id)).setIssuedAt().setExpirationTime(`${DURACAO_H}h`).sign(segredo());
   (await cookies()).set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: DURACAO_H * 3600 });
 }
 export async function encerrarSessao() { (await cookies()).delete(COOKIE); }
@@ -28,8 +31,10 @@ export async function usuarioAtual() {
   if (!t) return null;
   try {
     const { payload } = await jwtVerify(t, segredo(), { algorithms: ['HS256'] });
-    const [u] = await db.select({ id: usuarios.id, nome: usuarios.nome, email: usuarios.email, papel: usuarios.papel, ativo: usuarios.ativo, trocarSenha: usuarios.trocarSenha }).from(usuarios).where(eq(usuarios.id, Number(payload.sub)));
-    return u && u.ativo ? u : null;
+    const [r] = await db.select({ id: usuarios.id, nome: usuarios.nome, email: usuarios.email, papel: usuarios.papel, ativo: usuarios.ativo, trocarSenha: usuarios.trocarSenha, senhaHash: usuarios.senhaHash }).from(usuarios).where(eq(usuarios.id, Number(payload.sub)));
+    if (!r || !r.ativo || payload.v !== versao(r.senhaHash)) return null;
+    const { senhaHash: _, ...u } = r;
+    return u;
   } catch { return null; }
 }
 
@@ -52,7 +57,16 @@ export const PODE: Record<string, Papel[]> = {
 export async function exigir(area: keyof typeof PODE) {
   const u = await usuarioAtual();
   if (!u) redirect('/login');
+  // Senha provisória (primeiro acesso ou trocada pelo dono): só a tela de trocar senha abre.
+  if (u.trocarSenha) redirect('/senha');
   if (!PODE[area].includes(u.papel)) redirect('/?sem-acesso=1');
+  return u;
+}
+
+// Só para a tela de trocar senha: abre mesmo com a senha provisória.
+export async function exigirMesmoProvisoria() {
+  const u = await usuarioAtual();
+  if (!u) redirect('/login');
   return u;
 }
 

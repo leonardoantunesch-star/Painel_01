@@ -78,6 +78,12 @@ function criarJanela() {
     if (o && destino.origin === o) { janela.webContents.downloadURL(destino.toString()); return { action: 'deny' }; }
     abrirFora(destino); return { action: 'deny' };
   });
+  // Endereço salvo que não existe mais (ex.: projeto apagado na Vercel, "DEPLOYMENT_NOT_FOUND"):
+  // em vez da página de erro em inglês, volta para a tela do endereço com o aviso.
+  janela.webContents.on('did-navigate', (_e, url, codigo) => {
+    const o = painel(); let u; try { u = new URL(url); } catch { return; }
+    if (o && u.origin === o && codigo === 404 && (u.pathname === '/' || u.pathname === '/login')) abrirTelaInicial('nao-encontrado');
+  });
   // Sem internet ou painel fora do ar: mostra a tela inicial com o aviso e o botão de tentar de novo.
   janela.webContents.on('did-fail-load', (_e, codigo, _desc, url, principal) => {
     if (!principal || codigo === -3 || url.startsWith('file:')) return;
