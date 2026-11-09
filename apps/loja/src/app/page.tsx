@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { catalogo, maisVendidos, loja } from '@/lib/dados';
+import { catalogo, loja } from '@/lib/dados';
 import { CardProduto } from '@/components/CardProduto';
 import { Carrossel } from '@/components/Carrossel';
 import { Revelar } from '@/components/Revelar';
@@ -15,7 +15,7 @@ function Fileira({ id, titulo, texto, ps, novos, verTudo, fundo }: { id: string;
   if (!ps.length) return null;
   return (
     <section className={`sec fileira${fundo ? ' cinza' : ''}`} id={id} aria-labelledby={`h-${id}`}>
-      <div className="wrap sec-h"><div><h2 id={`h-${id}`}>{titulo}</h2><p className="sec-txt">{texto}</p></div><Link className="ver-tudo" href={verTudo}>Ver tudo<span className="sr">: {titulo}</span></Link></div>
+      <div className="wrap sec-h"><div><h2 id={`h-${id}`}>{titulo}</h2>{texto && <p className="sec-txt">{texto}</p>}</div><Link className="ver-tudo" href={verTudo}>Ver tudo<span className="sr">: {titulo}</span></Link></div>
       <div className="wrap"><Carrossel titulo={titulo}>{ps.map((p) => <li key={p.id}><CardProduto p={p} novo={novos.has(p.id)} /></li>)}</Carrossel></div>
     </section>
   );
@@ -23,7 +23,7 @@ function Fileira({ id, titulo, texto, ps, novos, verTudo, fundo }: { id: string;
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ c?: string; q?: string; todas?: string }> }) {
   const { c, q, todas } = await searchParams;
-  const [ps, vendidos, l] = await Promise.all([catalogo(), maisVendidos(10), loja()]);
+  const [ps, l] = await Promise.all([catalogo(), loja()]);
   const cats = [...new Set(ps.map((p) => p.categoria))];
   const filtro = c && (cats.includes(c) || c === 'Ofertas' || c === 'Novidades') ? c : null;
   const recentes = [...ps].sort((a, b) => b.id - a.id);
@@ -34,12 +34,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const lista = busca ? ps.filter((p) => { const t = sem([p.nome, p.categoria, ...p.cores].join(' ')); return termos.every((w) => t.includes(w)); })
     : filtro === 'Ofertas' ? ps.filter((p) => p.precoPromo) : filtro === 'Novidades' ? recentes.slice(0, 12) : filtro ? ps.filter((p) => p.categoria === filtro) : ps;
   const novos = new Set(recentes.slice(0, 4).map((p) => p.id));
-  const porId = new Map(ps.map((p) => [p.id, p]));
   const destaques = [...ps.filter((p) => p.destaque), ...recentes].filter((p, i, a) => a.indexOf(p) === i).slice(0, 10);
-  let topo = vendidos.map((id) => porId.get(id)).filter((p): p is Prod => !!p).slice(0, 10);
-  if (topo.length < 4) topo = [...topo, ...recentes.filter((p) => !topo.includes(p))].slice(0, 10);
   const temOferta = ps.some((p) => p.precoPromo);
-  const temCamiseta = cats.includes('Camisetas');
   const pix = !!process.env.MP_ACCESS_TOKEN;
   const wa = l.whatsapp ? `https://wa.me/55${l.whatsapp.replace(/\D/g, '').replace(/^55/, '')}` : null;
 
@@ -68,21 +64,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         ))}</ul>
       </nav>
 
-      <Fileira id="destaques" titulo="Destaques" texto="As peças que acabaram de chegar e as que a gente mais indica." ps={destaques} novos={novos} verTudo="/#produtos" />
+      <Fileira id="destaques" titulo="Destaques" texto="" ps={destaques} novos={novos} verTudo="/#produtos" />
 
-      <section className="mosaico-sec cinza" aria-labelledby="h-mosaico">
-        <div className="wrap mosaico">
-          <div className="mos-txt" data-revela>
-            <h2 id="h-mosaico">Camisetas que vão do campo à cidade</h2>
-            <p>Cores lisas e estampas discretas, que combinam com bermuda, jeans ou calça clara.</p>
-            <Link className="btn" href={temCamiseta ? '/?c=Camisetas#produtos' : '/#produtos'}>{temCamiseta ? 'Ver camisetas' : 'Ver as peças'}</Link>
-          </div>
-          <figure className="m1" data-revela><Foto f={F.azulFrente} sizes="(max-width: 900px) 100vw, 38vw" /></figure>
-          <figure className="m2" data-revela><Foto f={F.rosaLado} sizes="(max-width: 900px) 50vw, 26vw" /></figure>
-          <figure className="m3" data-revela><Foto f={F.preta} sizes="(max-width: 900px) 50vw, 26vw" /></figure>
-          <figure className="m4" data-revela><Foto f={F.claraCorpo} sizes="(max-width: 900px) 100vw, 30vw" /></figure>
-        </div>
-      </section>
 
       <section className="loja-sec" aria-labelledby="h-loja">
         <div className="loja-foto" data-revela><Foto f={F.lojaAreia} sizes="(max-width: 900px) 100vw, 50vw" /></div>
@@ -92,11 +75,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <div className="row" style={{ marginTop: 28 }}>
             {wa ? <a className="btn claro" href={wa} target="_blank" rel="noopener">Separar meu tamanho<span className="sr"> no WhatsApp (abre em nova aba)</span></a> : <Link className="btn claro" href="/#produtos">Ver as peças</Link>}
           </div>
-          <figure className="loja-mini" data-revela><Foto f={F.verdeVitrine} sizes="(max-width: 900px) 40vw, 16vw" /></figure>
         </div>
       </section>
 
-      <Fileira id="mais-vendidos" titulo="Mais vendidos" texto="O que mais saiu nos últimos 90 dias." ps={topo} novos={novos} verTudo="/#produtos" />
 
 
       <section className="wrap sec" id="produtos" aria-labelledby="h-prod">
@@ -106,13 +87,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           {!filtro && !busca && !todas && lista.length > 12 && <p className="mais"><Link className="btn line" href="/?todas=1#produtos">Ver todas as {lista.length} peças</Link></p>}</>}
       </section>
 
-      <section className="vantagens cinza" aria-labelledby="h-vant">
-        <div className="wrap vant-grid">
-          <h2 id="h-vant">Comprar aqui é simples</h2>
-          <div className="vant v1"><strong>{pix ? 'Pague com Pix ou pelo WhatsApp' : 'O pagamento a gente combina com você'}</strong><span>{pix ? 'O Pix confirma na hora. Se preferir, fechamos tudo pelo WhatsApp.' : 'Depois do pedido, a equipe chama você no WhatsApp para fechar o pagamento.'}</span></div>
-          <div className="vant v2"><strong>Retire na loja ou receba em casa</strong><span>Você escolhe na hora de finalizar.</span></div>
-          <div className="vant v3"><strong>7 dias para desistir</strong><span>Comprou pelo site e não gostou? Você pode desistir em até 7 dias depois de receber. <Link href="/trocas">Como funcionam as trocas</Link></span></div>
-        </div>
+      <section className="vantagens" aria-labelledby="h-vant">
+        <h2 id="h-vant" className="sr">Como comprar</h2>
+        <ul className="wrap vant-faixa">
+          <li><strong>{pix ? 'Pix ou WhatsApp' : 'Pagamento combinado'}</strong><span>{pix ? 'O Pix confirma na hora.' : 'A equipe chama você no WhatsApp.'}</span></li>
+          <li><strong>Retire ou receba</strong><span>Você escolhe ao finalizar.</span></li>
+          <li><strong>7 dias para desistir</strong><span><Link href="/trocas">Trocas e devoluções</Link></span></li>
+        </ul>
       </section>
     </>
   );
