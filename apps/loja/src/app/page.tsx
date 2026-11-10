@@ -50,17 +50,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         </div>
         <div className="capa3-txt">
           <h1 id="h1">Roupa boa para o seu dia a dia</h1>
-          <p>Camisetas, regatas, polos e manga longa{l.cidade ? ` da ${l.nome}, em ${l.cidade}` : ''}. Escolha aqui e combine a entrega pelo WhatsApp.</p>
-          <div className="row">
-            <Link className="btn claro" href="#destaques">Ver as peças</Link>
-            {wa && <a className="btn contorno" href={wa} target="_blank" rel="noopener">Falar no WhatsApp<span className="sr"> (abre em nova aba)</span></a>}
+          <p>Camisetas, regatas, manga longa e moletons{l.cidade ? ` da ${l.nome}, em ${l.cidade}` : ''}. Escolha aqui e combine a entrega pelo WhatsApp.</p>
+          <div className="capa3-links">
+            <Link href="/?c=Novidades#produtos">Ver novidades</Link>
+            <Link href="/?c=Camisetas#produtos">Comprar camisetas</Link>
           </div>
         </div>
       </section>
 
       <nav className="cats-sec wrap" aria-label="Comprar por categoria">
-        <ul className="cats">{[['Camisetas', F.catCamisetas], ['Regatas', F.catRegatas], ['Polos', F.catPolos], ['Manga longa', F.catMangaLonga]].filter(([k]) => cats.includes(k as string)).map(([k, f]) => (
-          <li key={k as string}><Link href={`/?c=${encodeURIComponent(k as string)}#produtos`}><Foto f={f as FotoVitrine} sizes="(max-width: 760px) 50vw, 25vw" /><span>{k as string}</span></Link></li>
+        <ul className="cats">{[['Camisetas', F.catCamisetas], ['Regatas', F.catRegatas], ['Manga longa', F.catMangaLonga], ['Moletons', F.catMoletons]].filter(([k]) => cats.includes(k as string)).map(([k, f]) => (
+          <li key={k as string}><Link href={`/?c=${encodeURIComponent(k as string)}#produtos`}><span className="cat-img"><Foto f={f as FotoVitrine} sizes="(max-width: 760px) 50vw, 25vw" /></span><span className="cat-nome">{k as string}</span></Link></li>
         ))}</ul>
       </nav>
 

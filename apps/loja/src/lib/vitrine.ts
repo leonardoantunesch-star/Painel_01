@@ -21,7 +21,7 @@ export const F = {
   capaCaramelo: f('capa-caramelo', 'Homem de camiseta caramelo com estampa de flechas, dentro da loja'),
   catCamisetas: f('cat-camisetas', 'Camiseta azul royal com estampa de prancha'),
   catRegatas: f('cat-regatas', 'Regata amarela usada com bermuda clara'),
-  catPolos: f('cat-polos', 'Camisa polo caramelo'),
+  catMoletons: f('cat-moletons', 'Jaqueta de moletom com capuz, off-white'),
   catMangaLonga: f('cat-manga-longa', 'Blusa de manga longa com gola alta, caramelo'),
   lojaAreia: f('loja-areia', 'Homem de camiseta bege lisa em frente à vitrine da loja'),
   begePerto: f('bege-perto', 'Detalhe da camiseta bege mescla com estampa de prancha feita de letras, usada com óculos escuros'),
