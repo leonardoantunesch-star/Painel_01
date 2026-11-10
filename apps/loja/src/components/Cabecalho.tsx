@@ -14,9 +14,11 @@ export function Cabecalho({ cats, temOferta, avisos, marca, marcaMenu, sacola }:
   const [termo, setTermo] = useState(qs.get('q') ?? '');
   const [aviso, setAviso] = useState(0);
   const botaoMenu = useRef<HTMLButtonElement>(null);
+  const painel = useRef<HTMLDivElement>(null);
   const cat = qs.get('c');
   const qsTxt = qs.toString();
   useEffect(() => { setMenu(false); setBusca(false); }, [path, qsTxt]);
+  useEffect(() => { setTermo(qs.get('q') ?? ''); }, [qsTxt]);
   // Avisos trocam sozinhos (como na Heel); com "menos movimento" ligado no aparelho, fica parado no primeiro.
   useEffect(() => {
     if (avisos.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -25,7 +27,16 @@ export function Cabecalho({ cats, temOferta, avisos, marca, marcaMenu, sacola }:
   }, [avisos.length]);
   useEffect(() => {
     if (!menu) return;
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenu(false); botaoMenu.current?.focus(); } };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMenu(false); botaoMenu.current?.focus(); }
+      if (e.key === 'Tab') {
+        const itens = painel.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])');
+        if (!itens?.length) return;
+        const primeiro = itens[0], ultimo = itens[itens.length - 1];
+        if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+      }
+    };
     document.addEventListener('keydown', esc); document.body.classList.add('travado');
     return () => { document.removeEventListener('keydown', esc); document.body.classList.remove('travado'); };
   }, [menu]);
@@ -66,9 +77,9 @@ export function Cabecalho({ cats, temOferta, avisos, marca, marcaMenu, sacola }:
       )}
       {menu && (
         <div className="gaveta" role="dialog" aria-modal="true" aria-label="Menu">
-          <button type="button" className="gaveta-fundo" aria-label="Fechar menu" tabIndex={-1} onClick={() => setMenu(false)} />
-          <div className="gaveta-painel" id="gaveta-menu">
-            <div className="gaveta-topo">{marcaMenu}<button type="button" className="hd-ico" onClick={() => setMenu(false)} autoFocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg><span className="sr">Fechar menu</span></button></div>
+          <button type="button" className="gaveta-fundo" aria-label="Fechar menu" tabIndex={-1} onClick={() => { setMenu(false); botaoMenu.current?.focus(); }} />
+          <div ref={painel} className="gaveta-painel" id="gaveta-menu">
+            <div className="gaveta-topo">{marcaMenu}<button type="button" className="hd-ico" onClick={() => { setMenu(false); botaoMenu.current?.focus(); }} autoFocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg><span className="sr">Fechar menu</span></button></div>
             <nav aria-label="Menu do celular"><ul>
               <li><Link href="/?todas=1" onClick={() => setMenu(false)}>Todas as peças</Link></li>
               {links.map((l) => <li key={l.href}><Link href={l.href} aria-current={l.ativo ? 'page' : undefined} onClick={() => setMenu(false)}>{l.nome}</Link></li>)}

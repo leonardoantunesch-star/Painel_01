@@ -1,0 +1,261 @@
+--- a/apps/loja/src/app/globals.css
++++ b/apps/loja/src/app/globals.css
+@@ -57,23 +57,7 @@
+ /* Página inicial */
+ .cinza { background: var(--bg-2); }
+ .sec-txt { color: var(--ink-2); margin-top: 8px; font-size: 16px; }
+-/* Abertura: três fotos da loja lado a lado, com o título por cima, sobre um véu escuro embaixo. */
+-.capa3 { position: relative; background: var(--preto); color: #fff; }
+-.capa3-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: min(78svh, 760px); min-height: 460px; }
+-.capa3-cel { overflow: hidden; min-width: 0; }
+-.capa3-fotos img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; animation: capa-zoom 1.2s cubic-bezier(.16, 1, .3, 1) both; }
+-.capa3-cel:nth-child(2) img { animation-delay: .08s; } .capa3-cel:nth-child(3) img { animation-delay: .16s; }
+-@keyframes capa-zoom { from { transform: scale(1.06); } to { transform: none; } }
+ .mais { margin-top: 28px; text-align: center; }
+-.capa3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .25) 45%, rgba(0, 0, 0, 0) 70%); pointer-events: none; }
+-.capa3-txt { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; width: min(var(--wrap), calc(100% - 32px)); margin: 0 auto; padding-bottom: clamp(32px, 6vh, 64px); }
+-.capa3-txt { text-align: center; }
+-.capa3-txt h1 { font-size: clamp(30px, 4.2vw, 60px); line-height: 1.05; max-width: none; font-weight: 600; letter-spacing: .04em; }
+-.capa3-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 36px; }
+-.capa3-links a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid #fff; }
+-.capa3-links a:hover { opacity: .8; }
+-.capa3-txt p { color: #E6E6E6; font-size: clamp(15px, 1.2vw, 18px); max-width: 34em; margin: 12px auto 18px; }
+-@media (max-width: 760px) { .capa3-fotos { grid-template-columns: 1fr; height: 82svh; min-height: 520px; } .capa3-fotos .so-grande { display: none; } .capa3-txt h1 { font-size: clamp(28px, 8vw, 38px); } }
+ 
+ /* Comprar por categoria: quatro fotos com o nome embaixo */
+ .cats-sec { padding-top: clamp(28px, 4vw, 48px); }
+@@ -246,3 +230,94 @@
+ .sec.lista { padding-top: clamp(28px, 4vw, 48px); min-height: 50vh; }
+ .titulo-lista { font-size: clamp(24px, 2.6vw, 36px); letter-spacing: .04em; }
+ .vazio-bloco { display: grid; gap: 18px; justify-items: start; padding: 8px 0 40px; }
++
++/* Eder Modas: composição editorial com as fotografias e marcas originais. */
++:root { --wrap: 1360px; --bg-2: #f4f3f0; --line: #e2e0dc; }
++.wrap { width: min(var(--wrap), calc(100% - clamp(32px, 7vw, 112px))); }
++.hd-bar { min-height: 88px; }
++.nav-d { padding-bottom: 10px; }
++.nav-d a { font-size: 11px; font-weight: 650; letter-spacing: .1em; }
++.faixa-topo p { font-size: 10px; font-weight: 500; letter-spacing: .12em; }
++.hd-busca input[type=search] { min-width: 0; width: 100%; font: inherit; border: 1px solid var(--line); padding: 12px 16px; border-radius: 0; background: #fff; }
++.eyebrow { display: block; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 20px; }
++.editorial { display: grid; grid-template-columns: 46% 54%; background: #edeae4; }
++.editorial-copy { padding: clamp(36px, 6vw, 100px) clamp(24px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
++.editorial h1 { font-size: clamp(42px, 5.7vw, 86px); font-weight: 750; line-height: .99; letter-spacing: -.065em; text-transform: none; }
++.editorial-copy p { max-width: 33ch; margin-top: 28px; color: #494641; font-size: 15px; line-height: 1.8; }
++.editorial-actions { display: grid; justify-items: start; gap: 12px; margin-top: 32px; }
++.editorial .btn { min-height: 54px; gap: 28px; padding: 0 24px; font-size: 11px; letter-spacing: .07em; }
++.editorial-link { min-height: 44px; display: inline-flex; gap: 28px; align-items: center; font-size: 12px; text-decoration: underline; text-underline-offset: 6px; }
++.editorial-note { margin-top: 50px; font-size: 10px; letter-spacing: .08em; color: #5e5a53; }
++.editorial-photo { position: relative; min-width: 0; height: clamp(540px, 49vw, 760px); overflow: hidden; }
++.editorial-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
++.photo-caption { position: absolute; bottom: 24px; right: 24px; padding: 8px 12px; background: #111b; color: #fff; font-size: 9px; letter-spacing: .18em; }
++.service-strip { border-bottom: 1px solid var(--line); }
++.service-strip .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; }
++.service-strip span { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
++.service-strip span::before { content: '+'; margin-right: 12px; color: #777; }
++.cats-sec { padding-top: clamp(48px, 6vw, 88px); padding-bottom: 24px; }
++.sec { padding: clamp(48px, 6vw, 88px) 0; }
++.sec-h { margin-bottom: 30px; }
++.sec-h .eyebrow { margin-bottom: 12px; color: var(--ink-3); }
++.sec-h h2 { font-size: clamp(24px, 2.5vw, 36px); text-transform: none; letter-spacing: -.04em; }
++.sec-txt { font-size: 14px; }
++.ver-tudo { font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
++.cats { gap: 20px; }
++.cat-img { aspect-ratio: 3/4; }
++.cat-nome { text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; letter-spacing: .08em; min-height: 32px; }
++.cat-nome span { font-size: 19px; font-weight: 400; }
++.grid-p { gap: 40px 20px; }
++.card-p { gap: 16px; }
++.card-p .txt { gap: 6px; }
++.card-p .cat { font-size: 9px; font-weight: 500; letter-spacing: .1em; }
++.card-p h3 { font-size: 14px; }
++.card-p .preco { font-size: 14px; font-weight: 650; }
++.selos { z-index: 1; }
++.selo { font-size: 9px; padding: 6px 9px; letter-spacing: .08em; }
++.loja-sec { margin-top: 24px; background: #1e211f; color: #fff; }
++.loja-foto { min-height: 540px; }
++.loja-txt h2 { font-size: clamp(34px, 3.4vw, 50px); text-transform: none; letter-spacing: -.045em; line-height: 1.12; }
++.loja-txt p { color: #d4d6d1; font-size: 15px; line-height: 1.85; }
++.loja-txt .eyebrow { color: #c8cdc3; }
++.loja-txt .btn.claro { background: #fff; color: #111; border-color: #fff; }
++.loja-txt .btn.claro:hover { background: #e8e5df; }
++.breadcrumb { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-3); margin-bottom: 32px; }
++.breadcrumb span:last-child { overflow-wrap: anywhere; }
++.titulo-lista { font-size: clamp(28px, 4vw, 52px); text-transform: none; letter-spacing: -.04em; overflow-wrap: anywhere; }
++.chips { gap: 0 24px; }
++.chips a { font-size: 11px; min-height: 48px; }
++.vantagens { padding: 38px 0; background: #f4f3f0; }
++.vant-faixa li + li { border-left: 1px solid #d6d3cd; padding-left: 28px; }
++.vant-faixa strong { font-size: 11px; }
++.vant-faixa span { font-size: 12px; }
++.ft { padding-top: 64px; }
++.ft .cols { gap: 48px; }
++.ft a { text-decoration: none; font-size: 13px; }
++.ft a:hover { text-decoration: underline; text-underline-offset: 4px; }
++@media (max-width: 1080px) { .hd-bar { min-height: 72px; } .editorial-copy { padding: 36px 28px; } .editorial h1 { font-size: clamp(40px, 5.8vw, 64px); } }
++@media (max-width: 760px) {
++  .editorial { grid-template-columns: 1fr; }
++  .editorial-copy { padding: 36px 24px 32px; }
++  .editorial h1 { font-size: clamp(42px, 11vw, 66px); }
++  .editorial-copy p { margin-top: 18px; max-width: 40ch; font-size: 14px; }
++  .editorial .eyebrow { margin-bottom: 18px; }
++  .editorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 22px; }
++  .editorial-note { display: none; }
++  .editorial-photo { height: auto; aspect-ratio: 4/4.4; }
++  .photo-caption { right: 16px; bottom: 16px; }
++  .service-strip .wrap { gap: 12px; padding: 18px 0; }
++  .service-strip span { font-size: 9px; letter-spacing: 0; text-align: center; flex: 1; }
++  .service-strip span::before { display: none; }
++  .cats { gap: 20px 12px; }
++  .sec-h { gap: 12px; align-items: center; }
++  .cats-sec .sec-h { display: block; }
++  .cats-sec .ver-tudo { margin-top: 10px; }
++  .grid-p { gap: 28px 12px; }
++  .card-p h3, .card-p .preco { font-size: 13px; }
++  .cat-nome { font-size: 10px; }
++  .loja-foto { min-height: 0; }
++  .loja-txt { padding: 40px 24px; }
++  .vant-faixa li + li { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px solid #d6d3cd; }
++  .ft .cols { gap: 32px; }
++}
++@media (prefers-reduced-motion: reduce) { .card-p:hover .img img, .cats a:hover img { transform: none; } }
+--- a/apps/loja/src/app/page.tsx
++++ b/apps/loja/src/app/page.tsx
+@@ -41,40 +41,45 @@
+ 
+   // Categoria, busca ou "ver todas": página só com a lista, sem a vitrine por cima (como nas lojas de grife).
+   const listagem = !!(filtro || busca || todas);
++  const tituloLista = busca ? `Busca: ${String(q).slice(0, 60)}` : filtro ?? 'Todas as peças';
+ 
+   return (
+     <>
+       <Revelar />
+       {!listagem && <>
+-      <section className="capa3" aria-labelledby="h1">
+-        <div className="capa3-fotos">
+-          <div className="capa3-cel"><Foto f={F.capaVermelha} sizes="(max-width: 760px) 100vw, 34vw" prioridade /></div>
+-          <div className="capa3-cel so-grande"><Foto f={F.capaAzul} sizes="34vw" prioridade /></div>
+-          <div className="capa3-cel so-grande"><Foto f={F.capaCaramelo} sizes="34vw" prioridade /></div>
++      <section className="editorial" aria-labelledby="h1">
++        <div className="editorial-copy">
++          <span className="eyebrow">Eder Modas · Itaúna, MG</span>
++          <h1 id="h1">Seu estilo.<br />Todos os dias.</h1>
++          <p>Da camiseta de todo dia à peça para sair. Encontre a sua próxima escolha na Eder Modas.</p>
++          <div className="editorial-actions">
++            <Link className="btn" href="/?todas=1">Explorar a coleção <span aria-hidden="true">↗</span></Link>
++            <Link className="editorial-link" href="/?c=Novidades">Ver novidades <span aria-hidden="true">→</span></Link>
++          </div>
++          <span className="editorial-note">Moda masculina. Atendimento de perto.</span>
+         </div>
+-        <div className="capa3-txt">
+-          <h1 id="h1">Roupa boa para o seu dia a dia</h1>
+-          <p>Camisetas, regatas, manga longa e moletons{l.cidade ? ` da ${l.nome}, em ${l.cidade}` : ''}. Escolha aqui e combine a entrega pelo WhatsApp.</p>
+-          <div className="capa3-links">
+-            <Link href="/?c=Novidades">Ver novidades</Link>
+-            <Link href="/?c=Camisetas">Comprar camisetas</Link>
+-          </div>
+-        </div>
++        <div className="editorial-photo"><Foto f={F.capaCaramelo} sizes="(max-width: 760px) 100vw, 54vw" prioridade /><span className="photo-caption">EDER MODAS / FOR MAN</span></div>
+       </section>
+ 
+-      <nav className="cats-sec wrap" aria-label="Comprar por categoria">
+-        <ul className="cats">{[['Camisetas', F.catCamisetas], ['Regatas', F.catRegatas], ['Manga longa', F.catMangaLonga], ['Moletons', F.catMoletons]].filter(([k]) => cats.includes(k as string)).map(([k, f]) => (
+-          <li key={k as string}><Link href={`/?c=${encodeURIComponent(k as string)}`}><span className="cat-img"><Foto f={f as FotoVitrine} sizes="(max-width: 760px) 50vw, 25vw" /></span><span className="cat-nome">{k as string}</span></Link></li>
+-        ))}</ul>
+-      </nav>
++      <div className="service-strip"><div className="wrap"><span>Escolha pelo site</span><span>Retire na loja</span><span>Combine pelo WhatsApp</span></div></div>
+ 
+-      <Fileira id="destaques" titulo="Destaques" texto="" ps={destaques} novos={novos} verTudo="/?todas=1" />
++      {cats.length > 0 && <nav className="cats-sec wrap" aria-label="Comprar por categoria">
++        <div className="sec-h"><div><span className="eyebrow">Do seu jeito</span><h2>Encontre o que combina com você</h2></div><Link className="ver-tudo" href="/?todas=1">Ver coleção ↗</Link></div>
++        <ul className="cats">{cats.map((k) => {
++          const fotos: Record<string, FotoVitrine> = { Camisetas: F.catCamisetas, Regatas: F.catRegatas, 'Manga longa': F.catMangaLonga, Moletons: F.catMoletons };
++          const f = fotos[k];
++          const produto = ps.find((p) => p.categoria === k && p.imagem);
++          return <li key={k}><Link href={`/?c=${encodeURIComponent(k)}`}><span className="cat-img">{f ? <Foto f={f} sizes="(max-width: 760px) 50vw, 25vw" /> : <img src={produto?.imagem || '/produtos/camiseta.svg'} alt={k} width={880} height={1100} loading="lazy" />}</span><span className="cat-nome">{k}<span aria-hidden="true">↗</span></span></Link></li>;
++        })}</ul>
++      </nav>}
++
++      <Fileira id="destaques" titulo="Em destaque" texto="Uma seleção para começar." ps={destaques} novos={novos} verTudo="/?todas=1" />
+ 
+ 
+       <section className="loja-sec" aria-labelledby="h-loja">
+-        <div className="loja-foto" data-revela><Foto f={F.lojaAreia} sizes="(max-width: 900px) 100vw, 50vw" /></div>
++        <div className="loja-foto"><Foto f={F.lojaAreia} sizes="(max-width: 900px) 100vw, 50vw" /></div>
+         <div className="loja-txt">
+-          <h2 id="h-loja">A loja que você já conhece, agora também no site</h2>
++          <span className="eyebrow">Em Itaúna, perto de você</span><h2 id="h-loja">Escolha online.<br />Experimente na loja.</h2>
+           <p>Viu uma peça aqui e quer provar antes? Passe na {l.nome}{l.cidade ? ` em ${l.cidade}` : ''} ou chame a gente no WhatsApp para separar o seu tamanho.</p>
+           <div className="row" style={{ marginTop: 28 }}>
+             {wa ? <a className="btn claro" href={wa} target="_blank" rel="noopener">Separar meu tamanho<span className="sr"> no WhatsApp (abre em nova aba)</span></a> : <Link className="btn claro" href="/?todas=1">Ver as peças</Link>}
+@@ -84,8 +89,8 @@
+       </>}
+ 
+       <section className={`wrap sec${listagem ? ' lista' : ''}`} id="produtos" aria-labelledby="h-prod">
+-        {listagem && <h1 className="sr">{busca ? `Busca: ${String(q).slice(0, 60)}` : filtro ?? 'Todas as peças'}</h1>}
+-        <div className="sec-h"><h2 id="h-prod" className={listagem ? 'titulo-lista' : undefined}>{busca ? `Busca: ${String(q).slice(0, 60)}` : filtro ?? 'Todas as peças'}</h2><p className="small">{lista.length} {lista.length === 1 ? 'peça' : 'peças'}</p></div>
++        {listagem && <nav className="breadcrumb" aria-label="Caminho da página"><Link href="/">Início</Link><span aria-hidden="true">/</span><span>{tituloLista}</span></nav>}
++        <div className="sec-h">{listagem ? <h1 id="h-prod" className="titulo-lista">{tituloLista}</h1> : <h2 id="h-prod">Explore a coleção</h2>}<p className="small">{lista.length} {lista.length === 1 ? 'peça' : 'peças'}</p></div>
+         {ps.length > 0 && <nav className="chips" aria-label="Filtrar por categoria"><Link href="/?todas=1" aria-current={!filtro && !busca ? 'page' : undefined}>Todas</Link>{cats.map((k) => <Link key={k} href={`/?c=${encodeURIComponent(k)}`} aria-current={filtro === k ? 'page' : undefined}>{k}</Link>)}{temOferta && <Link href="/?c=Ofertas" aria-current={filtro === 'Ofertas' ? 'page' : undefined}>Ofertas</Link>}</nav>}
+         {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : lista.length === 0 ? <p className="vazio">Nenhuma peça encontrada. <Link href="/?todas=1">Ver todas as peças</Link></p> : <><div className="grid-p">{(listagem ? lista : lista.slice(0, 12)).map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>
+           {!listagem && lista.length > 12 && <p className="mais"><Link className="btn line" href="/?todas=1">Ver todas as {lista.length} peças</Link></p>}</>}
+--- a/apps/loja/src/components/Cabecalho.tsx
++++ b/apps/loja/src/components/Cabecalho.tsx
+@@ -14,9 +14,11 @@
+   const [termo, setTermo] = useState(qs.get('q') ?? '');
+   const [aviso, setAviso] = useState(0);
+   const botaoMenu = useRef<HTMLButtonElement>(null);
++  const painel = useRef<HTMLDivElement>(null);
+   const cat = qs.get('c');
+   const qsTxt = qs.toString();
+   useEffect(() => { setMenu(false); setBusca(false); }, [path, qsTxt]);
++  useEffect(() => { setTermo(qs.get('q') ?? ''); }, [qsTxt]);
+   // Avisos trocam sozinhos (como na Heel); com "menos movimento" ligado no aparelho, fica parado no primeiro.
+   useEffect(() => {
+     if (avisos.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+@@ -25,7 +27,16 @@
+   }, [avisos.length]);
+   useEffect(() => {
+     if (!menu) return;
+-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenu(false); botaoMenu.current?.focus(); } };
++    const esc = (e: KeyboardEvent) => {
++      if (e.key === 'Escape') { setMenu(false); botaoMenu.current?.focus(); }
++      if (e.key === 'Tab') {
++        const itens = painel.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])');
++        if (!itens?.length) return;
++        const primeiro = itens[0], ultimo = itens[itens.length - 1];
++        if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
++        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
++      }
++    };
+     document.addEventListener('keydown', esc); document.body.classList.add('travado');
+     return () => { document.removeEventListener('keydown', esc); document.body.classList.remove('travado'); };
+   }, [menu]);
+@@ -66,9 +77,9 @@
+       )}
+       {menu && (
+         <div className="gaveta" role="dialog" aria-modal="true" aria-label="Menu">
+-          <button type="button" className="gaveta-fundo" aria-label="Fechar menu" tabIndex={-1} onClick={() => setMenu(false)} />
+-          <div className="gaveta-painel" id="gaveta-menu">
+-            <div className="gaveta-topo">{marcaMenu}<button type="button" className="hd-ico" onClick={() => setMenu(false)} autoFocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg><span className="sr">Fechar menu</span></button></div>
++          <button type="button" className="gaveta-fundo" aria-label="Fechar menu" tabIndex={-1} onClick={() => { setMenu(false); botaoMenu.current?.focus(); }} />
++          <div ref={painel} className="gaveta-painel" id="gaveta-menu">
++            <div className="gaveta-topo">{marcaMenu}<button type="button" className="hd-ico" onClick={() => { setMenu(false); botaoMenu.current?.focus(); }} autoFocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg><span className="sr">Fechar menu</span></button></div>
+             <nav aria-label="Menu do celular"><ul>
+               <li><Link href="/?todas=1" onClick={() => setMenu(false)}>Todas as peças</Link></li>
+               {links.map((l) => <li key={l.href}><Link href={l.href} aria-current={l.ativo ? 'page' : undefined} onClick={() => setMenu(false)}>{l.nome}</Link></li>)}
+--- a/apps/loja/src/components/CardProduto.tsx
++++ b/apps/loja/src/components/CardProduto.tsx
+@@ -9,10 +9,11 @@
+   return (
+     <Link className="card-p" href={`/produto/${p.slug}`}>
+       <div className="img">
++        {(novo || desconto > 0) && <div className="selos">{desconto > 0 ? <span className="selo off">−{desconto}%</span> : <span className="selo">Novo</span>}</div>}
+         <img src={p.imagem || '/produtos/camiseta.svg'} alt="" width={880} height={1100} loading="lazy" className={!p.imagem || p.imagem.endsWith('.svg') ? 'ilus' : undefined} />
+       </div>
+       <div className="txt">
+-        {novo && <span className="novo">Novo</span>}
++        <span className="cat">{p.categoria}</span>
+         <h3>{p.nome}</h3>
+         <p className="preco">{p.precoPromo ? <><span className="promo">{brl(p.precoPromo)}</span> <s>{brl(p.preco)}</s><span className="sr"> (em promoção, {desconto}% de desconto)</span></> : brl(p.preco)}</p>
+       </div>
