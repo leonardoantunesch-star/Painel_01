@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { resumoCompra } from '@/lib/precos';
 import { useSacola, mudarQtd, brl } from '@/lib/sacola';
 
 export default function Sacola() {
@@ -20,7 +21,8 @@ export default function Sacola() {
       </section>
       {itens.length > 0 && <aside className="box" aria-labelledby="h-res"><h2 id="h-res" style={{ fontSize: 30, marginBottom: 12 }}>Resumo</h2>
         <p className="row" style={{ justifyContent: 'space-between' }}><span>Subtotal</span><strong className="preco">{brl(total)}</strong></p>
-        <p className="small" style={{ margin: '8px 0 18px' }}>Frete e forma de pagamento são combinados no WhatsApp depois do pedido. O preço final é confirmado pela loja.</p>
+        <p className="small" style={{ margin: '8px 0 18px' }}>Calcule o frete por CEP ao finalizar. Frete econômico grátis acima de R$ 350 em peças. Retirada gratuita em Itaúna.</p>
+        <p className="preco-pix">No Pix: <strong>{brl(resumoCompra(itens, 'pix').total)}</strong> · 5% OFF nas peças</p>
         <Link className="btn" href="/finalizar" style={{ width: '100%' }}>Finalizar pedido</Link></aside>}
     </div>
   );

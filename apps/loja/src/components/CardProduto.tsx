@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { brl } from '@eder/db';
+import { Preco } from './Preco';
 import { fotoVitrine } from '@/lib/fotos-vitrine';
 
 type P = { slug: string; nome: string; categoria: string; preco: number; precoPromo: number | null; imagem: string | null; cores?: string[] };
@@ -17,7 +17,7 @@ export function CardProduto({ p, novo }: { p: P; novo?: boolean }) {
       <div className="txt">
         <span className="cat">{p.categoria}</span>
         <h3>{p.nome}</h3>
-        <p className="preco">{p.precoPromo ? <><span className="promo">{brl(p.precoPromo)}</span> <s>{brl(p.preco)}</s><span className="sr"> (em promoção, {desconto}% de desconto)</span></> : brl(p.preco)}</p>
+        <Preco valor={p.precoPromo ?? p.preco} anterior={p.precoPromo ? p.preco : null} />
       </div>
     </Link>
   );

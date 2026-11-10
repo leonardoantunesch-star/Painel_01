@@ -1,0 +1,56 @@
+# Eder Modas — revisão 4
+
+## Visual
+
+- Cabeçalho preto, marca original à esquerda, categorias ao lado e ações à direita, conforme a referência Serafine.
+- Capa com vídeo vertical da própria loja, no lugar da foto e das bordas bege. O arquivo de 12 segundos foi otimizado para 576 × 1024, 24 fps e aproximadamente 2,5 MB. A faixa de áudio foi removida fisicamente. Carregamento apenas ao entrar na área visível, pausa acessível e respeito à preferência de movimento reduzido.
+- Carrossel de estilos da revisão anterior preservado; destaques continuam limitados a seis camisas.
+- Área branca antes do rodapé, com Promoção, Novidades, Contato, Serviços e Sobre a gente. Nenhum selo ou bandeira de pagamento não confirmado foi acrescentado.
+- Rodapé preto com crédito e link https://nexora13-eight.vercel.app/.
+- Instagram: https://www.instagram.com/edermodas_oficial/.
+
+## Regras de venda implementadas
+
+- Entrega para todo o Brasil com cotação por CEP no Melhor Envio e retirada gratuita em Itaúna.
+- Frete econômico gratuito quando o subtotal das peças ultrapassa R$ 350,00. Em R$ 350,00 exatos, o frete continua pago. O subtotal considera o preço vigente, inclusive promoções, antes do desconto Pix. A opção gratuita é a cotação econômica disponível para o CEP.
+- Pix: desconto de 5% sobre o preço vigente de cada unidade, arredondado em centavos. O frete não recebe desconto. Exemplo: R$ 89,90 → R$ 85,41 no Pix.
+- Cartão: cobrança no ambiente do Mercado Pago, com valor normal e frete. O Pix é excluído desse fluxo para manter coerência com o desconto exclusivo do fluxo Pix.
+- Preços e estoque são consultados no servidor. A cotação do frete é assinada, vinculada ao CEP, produtos, valores e quantidades e vale por 15 minutos. Se algo mudar, é preciso recalcular.
+- Pedidos têm chave de repetição: reenviar a mesma tentativa não reserva estoque outra vez. O webhook verifica assinatura, pedido, total, moeda e modalidade. A confirmação só lança o recebimento uma vez.
+- Pedidos não pagos continuam seguindo o cancelamento e a devolução de estoque existentes no painel. Não foi acrescentada uma rotina automática de cancelamento por expiração.
+- O Melhor Envio é usado para cotação. A compra e impressão das etiquetas continuam na conta da loja; não há compra automática de etiquetas.
+
+## Configuração necessária antes da publicação
+
+Esta revisão inclui código novo de checkout e uma coluna adicional no banco. Não é apenas uma atualização visual.
+
+1. Faça backup do banco e preserve as configurações e variáveis atuais. Os arquivos de credenciais não estão no ZIP.
+2. Revise e aplique `packages/db/migrations/20261110_checkout.sql` no banco utilizado pela loja e pelo painel. Ele adiciona somente a coluna JSON opcional `checkout` a `eder.pedidos`, sem preencher nem remover pedidos antigos. O banco real não foi alterado durante esta revisão. Aplique antes de publicar os novos arquivos, pois as consultas passam a incluir essa coluna.
+3. Configure no servidor/Vercel: `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET` e `SITE_URL` com a URL HTTPS pública, sem barra final. Configure o evento de pagamento para `SITE_URL/api/mp/webhook`. Use credenciais de teste primeiro; `MP_SANDBOX=1` seleciona o link de teste. Na produção, use credenciais de produção e `MP_SANDBOX=0`.
+4. Configure o Melhor Envio: `MELHOR_ENVIO_TOKEN`, `MELHOR_ENVIO_CEP_ORIGEM`, `MELHOR_ENVIO_CONTATO` (e-mail da integração), `FRETE_SIGNING_SECRET` (segredo aleatório de pelo menos 32 caracteres) e os serviços desejados em `MELHOR_ENVIO_SERVICOS`, separados por vírgula, se houver restrição. Use `MELHOR_ENVIO_SANDBOX=1` para testes e `0` na produção, com o token do ambiente correspondente.
+5. Preencha `apps/loja/config/embalagens.json`: largura, altura e comprimento em centímetros e peso em quilogramas por unidade embalada de cada categoria. Os valores estão vazios de propósito: não foram inventados pesos ou dimensões. Se as peças de uma categoria exigirem medidas diferentes, refine o cadastro antes de usar a cotação em produção.
+6. Instale as dependências na raiz (`npm ci`), execute `npm run build -w @eder/loja` e revise com `npm run dev:loja`. Mantenha o Root Directory da Vercel em `apps/loja`.
+7. Valide no ambiente de testes: retirada/Pix, retirada/cartão, entrega paga/Pix, entrega paga/cartão, frete gratuito, CEP sem serviço, recusa de cartão, Pix expirado e webhook repetido. Depois publique pelo repositório existente. Nenhuma cobrança real, contratação de frete ou publicação foi executada nesta revisão.
+
+Sem configuração válida, o checkout informa indisponibilidade: não cobra um frete fictício nem registra pagamento como aprovado apenas pelo retorno do Mercado Pago.
+
+## Validação realizada
+
+- TypeScript completo da loja e suas importações: zero diagnósticos, usando as versões declaradas das dependências.
+- Testes com provedores simulados: desconto e arredondamento em centavos; limite de frete; cotação; assinatura, validade e adulteração do token; recálculo de preço no servidor; estoque e rollback; repetição de pedidos; cartão; webhook com valor, moeda ou chave incorretos; evento repetido; e falha do provedor.
+- Testes dos payloads: QR Pix, chave de idempotência, preferência de cartão, exclusão do Pix no cartão, URL de pagamento e metadados.
+- Simulação da home, catálogo, categorias, busca, ofertas e links de WhatsApp.
+- Inspeção do vídeo confirmou apenas uma faixa de vídeo, sem áudio.
+- Painel, desktop, logos e fotos preexistentes comparados por SHA-256 e preservados. A alteração no pacote de banco é aditiva: campo `checkout` e script SQL.
+
+Não foram executados o build Next.js, testes com banco real, testes nas contas Mercado Pago/Melhor Envio nem revisão visual no navegador. A instalação convencional de dependências continuou bloqueada por EPERM; a checagem de tipos foi realizada com dependências isoladas. Não confundir os testes simulados com homologação dos serviços reais.
+
+## Endereço pendente
+
+O número da loja continua omitido até confirmação: a listagem pública informa 173 e o cadastro empresarial informa 171, loja 02, na Rua Antônio de Matos. Os horários usados são segunda a sexta, 9h–18h, e sábado, 9h–13h. O Instagram foi confirmado pelo usuário.
+
+## Referências técnicas consultadas
+
+- https://docs.melhorenvio.com.br/reference/calculo-de-fretes-por-produtos
+- https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-preferences/additional-settings/payment-methods
+- https://www.mercadopago.com.br/developers/pt/reference/online-payments/checkout-pro-preferences/create-preference/post

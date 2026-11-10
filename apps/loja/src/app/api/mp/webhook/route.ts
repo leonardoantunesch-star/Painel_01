@@ -1,6 +1,7 @@
 import { db, pedidos, lancamentos, contas, hoje } from '@eder/db';
 import { and, eq, isNull } from 'drizzle-orm';
-import { assinaturaValida, consultar } from '@/lib/mp';
+import { assinaturaValida } from '@/lib/mp';
+import { consultarPagamento } from '@/lib/pagamento';
 
 // Aviso do Mercado Pago. Nunca confia no conteúdo do aviso: confere a assinatura e consulta o pagamento na API.
 export async function POST(req: Request) {
@@ -10,8 +11,8 @@ export async function POST(req: Request) {
   const tipo = url.searchParams.get('type') ?? corpo?.type;
   if (!dataId || !assinaturaValida(req.headers.get('x-signature'), req.headers.get('x-request-id'), dataId)) return new Response('assinatura inválida', { status: 401 });
   if (tipo !== 'payment') return new Response('ok');
-  const pg = await consultar(dataId);
-  if (!pg || pg.status !== 'approved') return new Response('ok');
+  const pg = await consultarPagamento(dataId);
+  if (!pg || pg.status !== 'approved' || pg.moeda !== 'BRL') return new Response('ok');
   const parcela = pg.referencia.match(/^PC(\d+)$/);
   if (parcela) {
     await db.transaction(async (tx) => {
@@ -25,9 +26,13 @@ export async function POST(req: Request) {
   if (!/^EM\d+$/.test(pg.referencia)) return new Response('ok');
   await db.transaction(async (tx) => {
     const [p] = await tx.select().from(pedidos).where(and(eq(pedidos.codigo, pg.referencia), eq(pedidos.status, 'aguardando')));
-    if (!p || p.total !== pg.valor || p.pix?.pagamentoId !== dataId) return;
-    await tx.update(pedidos).set({ status: 'pago', pagoEm: new Date(), pagamento: 'pix' }).where(and(eq(pedidos.id, p.id), eq(pedidos.status, 'aguardando')));
-    await tx.insert(lancamentos).values({ tipo: 'entrada', categoria: 'Vendas', descricao: `Pedido ${p.codigo} (Pix Mercado Pago)`, valor: p.total, data: hoje(), pedidoId: p.id });
+    if (!p || p.total !== pg.valor) return;
+    if (p.checkout) {
+      if (p.checkout.chave !== pg.chave) return;
+      if (p.pagamento === 'pix' ? pg.metodo !== 'pix' : !['credit_card','debit_card','prepaid_card'].includes(pg.tipo)) return;
+    } else if (p.pix?.pagamentoId !== dataId) return;
+    const confirmado = await tx.update(pedidos).set({ status: 'pago', pagoEm: new Date() }).where(and(eq(pedidos.id, p.id), eq(pedidos.status, 'aguardando'))).returning({ id: pedidos.id });
+    if (confirmado.length) await tx.insert(lancamentos).values({ tipo: 'entrada', categoria: 'Vendas', descricao: `Pedido ${p.codigo} (${p.pagamento} Mercado Pago)`, valor: p.total, data: hoje(), pedidoId: p.id });
   });
   return new Response('ok');
 }

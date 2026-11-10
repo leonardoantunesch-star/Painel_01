@@ -62,6 +62,7 @@ export const pedidos = eder.table('pedidos', {
   canal: text('canal', { enum: ['loja', 'whatsapp', 'balcao', 'maquininha', 'marketplace'] }).notNull(),
   itens: jsonb('itens').$type<ItemPedido[]>().notNull(),
   total: integer('total').notNull(),
+  checkout: jsonb('checkout').$type<{ subtotal: number; descontoPix: number; frete: number; cep?: string; servico?: string; dias?: number; chave: string; hash: string; cartaoUrl?: string }>(),
   pagamento: text('pagamento', { enum: ['pix', 'cartao', 'dinheiro', 'crediario'] }).notNull(),
   status: text('status', { enum: ['aguardando', 'pago', 'enviado', 'entregue', 'cancelado'] }).notNull().default('aguardando'),
   entrega: text('entrega', { enum: ['retirada', 'entrega'] }).notNull().default('retirada'),

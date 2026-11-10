@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { VideoCampanha } from '@/components/VideoCampanha';
 import { catalogo, loja } from '@/lib/dados';
 import { CardProduto } from '@/components/CardProduto';
 import { Carrossel } from '@/components/Carrossel';
@@ -49,25 +50,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         <div className="editorial-copy">
           <span className="eyebrow">Eder Modas · Itaúna, MG</span>
           <h1 id="h1">Seu estilo.<br />Todos os dias.</h1>
-          <p>Da camiseta de todo dia à peça para sair. Encontre a sua próxima escolha na Eder Modas.</p>
+          <p>Vista do seu jeito. Escolha suas peças e receba em qualquer lugar do Brasil.</p>
           <div className="editorial-actions">
             <Link className="btn" href="/?todas=1">Explorar a coleção <span aria-hidden="true">↗</span></Link>
             <Link className="editorial-link" href="/?c=Novidades">Ver novidades <span aria-hidden="true">→</span></Link>
           </div>
           <span className="editorial-note">Moda masculina. Atendimento de perto.</span>
         </div>
-        <div className="editorial-photo"><Foto f={F.caramelo} sizes="(max-width: 760px) 100vw, 54vw" prioridade /><span className="photo-caption">EDER MODAS / FOR MAN</span></div>
+        <VideoCampanha />
       </section>
 
-      <div className="service-strip"><div className="wrap"><span>Escolha pelo site</span><span>Retire na loja</span><span>Combine pelo WhatsApp</span></div></div>
+      <div className="service-strip"><div className="wrap"><span>Entregamos em todo o Brasil</span><span>Frete grátis acima de R$ 350</span><span>5% OFF no Pix</span></div></div>
 
       {cats.length > 0 && <nav className="cats-sec wrap" aria-label="Comprar por categoria">
-        <div className="sec-h"><div><span className="eyebrow">Do seu jeito</span><h2>Encontre seu estilo</h2></div><Link className="ver-tudo" href="/?todas=1">Ver coleção ↗</Link></div>
+        <div className="sec-h"><h2>Estilos</h2></div>
         <Carrossel titulo="Estilos" variante="estilos">{cats.map((k) => {
           const fotos: Record<string, FotoVitrine> = { Camisetas: F.catCamisetas, Camisas: F.catPolos, Polos: F.catPolos, Regatas: F.catRegatas, Moletons: F.catMoletons };
           const f = fotos[k];
           const produto = ps.find((p) => p.categoria === k && p.imagem);
-          return <li key={k}><Link href={`/?c=${encodeURIComponent(k)}`}><span className="cat-img">{f ? <Foto f={f} sizes="(max-width: 760px) 68vw, 280px" /> : <img src={(k === 'Manga longa' ? '/produtos/fotos/gola-alta-preta.webp' : produto?.imagem) || '/produtos/camiseta.svg'} alt={k} width={880} height={1100} loading="lazy" />}</span><span className="cat-nome">{k}<span aria-hidden="true">↗</span></span></Link></li>;
+          return <li key={k}><Link href={`/?c=${encodeURIComponent(k)}`}><span className="cat-img">{f ? <Foto f={f} sizes="(max-width: 760px) 75vw, (max-width: 1100px) 38vw, 340px" /> : <img src={(k === 'Manga longa' ? '/produtos/fotos/gola-alta-preta.webp' : produto?.imagem) || '/produtos/camiseta.svg'} alt={k} width={880} height={1100} loading="lazy" />}</span><span className="cat-nome">{k}<span aria-hidden="true">↗</span></span></Link></li>;
         })}</Carrossel>
       </nav>}
 
@@ -76,8 +77,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
       <section className="loja-sec" aria-labelledby="h-loja">
         <div className="loja-txt">
-          <span className="eyebrow">Em Itaúna, perto de você</span><h2 id="h-loja">Escolha online.<br />Experimente na loja.</h2>
-          <p>Viu uma peça aqui e quer provar antes? Passe na {l.nome}{l.cidade ? ` em ${l.cidade}` : ''} ou chame a gente no WhatsApp para separar o seu tamanho.</p>
+          <span className="eyebrow">Em Itaúna, perto de você</span><h2 id="h-loja">Da nossa loja.<br />Para todo o Brasil.</h2>
+          <p>Receba em casa ou retire na Eder Modas, em Itaúna. Frete grátis acima de R$ 350 e 5% de desconto nas peças pagas com Pix.</p>
           <div className="row" style={{ marginTop: 28 }}>
             {wa ? <a className="btn claro" href={wa} target="_blank" rel="noopener">Separar meu tamanho<span className="sr"> no WhatsApp (abre em nova aba)</span></a> : <Link className="btn claro" href="/?todas=1">Ver as peças</Link>}
           </div>

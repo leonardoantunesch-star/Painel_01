@@ -3,6 +3,7 @@
 // O número foi omitido até confirmação da loja. Não altera dados do painel.
 // Horários: https://www.locaisdobrasil.com.br/encontre/loja-de-roupa/itauna-mg/eder-modas/67eecebb82eb0865259e41fe
 export const contato = {
+  instagram: 'https://www.instagram.com/edermodas_oficial/',
   telefone: '37998016356',
   telefoneExibicao: '(37) 99801-6356',
   mapa: 'https://www.google.com/maps/dir/?api=1&destination=-20.0745689,-44.574780999999994',
