@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { catalogo, loja } from '@/lib/dados';
 import { CardProduto } from '@/components/CardProduto';
 import { Carrossel } from '@/components/Carrossel';
-import { Revelar } from '@/components/Revelar';
+import { contato, whatsappUrl } from '@/lib/contato';
 import { F, srcset, src, type FotoVitrine } from '@/lib/vitrine';
 
 type Prod = Awaited<ReturnType<typeof catalogo>>[number];
@@ -34,10 +34,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const lista = busca ? ps.filter((p) => { const t = sem([p.nome, p.categoria, ...p.cores].join(' ')); return termos.every((w) => t.includes(w)); })
     : filtro === 'Ofertas' ? ps.filter((p) => p.precoPromo) : filtro === 'Novidades' ? recentes.slice(0, 12) : filtro ? ps.filter((p) => p.categoria === filtro) : ps;
   const novos = new Set(recentes.slice(0, 4).map((p) => p.id));
-  const destaques = [...ps.filter((p) => p.destaque), ...recentes].filter((p, i, a) => a.indexOf(p) === i).slice(0, 10);
+  const destaques = [...ps.filter((p) => p.destaque), ...recentes].filter((p, i, a) => a.indexOf(p) === i).filter((p) => /camis|polo/i.test(p.categoria + ' ' + p.nome)).slice(0, 6);
   const temOferta = ps.some((p) => p.precoPromo);
-  const pix = !!process.env.MP_ACCESS_TOKEN;
-  const wa = l.whatsapp ? `https://wa.me/55${l.whatsapp.replace(/\D/g, '').replace(/^55/, '')}` : null;
+  const wa = whatsappUrl(l.whatsapp || contato.telefone);
 
   // Categoria, busca ou "ver todas": página só com a lista, sem a vitrine por cima (como nas lojas de grife).
   const listagem = !!(filtro || busca || todas);
@@ -45,7 +44,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
   return (
     <>
-      <Revelar />
       {!listagem && <>
       <section className="editorial" aria-labelledby="h1">
         <div className="editorial-copy">
@@ -58,26 +56,25 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           </div>
           <span className="editorial-note">Moda masculina. Atendimento de perto.</span>
         </div>
-        <div className="editorial-photo"><Foto f={F.capaCaramelo} sizes="(max-width: 760px) 100vw, 54vw" prioridade /><span className="photo-caption">EDER MODAS / FOR MAN</span></div>
+        <div className="editorial-photo"><Foto f={F.caramelo} sizes="(max-width: 760px) 100vw, 54vw" prioridade /><span className="photo-caption">EDER MODAS / FOR MAN</span></div>
       </section>
 
       <div className="service-strip"><div className="wrap"><span>Escolha pelo site</span><span>Retire na loja</span><span>Combine pelo WhatsApp</span></div></div>
 
       {cats.length > 0 && <nav className="cats-sec wrap" aria-label="Comprar por categoria">
-        <div className="sec-h"><div><span className="eyebrow">Do seu jeito</span><h2>Encontre o que combina com você</h2></div><Link className="ver-tudo" href="/?todas=1">Ver coleção ↗</Link></div>
-        <ul className="cats">{cats.map((k) => {
-          const fotos: Record<string, FotoVitrine> = { Camisetas: F.catCamisetas, Regatas: F.catRegatas, 'Manga longa': F.catMangaLonga, Moletons: F.catMoletons };
+        <div className="sec-h"><div><span className="eyebrow">Do seu jeito</span><h2>Encontre seu estilo</h2></div><Link className="ver-tudo" href="/?todas=1">Ver coleção ↗</Link></div>
+        <Carrossel titulo="Estilos" variante="estilos">{cats.map((k) => {
+          const fotos: Record<string, FotoVitrine> = { Camisetas: F.catCamisetas, Camisas: F.catPolos, Polos: F.catPolos, Regatas: F.catRegatas, Moletons: F.catMoletons };
           const f = fotos[k];
           const produto = ps.find((p) => p.categoria === k && p.imagem);
-          return <li key={k}><Link href={`/?c=${encodeURIComponent(k)}`}><span className="cat-img">{f ? <Foto f={f} sizes="(max-width: 760px) 50vw, 25vw" /> : <img src={produto?.imagem || '/produtos/camiseta.svg'} alt={k} width={880} height={1100} loading="lazy" />}</span><span className="cat-nome">{k}<span aria-hidden="true">↗</span></span></Link></li>;
-        })}</ul>
+          return <li key={k}><Link href={`/?c=${encodeURIComponent(k)}`}><span className="cat-img">{f ? <Foto f={f} sizes="(max-width: 760px) 68vw, 280px" /> : <img src={(k === 'Manga longa' ? '/produtos/fotos/gola-alta-preta.webp' : produto?.imagem) || '/produtos/camiseta.svg'} alt={k} width={880} height={1100} loading="lazy" />}</span><span className="cat-nome">{k}<span aria-hidden="true">↗</span></span></Link></li>;
+        })}</Carrossel>
       </nav>}
 
       <Fileira id="destaques" titulo="Em destaque" texto="Uma seleção para começar." ps={destaques} novos={novos} verTudo="/?todas=1" />
 
 
       <section className="loja-sec" aria-labelledby="h-loja">
-        <div className="loja-foto"><Foto f={F.lojaAreia} sizes="(max-width: 900px) 100vw, 50vw" /></div>
         <div className="loja-txt">
           <span className="eyebrow">Em Itaúna, perto de você</span><h2 id="h-loja">Escolha online.<br />Experimente na loja.</h2>
           <p>Viu uma peça aqui e quer provar antes? Passe na {l.nome}{l.cidade ? ` em ${l.cidade}` : ''} ou chame a gente no WhatsApp para separar o seu tamanho.</p>
@@ -88,22 +85,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       </section>
       </>}
 
-      <section className={`wrap sec${listagem ? ' lista' : ''}`} id="produtos" aria-labelledby="h-prod">
+      {listagem && <section className={`wrap sec${listagem ? ' lista' : ''}`} id="produtos" aria-labelledby="h-prod">
         {listagem && <nav className="breadcrumb" aria-label="Caminho da página"><Link href="/">Início</Link><span aria-hidden="true">/</span><span>{tituloLista}</span></nav>}
         <div className="sec-h">{listagem ? <h1 id="h-prod" className="titulo-lista">{tituloLista}</h1> : <h2 id="h-prod">Explore a coleção</h2>}<p className="small">{lista.length} {lista.length === 1 ? 'peça' : 'peças'}</p></div>
         {ps.length > 0 && <nav className="chips" aria-label="Filtrar por categoria"><Link href="/?todas=1" aria-current={!filtro && !busca ? 'page' : undefined}>Todas</Link>{cats.map((k) => <Link key={k} href={`/?c=${encodeURIComponent(k)}`} aria-current={filtro === k ? 'page' : undefined}>{k}</Link>)}{temOferta && <Link href="/?c=Ofertas" aria-current={filtro === 'Ofertas' ? 'page' : undefined}>Ofertas</Link>}</nav>}
-        {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : lista.length === 0 ? <p className="vazio">Nenhuma peça encontrada. <Link href="/?todas=1">Ver todas as peças</Link></p> : <><div className="grid-p">{(listagem ? lista : lista.slice(0, 12)).map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>
-          {!listagem && lista.length > 12 && <p className="mais"><Link className="btn line" href="/?todas=1">Ver todas as {lista.length} peças</Link></p>}</>}
-      </section>
+        {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : lista.length === 0 ? <p className="vazio">Nenhuma peça encontrada. <Link href="/?todas=1">Ver todas as peças</Link></p> : <><div className="grid-p">{lista.map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>
+        </>}
+      </section>}
 
-      <section className="vantagens" aria-labelledby="h-vant">
-        <h2 id="h-vant" className="sr">Como comprar</h2>
-        <ul className="wrap vant-faixa">
-          <li><strong>{pix ? 'Pix ou WhatsApp' : 'Pagamento combinado'}</strong><span>{pix ? 'O Pix confirma na hora.' : 'A equipe chama você no WhatsApp.'}</span></li>
-          <li><strong>Retire ou receba</strong><span>Você escolhe ao finalizar.</span></li>
-          <li><strong>7 dias para desistir</strong><span><Link href="/trocas">Trocas e devoluções</Link></span></li>
-        </ul>
-      </section>
     </>
   );
 }

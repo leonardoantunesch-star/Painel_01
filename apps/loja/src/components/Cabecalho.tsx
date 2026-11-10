@@ -51,23 +51,20 @@ export function Cabecalho({ cats, temOferta, avisos, marca, marcaMenu, sacola }:
   return (
     <header className="hd">
       {avisos.length > 0 && <div className="faixa-topo"><p aria-live="polite">{avisos[aviso % avisos.length]}</p></div>}
-      {/* Marca no centro, busca à esquerda, conta e sacola à direita; as categorias numa linha embaixo. */}
       <div className="hd-bar">
-        <div className="hd-esq">
+        <Link className="logo" href="/">{marca}</Link>
+        <nav className="nav-d" aria-label="Categorias"><ul>{links.map((l) => <li key={l.href}><Link href={l.href} aria-current={l.ativo ? 'page' : undefined}>{l.nome}</Link></li>)}</ul></nav>
+        <div className="acoes">
           <button ref={botaoMenu} type="button" className="hd-ico hd-menu" aria-expanded={menu} aria-controls="gaveta-menu" onClick={() => setMenu(true)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span className="sr">Abrir menu</span>
           </button>
           <button type="button" className="hd-ico" aria-expanded={busca} aria-controls="hd-busca" onClick={() => setBusca((v) => !v)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg><span className="sr">Buscar</span>
           </button>
-        </div>
-        <Link className="logo" href="/">{marca}</Link>
-        <div className="acoes">
           <Link className="hd-ico" href="/conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg><span className="sr">Minha conta</span></Link>
           {sacola}
         </div>
       </div>
-      <nav className="nav-d" aria-label="Categorias"><ul>{links.map((l) => <li key={l.href}><Link href={l.href} aria-current={l.ativo ? 'page' : undefined}>{l.nome}</Link></li>)}</ul></nav>
       {busca && (
         <form id="hd-busca" className="hd-busca" role="search" onSubmit={buscar}>
           <label className="sr" htmlFor="hd-termo">Buscar peças</label>

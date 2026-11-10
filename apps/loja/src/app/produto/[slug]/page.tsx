@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { brl } from '@eder/db';
 import { produto, fotos } from '@/lib/dados';
 import { Comprar } from '@/components/Comprar';
+import { fotoVitrine } from '@/lib/fotos-vitrine';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = await produto((await params).slug); return { title: p?.nome ?? 'Produto' };
@@ -15,7 +16,7 @@ export default async function Produto({ params }: { params: Promise<{ slug: stri
   return (
     <div className="wrap pdp">
       {fs.length ? <div className="galeria">{fs.map((f, i) => <div key={f.id} className="img"><img src={`/img/${f.id}`} alt={`Foto ${i + 1} de ${fs.length}: ${p.nome}`} width={f.largura} height={f.altura} loading={i ? 'lazy' : 'eager'} style={{ width: '100%' }} /></div>)}</div>
-        : <div className="img"><img src={p.imagem || ''} alt={p.imagem?.endsWith(".svg") ? `Ilustração da peça ${p.nome}` : `Foto: ${p.nome}`} width={880} height={1100} style={{ width: '100%' }} /></div>}
+        : <div className="img"><img src={fotoVitrine(p.imagem)} alt={p.imagem?.endsWith(".svg") ? `Ilustração da peça ${p.nome}` : `Foto: ${p.nome}`} width={880} height={1100} style={{ width: '100%' }} /></div>}
       <div className="info">
         <p className="small"><Link href="/">Início</Link> / <Link href={`/?c=${encodeURIComponent(p.categoria)}`}>{p.categoria}</Link></p>
         <h1 style={{ fontSize: 'clamp(28px,3.2vw,40px)' }}>{p.nome}</h1>
