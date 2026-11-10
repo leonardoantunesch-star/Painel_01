@@ -33,7 +33,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         <div className="cols">
           <div><LogoCompleta className="logo-ft" titulo={`${l.nome} for man`} /><p className="ft-txt">Moda masculina.</p>{l.cidade && <p>{l.cidade}</p>}{l.whatsapp && <p><a href={`https://wa.me/55${l.whatsapp.replace(/\D/g, '').replace(/^55/, '')}`} target="_blank" rel="noopener">WhatsApp {l.whatsapp}</a></p>}{l.email && <p><a href={`mailto:${l.email}`}>{l.email}</a></p>}{l.instagram && <p>Instagram {l.instagram}</p>}</div>
           <nav aria-label="Ajuda"><h2>Ajuda</h2><ul><li><Link href="/trocas">Trocas e devoluções</Link></li><li><Link href="/privacidade">Privacidade</Link></li><li><Link href="/opiniao">Deixe sua opinião</Link></li><li><Link href="/conta">Minha conta</Link></li></ul></nav>
-          <nav aria-label="Loja"><h2>Loja</h2><ul><li><Link href="/#produtos">Todos os produtos</Link></li><li><Link href="/sacola">Sacola</Link></li></ul></nav>
+          <nav aria-label="Loja"><h2>Loja</h2><ul><li><Link href="/?todas=1">Todos os produtos</Link></li><li><Link href="/sacola">Sacola</Link></li></ul></nav>
         </div>
         <p className="legal-line">© {new Date().getFullYear()} {l.nome}. Site feito pela Nexora.</p>
       </div></footer>

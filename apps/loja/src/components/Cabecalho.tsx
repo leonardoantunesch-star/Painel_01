@@ -31,11 +31,11 @@ export function Cabecalho({ cats, temOferta, avisos, marca, marcaMenu, sacola }:
   }, [menu]);
 
   const links = [
-    { href: '/?c=Novidades#produtos', nome: 'Novidades', ativo: cat === 'Novidades' },
-    ...cats.map((c) => ({ href: `/?c=${encodeURIComponent(c)}#produtos`, nome: c, ativo: cat === c })),
-    ...(temOferta ? [{ href: '/?c=Ofertas#produtos', nome: 'Ofertas', ativo: cat === 'Ofertas' }] : []),
+    { href: '/?c=Novidades', nome: 'Novidades', ativo: cat === 'Novidades' },
+    ...cats.map((c) => ({ href: `/?c=${encodeURIComponent(c)}`, nome: c, ativo: cat === c })),
+    ...(temOferta ? [{ href: '/?c=Ofertas', nome: 'Ofertas', ativo: cat === 'Ofertas' }] : []),
   ];
-  const buscar = (e: React.FormEvent) => { e.preventDefault(); const t = termo.trim(); router.push(t ? `/?q=${encodeURIComponent(t)}#produtos` : '/#produtos'); };
+  const buscar = (e: React.FormEvent) => { e.preventDefault(); const t = termo.trim(); router.push(t ? `/?q=${encodeURIComponent(t)}` : '/?todas=1'); };
 
   return (
     <header className="hd">
@@ -70,7 +70,7 @@ export function Cabecalho({ cats, temOferta, avisos, marca, marcaMenu, sacola }:
           <div className="gaveta-painel" id="gaveta-menu">
             <div className="gaveta-topo">{marcaMenu}<button type="button" className="hd-ico" onClick={() => setMenu(false)} autoFocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg><span className="sr">Fechar menu</span></button></div>
             <nav aria-label="Menu do celular"><ul>
-              <li><Link href="/#produtos" onClick={() => setMenu(false)}>Todas as peças</Link></li>
+              <li><Link href="/?todas=1" onClick={() => setMenu(false)}>Todas as peças</Link></li>
               {links.map((l) => <li key={l.href}><Link href={l.href} aria-current={l.ativo ? 'page' : undefined} onClick={() => setMenu(false)}>{l.nome}</Link></li>)}
               <li><Link href="/conta" onClick={() => setMenu(false)}>Minha conta</Link></li>
               <li><Link href="/sacola" onClick={() => setMenu(false)}>Sacola</Link></li>

@@ -8,7 +8,7 @@ export default function Sacola() {
   return (
     <div className="wrap cart">
       <section aria-labelledby="h-sac"><h1 id="h-sac" style={{ fontSize: 'clamp(30px,4vw,44px)', marginBottom: 12 }}>Sacola</h1>
-        {itens.length === 0 ? <p>Sua sacola está vazia. <Link href="/#produtos">Ver as peças</Link></p> :
+        {itens.length === 0 ? <div className="vazio-bloco"><p>Sua sacola está vazia.</p><Link className="btn" href="/?todas=1">Ver as peças</Link></div> :
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>{itens.map((i) => (
             <li key={i.produtoId + i.tamanho + i.cor} className="cart-item">
               <img src={i.imagem} alt="" width={96} height={80} />

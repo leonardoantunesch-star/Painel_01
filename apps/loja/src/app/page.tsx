@@ -39,9 +39,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const pix = !!process.env.MP_ACCESS_TOKEN;
   const wa = l.whatsapp ? `https://wa.me/55${l.whatsapp.replace(/\D/g, '').replace(/^55/, '')}` : null;
 
+  // Categoria, busca ou "ver todas": página só com a lista, sem a vitrine por cima (como nas lojas de grife).
+  const listagem = !!(filtro || busca || todas);
+
   return (
     <>
       <Revelar />
+      {!listagem && <>
       <section className="capa3" aria-labelledby="h1">
         <div className="capa3-fotos">
           <div className="capa3-cel"><Foto f={F.capaVermelha} sizes="(max-width: 760px) 100vw, 34vw" prioridade /></div>
@@ -52,19 +56,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <h1 id="h1">Roupa boa para o seu dia a dia</h1>
           <p>Camisetas, regatas, manga longa e moletons{l.cidade ? ` da ${l.nome}, em ${l.cidade}` : ''}. Escolha aqui e combine a entrega pelo WhatsApp.</p>
           <div className="capa3-links">
-            <Link href="/?c=Novidades#produtos">Ver novidades</Link>
-            <Link href="/?c=Camisetas#produtos">Comprar camisetas</Link>
+            <Link href="/?c=Novidades">Ver novidades</Link>
+            <Link href="/?c=Camisetas">Comprar camisetas</Link>
           </div>
         </div>
       </section>
 
       <nav className="cats-sec wrap" aria-label="Comprar por categoria">
         <ul className="cats">{[['Camisetas', F.catCamisetas], ['Regatas', F.catRegatas], ['Manga longa', F.catMangaLonga], ['Moletons', F.catMoletons]].filter(([k]) => cats.includes(k as string)).map(([k, f]) => (
-          <li key={k as string}><Link href={`/?c=${encodeURIComponent(k as string)}#produtos`}><span className="cat-img"><Foto f={f as FotoVitrine} sizes="(max-width: 760px) 50vw, 25vw" /></span><span className="cat-nome">{k as string}</span></Link></li>
+          <li key={k as string}><Link href={`/?c=${encodeURIComponent(k as string)}`}><span className="cat-img"><Foto f={f as FotoVitrine} sizes="(max-width: 760px) 50vw, 25vw" /></span><span className="cat-nome">{k as string}</span></Link></li>
         ))}</ul>
       </nav>
 
-      <Fileira id="destaques" titulo="Destaques" texto="" ps={destaques} novos={novos} verTudo="/#produtos" />
+      <Fileira id="destaques" titulo="Destaques" texto="" ps={destaques} novos={novos} verTudo="/?todas=1" />
 
 
       <section className="loja-sec" aria-labelledby="h-loja">
@@ -73,18 +77,18 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <h2 id="h-loja">A loja que você já conhece, agora também no site</h2>
           <p>Viu uma peça aqui e quer provar antes? Passe na {l.nome}{l.cidade ? ` em ${l.cidade}` : ''} ou chame a gente no WhatsApp para separar o seu tamanho.</p>
           <div className="row" style={{ marginTop: 28 }}>
-            {wa ? <a className="btn claro" href={wa} target="_blank" rel="noopener">Separar meu tamanho<span className="sr"> no WhatsApp (abre em nova aba)</span></a> : <Link className="btn claro" href="/#produtos">Ver as peças</Link>}
+            {wa ? <a className="btn claro" href={wa} target="_blank" rel="noopener">Separar meu tamanho<span className="sr"> no WhatsApp (abre em nova aba)</span></a> : <Link className="btn claro" href="/?todas=1">Ver as peças</Link>}
           </div>
         </div>
       </section>
+      </>}
 
-
-
-      <section className="wrap sec" id="produtos" aria-labelledby="h-prod">
-        <div className="sec-h"><h2 id="h-prod">{busca ? `Busca: ${String(q).slice(0, 60)}` : filtro ?? 'Todas as peças'}</h2><p className="small">{lista.length} {lista.length === 1 ? 'peça' : 'peças'}</p></div>
-        {ps.length > 0 && <nav className="chips" aria-label="Filtrar por categoria"><Link href="/#produtos" aria-current={!filtro && !busca ? 'page' : undefined}>Todas</Link>{cats.map((k) => <Link key={k} href={`/?c=${encodeURIComponent(k)}#produtos`} aria-current={filtro === k ? 'page' : undefined}>{k}</Link>)}{temOferta && <Link href="/?c=Ofertas#produtos" aria-current={filtro === 'Ofertas' ? 'page' : undefined}>Ofertas</Link>}</nav>}
-        {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : lista.length === 0 ? <p className="vazio">Nenhuma peça encontrada. <Link href="/#produtos">Ver todas as peças</Link></p> : <><div className="grid-p">{(filtro || busca || todas ? lista : lista.slice(0, 12)).map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>
-          {!filtro && !busca && !todas && lista.length > 12 && <p className="mais"><Link className="btn line" href="/?todas=1#produtos">Ver todas as {lista.length} peças</Link></p>}</>}
+      <section className={`wrap sec${listagem ? ' lista' : ''}`} id="produtos" aria-labelledby="h-prod">
+        {listagem && <h1 className="sr">{busca ? `Busca: ${String(q).slice(0, 60)}` : filtro ?? 'Todas as peças'}</h1>}
+        <div className="sec-h"><h2 id="h-prod" className={listagem ? 'titulo-lista' : undefined}>{busca ? `Busca: ${String(q).slice(0, 60)}` : filtro ?? 'Todas as peças'}</h2><p className="small">{lista.length} {lista.length === 1 ? 'peça' : 'peças'}</p></div>
+        {ps.length > 0 && <nav className="chips" aria-label="Filtrar por categoria"><Link href="/?todas=1" aria-current={!filtro && !busca ? 'page' : undefined}>Todas</Link>{cats.map((k) => <Link key={k} href={`/?c=${encodeURIComponent(k)}`} aria-current={filtro === k ? 'page' : undefined}>{k}</Link>)}{temOferta && <Link href="/?c=Ofertas" aria-current={filtro === 'Ofertas' ? 'page' : undefined}>Ofertas</Link>}</nav>}
+        {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : lista.length === 0 ? <p className="vazio">Nenhuma peça encontrada. <Link href="/?todas=1">Ver todas as peças</Link></p> : <><div className="grid-p">{(listagem ? lista : lista.slice(0, 12)).map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>
+          {!listagem && lista.length > 12 && <p className="mais"><Link className="btn line" href="/?todas=1">Ver todas as {lista.length} peças</Link></p>}</>}
       </section>
 
       <section className="vantagens" aria-labelledby="h-vant">

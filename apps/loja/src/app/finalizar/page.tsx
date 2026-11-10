@@ -24,7 +24,7 @@ export default function Finalizar() {
   return (
     <div className="wrap cart">
       <section aria-labelledby="h-fin"><h1 id="h-fin" style={{ fontSize: 'clamp(30px,4vw,44px)', marginBottom: 16 }}>Finalizar pedido</h1>
-        {itens.length === 0 ? <p>Sua sacola está vazia. <Link href="/#produtos">Ver as peças</Link></p> :
+        {itens.length === 0 ? <p>Sua sacola está vazia. <Link href="/?todas=1">Ver as peças</Link></p> :
         <form className="form box" noValidate onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); start(async () => {
           const res = await fecharPedido({ nome: f.get('nome'), whatsapp: f.get('whatsapp'), email: f.get('email') || undefined, entrega, endereco: f.get('endereco') || undefined, site: f.get('site') || undefined, itens: itens.map((i) => ({ produtoId: i.produtoId, tamanho: i.tamanho, cor: i.cor, qtd: i.qtd })) });
           setR(res); if (res.codigo) esvaziar(); else if (res.campo) document.getElementById(res.campo)?.focus(); }); }}>

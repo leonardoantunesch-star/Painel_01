@@ -63,7 +63,7 @@ body.travado { overflow: hidden; }
 .capa3-cel { overflow: hidden; min-width: 0; }
 .capa3-fotos img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; animation: capa-zoom 1.2s cubic-bezier(.16, 1, .3, 1) both; }
 .capa3-cel:nth-child(2) img { animation-delay: .08s; } .capa3-cel:nth-child(3) img { animation-delay: .16s; }
-@keyframes capa-zoom { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes capa-zoom { from { transform: scale(1.06); } to { transform: none; } }
 .mais { margin-top: 28px; text-align: center; }
 .capa3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .25) 45%, rgba(0, 0, 0, 0) 70%); pointer-events: none; }
 .capa3-txt { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; width: min(var(--wrap), calc(100% - 32px)); margin: 0 auto; padding-bottom: clamp(32px, 6vh, 64px); }
@@ -239,3 +239,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .btn.claro:hover { background: #000; }
 .setas button { border-color: var(--line); }
 .ver-tudo { font-weight: 600; letter-spacing: .14em; }
+
+/* Rodapé sempre no pé da tela, mesmo em páginas curtas */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.sec.lista { padding-top: clamp(28px, 4vw, 48px); min-height: 50vh; }
+.titulo-lista { font-size: clamp(24px, 2.6vw, 36px); letter-spacing: .04em; }
+.vazio-bloco { display: grid; gap: 18px; justify-items: start; padding: 8px 0 40px; }

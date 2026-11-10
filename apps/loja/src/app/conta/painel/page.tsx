@@ -40,7 +40,7 @@ export default async function Painel() {
         </>}
       </section>
       <section aria-labelledby="h-ped" className="box"><h2 id="h-ped" style={{ fontSize: 32, marginBottom: 12 }}>Seus pedidos</h2>
-        {ps.length === 0 ? <p>Você ainda não tem pedidos. <Link href="/#produtos">Ver as peças</Link></p> : <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>{ps.map((p) => (
+        {ps.length === 0 ? <p>Você ainda não tem pedidos. <Link href="/?todas=1">Ver as peças</Link></p> : <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 12 }}>{ps.map((p) => (
           <li key={p.id} style={{ borderTop: '1px solid var(--line)', paddingTop: 12 }}><p className="row" style={{ justifyContent: 'space-between' }}><strong>{p.codigo}</strong><span className="tag">{ST[p.status]}</span></p>
             <p className="small">{p.criadoEm.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} · {p.itens.map((i) => `${i.qtd}x ${i.nome}${i.tamanho !== '-' ? ` (${i.tamanho})` : ''}`).join(', ')} · {brl(p.total)}</p></li>))}</ul>}
       </section>
