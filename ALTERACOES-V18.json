@@ -1,9 +1,0 @@
-{
-  "alterados": [
-    "apps/loja/src/app/globals.css",
-    "apps/loja/src/app/layout.tsx",
-    "apps/loja/src/components/MenuModelos.tsx"
-  ],
-  "inalterados": 322,
-  "removidos": []
-}

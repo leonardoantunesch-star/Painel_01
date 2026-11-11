@@ -1,3 +1,4 @@
+import { categoriasLoja } from '@/lib/categorias';
 import './globals.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -26,17 +27,16 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   const ps = await catalogo().catch(() => []);
   const cats = [...new Set(ps.map((p) => p.categoria))];
   const exemplos = (itens: typeof ps) => itens.slice(0, 3).map(p => ({ nome: p.nome, href: `/produto/${p.slug}`, imagem: fotoVitrine(p.imagem) }));
-  const gruposMenu = [
-    { nome: 'Novidades', href: '/?c=Novidades', itens: [...ps].sort((a,b) => b.id-a.id).slice(0,12) },
-    { nome: 'Roupas', href: '/?todas=1', itens: ps },
-    { nome: 'Ofertas', href: '/?c=Ofertas', itens: ps.filter(p => p.precoPromo) },
-  ].filter(g => g.itens.length > 0).map(g => ({
-    nome: g.nome, href: g.href, modelos: exemplos(g.itens),
-    subdivisoes: [...new Set(g.itens.map(p => p.categoria))].map(nome => ({
-      nome, href: `/?c=${encodeURIComponent(nome)}`,
-      modelos: exemplos(g.itens.filter(p => p.categoria === nome)),
-    })),
-  }));
+  const gruposMenu = categoriasLoja.map(g => {
+    const itens = ps.filter(p => g.categorias.includes(p.categoria));
+    return {
+      nome: g.nome, href: `/?c=${encodeURIComponent(g.nome)}`, modelos: exemplos(itens),
+      subdivisoes: g.categorias.filter(nome => itens.some(p => p.categoria === nome)).map(nome => ({
+        nome, href: `/?c=${encodeURIComponent(nome)}`,
+        modelos: exemplos(itens.filter(p => p.categoria === nome)),
+      })),
+    };
+  });
   const temOferta = ps.some((p) => p.precoPromo);
   return (
     <html lang="pt-BR"><body>

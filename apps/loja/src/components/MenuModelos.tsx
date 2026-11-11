@@ -22,7 +22,7 @@ export function MenuModelos({ grupos, movel = false, navegar }: { grupos: GrupoM
     return () => { document.removeEventListener('keydown', fechar); window.removeEventListener('resize', resize); };
   }, [aberto]);
   const sair = () => { setAberto(null); navegar?.(); };
-  const fotos = (g: SecaoMenu) => <div className="menu-modelos-fotos" key={g.nome}>{g.modelos.slice(0, 3).map(m => <Link key={m.href} href={m.href} onClick={sair}><img src={m.imagem} alt={m.nome} width={320} height={400} loading="lazy" /><span>{m.nome}</span></Link>)}</div>;
+  const fotos = (g: SecaoMenu) => <div className="menu-modelos-fotos" key={g.nome}>{g.modelos.length === 0 && <p className="menu-sem-modelos">Novos modelos em breve.</p>}{g.modelos.slice(0, 3).map(m => <Link key={m.href} href={m.href} onClick={sair}><img src={m.imagem} alt={m.nome} width={320} height={400} loading="lazy" /><span>{m.nome}</span></Link>)}</div>;
   const selecao = grupo?.subdivisoes?.find(s => s.nome === subdivisao) || grupo;
   if (movel) return <nav className="menu-modelos-movel" aria-label="Categorias e modelos">{grupos.map(g => <details key={g.nome}><summary>{g.nome}</summary><Link className="menu-ver-categoria" href={g.href} onClick={sair}>Ver tudo em {g.nome}</Link>{fotos(g)}{g.subdivisoes?.map(s => <details key={s.nome} className="menu-subdivisao"><summary>{s.nome}</summary>{fotos(s)}<Link className="menu-ver-categoria" href={s.href} onClick={sair}>Ver {s.nome.toLowerCase()}</Link></details>)}</details>)}</nav>;
   return <nav ref={raiz} className="nav-d menu-modelos" aria-label="Categorias e modelos" onMouseEnter={manterAberto} onMouseLeave={agendarFechamento} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setAberto(null); }}>

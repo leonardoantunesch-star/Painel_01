@@ -1,3 +1,4 @@
+import { categoriasLoja } from '@/lib/categorias';
 import Link from 'next/link';
 import { catalogo, loja } from '@/lib/dados';
 import { CardProduto } from '@/components/CardProduto';
@@ -25,14 +26,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   const { c, q, todas } = await searchParams;
   const [ps, l] = await Promise.all([catalogo(), loja()]);
   const cats = [...new Set(ps.map((p) => p.categoria))];
-  const filtro = c && (cats.includes(c) || c === 'Ofertas' || c === 'Novidades') ? c : null;
+  const grupoCategoria = categoriasLoja.find(g => g.nome === c);
+  const filtro = c && (grupoCategoria || cats.includes(c) || c === 'Ofertas' || c === 'Novidades') ? c : null;
   const recentes = [...ps].sort((a, b) => b.id - a.id);
   // Busca: cada palavra precisa aparecer no nome, na categoria ou na cor (sem diferenciar acentos).
   const sem = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const termos = sem(String(q ?? '').slice(0, 60)).split(/\s+/).filter(Boolean);
   const busca = termos.length ? termos.join(' ') : null;
   const lista = busca ? ps.filter((p) => { const t = sem([p.nome, p.categoria, ...p.cores].join(' ')); return termos.every((w) => t.includes(w)); })
-    : filtro === 'Ofertas' ? ps.filter((p) => p.precoPromo) : filtro === 'Novidades' ? recentes.slice(0, 12) : filtro ? ps.filter((p) => p.categoria === filtro) : ps;
+    : filtro === 'Ofertas' ? ps.filter((p) => p.precoPromo) : filtro === 'Novidades' ? recentes.slice(0, 12) : filtro ? ps.filter((p) => grupoCategoria ? grupoCategoria.categorias.includes(p.categoria) : p.categoria === filtro) : ps;
   const novos = new Set(recentes.slice(0, 4).map((p) => p.id));
   const destaques = [...ps.filter((p) => p.destaque), ...recentes].filter((p, i, a) => a.indexOf(p) === i).filter((p) => /camis|polo/i.test(p.categoria + ' ' + p.nome)).slice(0, 6);
   const temOferta = ps.some((p) => p.precoPromo);

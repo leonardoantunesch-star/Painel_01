@@ -591,7 +591,6 @@ main { flex: 1; }
 .avisos-ciclo { min-height:38px; padding:9px 44px; display:grid; place-items:center; text-align:center; font-size:11px; line-height:1.5; }
 .aviso-slide:not([hidden]) { animation:aviso-entrar .5s ease both; }
 .aviso-slide a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
-.aviso-proximo { position:absolute; right:16px; top:0; min-width:32px; height:100%; border:0; background:none; color:#fff; font-size:21px; cursor:pointer; }
 @keyframes aviso-entrar { from { transform:translateY(5px); } to { transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce) { .aviso-slide:not([hidden]) { animation:none; } }
 
@@ -628,8 +627,6 @@ main { flex: 1; }
 .cookies-dialogo .cookies-acoes { margin-top: 18px; }
 .pre-colunas .footer-horarios { color: #595959; }
 .ft .legal-line { color: #555; }
-.aviso-pausa { position: absolute; left: 8px; top: 0; height: 100%; min-width: 32px; border: 0; color: #fff; background: none; font: inherit; cursor: pointer; }
-.aviso-pausa[aria-pressed=true] { font-size: 11px; }
 .fretes label:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
 .form input:not([type=radio]):not([type=checkbox]), .form select, .form textarea { border-color: #767676; }
 .form input[aria-invalid=true], .form textarea[aria-invalid=true] { border-color: var(--bad); }
@@ -660,8 +657,7 @@ main { flex: 1; }
 .novidades-convite-caixa { position: relative; width: min(100%, 560px); padding: 32px; background: #fff; color: #111; }
 .novidades-convite-caixa h2 { margin: 0 0 18px; font-size: clamp(23px, 3vw, 28px); }
 .novidades-convite-caixa p { font-size: 14px; line-height: 1.65; margin-bottom: 22px; }
-.avisos-ciclo { padding-inline: 76px; }
-.aviso-pausa { min-width: 60px; font-size: 10px; }
+.avisos-ciclo { padding-inline: 20px; }
 @media(max-width: 600px) {
   .novidades-convite { min-height: 500px; align-items: flex-end; padding: 20px; }
   .novidades-convite > img { object-position: 40% top; }
@@ -692,3 +688,9 @@ main { flex: 1; }
   .menu-modelos > ul > li > button::after { transition: none; }
 }
 
+
+.menu-sem-modelos { grid-column: 1 / -1; padding: 32px 0; color: #444; }
+@media(min-width: 1081px) {
+  .menu-modelos > ul { gap: clamp(12px, 1.3vw, 24px); }
+  .menu-modelos > ul > li > button { font-size: 11px; }
+}
