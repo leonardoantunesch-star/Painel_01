@@ -61,9 +61,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         </div>
       </section>
 
-      <div className="service-strip"><div className="wrap"><span>Consulte a entrega pelo CEP</span><span>Frete econômico grátis acima de R$ 350</span><span>5% OFF no Pix</span></div></div>
-
-      {cats.length > 0 && <nav className="cats-sec wrap" aria-label="Comprar por categoria">
+{cats.length > 0 && <nav className="cats-sec wrap" aria-label="Comprar por categoria">
         <div className="sec-h"><h2>Estilos</h2></div>
         <Carrossel titulo="Estilos" variante="estilos">{cats.map((k) => {
           const fotos: Record<string, FotoVitrine> = { Camisetas: F.catCamisetas, Camisas: F.catPolos, Polos: F.catPolos, Regatas: F.catRegatas, Moletons: F.catMoletons };
@@ -78,10 +76,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
       <section className="editoriais-estilo wrap" aria-label="Inspirações para vestir">
         <Link href="/?estilo=dia-a-dia" prefetch={false} aria-label="Estilo para o dia a dia — ver camisetas, bermudas e shorts">
-          <img src="/editorial/dia-a-dia-960.webp" srcSet="/editorial/dia-a-dia-480.webp 480w, /editorial/dia-a-dia-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw" alt="Modelo com camiseta azul Heel Clothing. Estilo para o dia a dia." width={960} height={1280} loading="lazy" decoding="async" />
+          <img src="/editorial/dia-a-dia-natural-768.webp" srcSet="/editorial/dia-a-dia-natural-480.webp 480w, /editorial/dia-a-dia-natural-768.webp 768w" sizes="(max-width: 600px) 100vw, 50vw" alt="Modelo com camiseta azul Heel Clothing. Estilo para o dia a dia." width={960} height={1280} loading="lazy" decoding="async" />
         </Link>
         <Link href="/?estilo=para-sair" prefetch={false} aria-label="Pronto para sair — ver camisas, polos e calças">
-          <img src="/editorial/pronto-para-sair-960.webp" srcSet="/editorial/pronto-para-sair-480.webp 480w, /editorial/pronto-para-sair-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw" alt="Modelo com polo laranja. Pronto para sair." width={960} height={1280} loading="lazy" decoding="async" />
+          <img src="/editorial/pronto-para-sair-natural-768.webp" srcSet="/editorial/pronto-para-sair-natural-480.webp 480w, /editorial/pronto-para-sair-natural-768.webp 768w" sizes="(max-width: 600px) 100vw, 50vw" alt="Modelo com polo laranja. Pronto para sair." width={960} height={1280} loading="lazy" decoding="async" />
         </Link>
       </section>
 
