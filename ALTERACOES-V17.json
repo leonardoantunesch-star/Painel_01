@@ -1,0 +1,9 @@
+{
+  "alterados": [
+    "apps/loja/src/app/globals.css",
+    "apps/loja/src/app/page.tsx",
+    "apps/loja/src/components/AvisosTopo.tsx"
+  ],
+  "inalterados": 322,
+  "removidos": []
+}

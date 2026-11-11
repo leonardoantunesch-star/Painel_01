@@ -83,11 +83,37 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         </div>
       </section>
 
+      <section className="novidades-convite wrap" aria-labelledby="h-novidades-convite">
+        <img src="/vitrine/azul-frente-1080.webp" alt="Modelo com camiseta azul da Eder Modas" width={1080} height={1350} loading="lazy" />
+        <div className="novidades-convite-caixa">
+          <h2 id="h-novidades-convite">Novidades Eder Modas</h2>
+          <p>Quer acompanhar as peças que chegam à loja? Fale com nossa equipe pelo WhatsApp e peça para receber as novidades.</p>
+          <a className="btn" href={wa + '?text=' + encodeURIComponent('Olá! Quero saber como receber as novidades da Eder Modas pelo WhatsApp.')} target="_blank" rel="noopener noreferrer">Quero receber novidades<span className="sr"> pelo WhatsApp, abre em nova aba</span></a>
+        </div>
+      </section>
       <section className="sobre-resumo wrap" aria-labelledby="h-sobre-resumo">
-        <h2 id="h-sobre-resumo">Eder Modas, moda masculina em Itaúna</h2>
-        <p>Da camiseta para o dia a dia à polo para sair, nossa coleção reúne peças para vestir do seu jeito.</p>
-        <p>Somos revendedores oficiais Heel Clothing. Compre no site para receber em casa ou retire na loja em Itaúna.</p>
-        <Link className="sobre-resumo-link" href="/sobre">Ver mais<span className="sr"> sobre a Eder Modas</span></Link>
+        <h2 id="h-sobre-resumo">Eder Modas, moda masculina para vestir do seu jeito</h2>
+        <p>Em Itaúna, a Eder Modas reúne camisetas, camisas, peças de manga longa, moletons e regatas. Encontre combinações para o trabalho, os passeios e os momentos de descanso.</p>
+        <p>Explore a coleção, confira os tamanhos disponíveis e conte com nossa equipe para escolher suas peças.</p>
+        <details className="sobre-expansivel">
+          <summary className="sobre-resumo-link"><span className="sobre-abrir">Ver mais</span><span className="sobre-fechar">Ver menos</span><span className="sr"> sobre a Eder Modas</span></summary>
+          <div className="sobre-texto">
+            <h3>Do básico às combinações para sair</h3>
+            <p>Uma camiseta com jeans, uma camisa com bermuda ou um moletom para os dias mais frescos. Comece pelas peças que você gosta de usar e descubra outras combinações na nossa <Link href="/?todas=1">coleção masculina</Link>.</p>
+            <h3>Heel Clothing na Eder Modas</h3>
+            <p>Somos revendedores oficiais <a href="https://www.heelclothing.com.br/" target="_blank" rel="noopener noreferrer">Heel Clothing</a>. Confira os modelos disponíveis na loja e acompanhe as <Link href="/?c=Novidades">novidades</Link> da coleção.</p>
+            <h3>Quais peças encontro na loja?</h3>
+            <p>O catálogo reúne camisas, camisetas, manga longa, moletons e regatas. Na página de cada produto, você encontra as opções disponíveis para escolher tamanho e cor.</p>
+            <h3>Como escolher meu tamanho?</h3>
+            <p>Confira as informações da peça e, se tiver dúvida sobre medidas ou caimento, <a href={wa} target="_blank" rel="noopener noreferrer">fale com nossa equipe pelo WhatsApp</a> antes de finalizar o pedido.</p>
+            <h3>Compre online e receba ou retire em Itaúna</h3>
+            <p>Consulte a entrega pelo CEP ou escolha retirar na loja. Para retirada, aguarde a confirmação de que seu pedido está pronto. Veja as <Link href="/entregas">condições de entrega e frete econômico grátis acima de R$ 350</Link>.</p>
+            <h3>Pix e cartão</h3>
+            <p>As peças têm 5% de desconto no Pix. Você também pode pagar com cartão pelo Mercado Pago e conferir o total antes de concluir. Consulte as <Link href="/pagamentos">formas de pagamento</Link>.</p>
+            <h3>Vista sua presença</h3>
+            <p>Escolha as peças que combinam com você. A Eder Modas está em Itaúna e também atende pelo site e pelo WhatsApp.</p>
+          </div>
+        </details>
       </section>
       </>}
 

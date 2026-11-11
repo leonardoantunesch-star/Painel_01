@@ -644,3 +644,27 @@ main { flex: 1; }
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Apresentação expansível e convite de novidades. */
+.sobre-expansivel { display: flex; flex-direction: column; align-items: center; }
+.sobre-expansivel > summary { order: 2; list-style: none; cursor: pointer; }
+.sobre-expansivel > summary::-webkit-details-marker { display: none; }
+.sobre-expansivel .sobre-fechar { display: none; }
+.sobre-expansivel[open] .sobre-abrir { display: none; }
+.sobre-expansivel[open] .sobre-fechar { display: inline; }
+.sobre-texto { order: 1; width: 100%; }
+.sobre-texto h3 { margin: 24px 0 8px; font-size: 16px; line-height: 1.4; }
+.sobre-texto a { text-decoration: underline; text-underline-offset: 3px; }
+.novidades-convite { position: relative; min-height: 340px; display: flex; align-items: center; justify-content: flex-end; padding: 32px; overflow: hidden; }
+.novidades-convite > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.novidades-convite-caixa { position: relative; width: min(100%, 560px); padding: 32px; background: #fff; color: #111; }
+.novidades-convite-caixa h2 { margin: 0 0 18px; font-size: clamp(23px, 3vw, 28px); }
+.novidades-convite-caixa p { font-size: 14px; line-height: 1.65; margin-bottom: 22px; }
+.avisos-ciclo { padding-inline: 76px; }
+.aviso-pausa { min-width: 60px; font-size: 10px; }
+@media(max-width: 600px) {
+  .novidades-convite { min-height: 500px; align-items: flex-end; padding: 20px; }
+  .novidades-convite > img { object-position: 40% top; }
+  .novidades-convite-caixa { padding: 24px; }
+  .novidades-convite-caixa .btn { width: 100%; }
+}
