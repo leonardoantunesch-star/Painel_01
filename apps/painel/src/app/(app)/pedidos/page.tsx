@@ -2,7 +2,7 @@ import { AbasVendas } from './abas';
 import Link from 'next/link';
 import { exigir } from '@/lib/auth';
 import { db, pedidos, usuarios, brl } from '@eder/db';
-import { desc, eq, type SQL } from 'drizzle-orm';
+import { desc, eq, getTableColumns, type SQL } from 'drizzle-orm';
 import { nomesClientes } from '@/lib/dados';
 import { mudarPedido } from './actions';
 
@@ -18,7 +18,9 @@ export default async function Pedidos({ searchParams }: { searchParams: Promise<
   const u = await exigir('pedidos');
   const sp = await searchParams; const st = sp.st ?? 'aguardando';
   const cond: SQL | undefined = ST[st] ? eq(pedidos.status, st as never) : undefined;
-  const [ps, nomes, us] = await Promise.all([db.select().from(pedidos).where(cond).orderBy(desc(pedidos.criadoEm)).limit(80), nomesClientes(), db.select({ id: usuarios.id, nome: usuarios.nome }).from(usuarios)]);
+  // A lista não precisa da coluna nova de checkout: funciona também antes da migração da loja.
+  const { checkout: _checkout, ...camposPedidos } = getTableColumns(pedidos);
+  const [ps, nomes, us] = await Promise.all([db.select(camposPedidos).from(pedidos).where(cond).orderBy(desc(pedidos.criadoEm)).limit(80), nomesClientes(), db.select({ id: usuarios.id, nome: usuarios.nome }).from(usuarios)]);
   const vend = new Map(us.map((x) => [x.id, x.nome]));
   const fin = u.papel !== 'atendimento';
   return (

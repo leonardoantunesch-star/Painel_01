@@ -3,14 +3,15 @@ import { z } from 'zod';
 import { randomInt } from 'crypto';
 import { redirect } from 'next/navigation';
 import { db, clientes, acessos, contas, wa, mp, type mp as MP } from '@eder/db';
-import { and, desc, eq, gt, sql } from 'drizzle-orm';
+import { and, desc, eq, gt, lt, sql } from 'drizzle-orm';
+import { telefoneBrasil } from '@/lib/validacao';
 import { dentroDoLimite, loja } from '@/lib/dados';
 import { areaLigada, clienteAtual, entrarCliente, hashCodigo, iguais, sairCliente, soDigitos } from '@/lib/cliente';
 
 const GENERICO = 'Se o número tiver compras na loja, enviamos um código pelo WhatsApp. Ele vale por 10 minutos.';
 
 async function clientePorTelefone(tel: string) {
-  const d = soDigitos(tel).replace(/^55(?=\d{10,11}$)/, '');
+  const d = telefoneBrasil(tel);
   if (d.length < 10 || d.length > 11) return null;
   const [c] = await db.select().from(clientes).where(sql`regexp_replace(coalesce(${clientes.telefone}, ''), '\\D', '', 'g') in (${d}, ${'55' + d})`).limit(1);
   return c ?? null;
@@ -19,7 +20,7 @@ async function clientePorTelefone(tel: string) {
 export async function pedirCodigo(_: unknown, fd: FormData): Promise<{ erro: string; aviso: string; telefone: string }> {
   const tel = String(fd.get('telefone') || '').slice(0, 20);
   if (!areaLigada() || !wa.waModeloCodigo()) return { erro: 'A área do cliente ainda não está disponível. Fale com a loja pelo WhatsApp.', aviso: '', telefone: '' };
-  if (soDigitos(tel).length < 10) return { erro: 'Escreva o WhatsApp com DDD, por exemplo 37 99999-9999.', aviso: '', telefone: tel };
+  if (!telefoneBrasil(tel)) return { erro: 'Escreva o WhatsApp com DDD, por exemplo 37 99999-9999.', aviso: '', telefone: tel };
   if (!(await dentroDoLimite('codigo', 5, 15))) return { erro: 'Muitos pedidos de código. Tente de novo em 15 minutos.', aviso: '', telefone: tel };
   const c = await clientePorTelefone(tel);
   if (c && c.telefone) {
@@ -34,14 +35,19 @@ export async function pedirCodigo(_: unknown, fd: FormData): Promise<{ erro: str
 }
 
 export async function confirmarCodigo(_: unknown, fd: FormData): Promise<{ erro: string; aviso: string; telefone: string }> {
-  const tel = String(fd.get('telefone') || '').slice(0, 20), cod = soDigitos(String(fd.get('codigo') || ''));
+  const tel = String(fd.get('telefone') || '').slice(0, 20), cod = soDigitos(String(fd.get('codigo') || '').slice(0, 20));
   const ruim = { erro: 'Código errado ou vencido. Peça um novo código.', aviso: GENERICO, telefone: tel };
   if (cod.length !== 6) return { ...ruim, erro: 'O código tem 6 números.' };
+  if (!telefoneBrasil(tel) || !(await dentroDoLimite('confirmar-codigo', 20, 15))) return ruim;
   const c = await clientePorTelefone(tel); if (!c) return ruim;
   const [a] = await db.select().from(acessos).where(and(eq(acessos.clienteId, c.id), eq(acessos.usado, false), gt(acessos.expira, new Date()))).orderBy(desc(acessos.criadoEm)).limit(1);
   if (!a || a.tentativas >= 5) return ruim;
-  if (!iguais(a.codigoHash, hashCodigo(cod))) { await db.update(acessos).set({ tentativas: a.tentativas + 1 }).where(eq(acessos.id, a.id)); return ruim; }
-  await db.update(acessos).set({ usado: true }).where(eq(acessos.id, a.id));
+  const valido = iguais(a.codigoHash, hashCodigo(cod));
+  const [tentativa] = await db.update(acessos)
+    .set({ usado: valido, tentativas: sql`${acessos.tentativas} + 1` })
+    .where(and(eq(acessos.id, a.id), eq(acessos.usado, false), lt(acessos.tentativas, 5), gt(acessos.expira, new Date())))
+    .returning({ id: acessos.id });
+  if (!valido || !tentativa) return ruim;
   await entrarCliente(c.id);
   redirect('/conta/painel');
 }

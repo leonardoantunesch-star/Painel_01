@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { contato, whatsappUrl } from '@/lib/contato';
 import { loja, catalogo } from '@/lib/dados';
 import { Suspense } from 'react';
+import { Cookies, PreferenciasCookies } from '@/components/Cookies';
+import { IdentificacaoEmpresa } from '@/components/IdentificacaoEmpresa';
+import { dadosEmpresa } from '@/lib/empresa';
+import { idAnalytics } from '@/lib/medicao';
 import { BotaoSacola } from '@/components/Sacola';
 import { AntesRodape } from '@/components/AntesRodape';
 import { fotoVitrine } from '@/lib/fotos-vitrine';
@@ -13,7 +17,7 @@ import { LogoCompleta, Monograma } from '@/components/Marca';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   const l = await loja();
-  return { title: { default: `${l.nome}${l.cidade ? ' · ' + l.cidade : ''}`, template: `%s · ${l.nome}` }, description: `Moda masculina da ${l.nome}${l.cidade ? ' em ' + l.cidade : ''}. Entrega para todo o Brasil, frete grátis acima de R$ 350 e 5% OFF no Pix.`, robots: process.env.LOJA_PUBLICADA === '1' ? undefined : { index: false, follow: false } };
+  return { title: { default: `${l.nome}${l.cidade ? ' · ' + l.cidade : ''}`, template: `%s · ${l.nome}` }, description: `Moda masculina da ${l.nome}${l.cidade ? ' em ' + l.cidade : ''}. Consulte a entrega pelo CEP. Frete econômico grátis acima de R$ 350 e 5% OFF no Pix.`, robots: process.env.LOJA_PUBLICADA === '1' ? undefined : { index: false, follow: false } };
 }
 
 export default async function Root({ children }: { children: React.ReactNode }) {
@@ -35,11 +39,13 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         marca={<><LogoCompleta className="logo-g" decorativa /><Monograma className="logo-p" decorativa /><span className="sr">{l.nome}, página inicial</span></>}
         marcaMenu={<LogoCompleta className="logo-menu" titulo={l.nome} />}
         sacola={<BotaoSacola />} /></Suspense>
+      <Suspense fallback={null}><Cookies analyticsId={idAnalytics(process.env.GA_MEASUREMENT_ID)} /></Suspense>
       <main id="conteudo" tabIndex={-1}>{children}</main>
       <AntesRodape loja={l} />
       <footer className="ft"><div className="wrap">
         <div className="ft-brand"><LogoCompleta className="logo-ft" titulo={`${l.nome} for man`} /><span>Moda masculina em Itaúna.</span></div>
-        <div className="ft-final-links"><Link href="/conta">Minha conta</Link><Link href="/trocas">Trocas e devoluções</Link><Link href="/privacidade">Privacidade</Link><a href={contato.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></div>
+        <div className="ft-final-links"><Link href="/conta">Minha conta</Link><Link href="/trocas">Trocas e devoluções</Link><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link><Link href="/privacidade/solicitacoes">Direitos sobre seus dados</Link><PreferenciasCookies /><a href={contato.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></div>
+        <IdentificacaoEmpresa empresa={dadosEmpresa(l)} />
         <p className="legal-line">© {new Date().getFullYear()} {l.nome}. Todos os direitos reservados. Desenvolvido por <a href="https://nexora13-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Nexora ↗</a>.</p>
         {process.env.LOJA_PUBLICADA !== '1' && <aside className="aviso-exemplo" aria-label="Aviso">Loja em montagem: produtos e preços de exemplo.</aside>}
       </div></footer>

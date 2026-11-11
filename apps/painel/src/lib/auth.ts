@@ -7,8 +7,8 @@ import { and, eq, gt, sql } from 'drizzle-orm';
 import { createHash } from 'crypto';
 
 export type Papel = 'dono' | 'financeiro' | 'atendimento';
-export const COOKIE = 'eder_sessao';
-const DURACAO_H = 12;
+export const COOKIE = 'eder_sessao_v2';
+const DURACAO_H = 1;
 
 export function segredo() {
   const s = process.env.SESSION_SECRET;
@@ -21,9 +21,12 @@ const versao = (senhaHash: string) => createHash('sha256').update(senhaHash).dig
 
 export async function criarSessao(id: number, senhaHash: string) {
   const token = await new SignJWT({ v: versao(senhaHash) }).setProtectedHeader({ alg: 'HS256' }).setSubject(String(id)).setIssuedAt().setExpirationTime(`${DURACAO_H}h`).sign(segredo());
-  (await cookies()).set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: DURACAO_H * 3600 });
+  const c = await cookies();
+  c.delete('eder_sessao');
+  c.set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/' });
+  c.set('eder_entrada_v2', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 30 });
 }
-export async function encerrarSessao() { (await cookies()).delete(COOKIE); }
+export async function encerrarSessao() { const c = await cookies(); c.delete(COOKIE); c.delete('eder_sessao'); c.delete('eder_entrada_v2'); }
 
 // Lê a sessão e confere o usuário no banco a cada pedido (papel e "ativo" sempre atualizados).
 export async function usuarioAtual() {

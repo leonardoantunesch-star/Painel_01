@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { AvisosTopo } from './AvisosTopo';
 import { MenuModelos, type GrupoMenu } from './MenuModelos';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
@@ -44,7 +45,7 @@ export function Cabecalho({ cats, temOferta, gruposMenu, marca, marcaMenu, sacol
 
   return (
     <header className="hd">
-      <div className="faixa-topo"><div className="topo-mensagens"><span>5% OFF em compras no PIX</span><span>Revendedor oficial <a href="https://www.heelclothing.com.br/" target="_blank" rel="noopener noreferrer">Heel Clothing</a></span><span>Entrega para todo o Brasil · Frete grátis acima de R$ 350</span></div></div>
+      <AvisosTopo />
       <div className="hd-bar">
         <Link className="logo" href="/">{marca}</Link>
         <MenuModelos key={path + qsTxt} grupos={gruposMenu} />

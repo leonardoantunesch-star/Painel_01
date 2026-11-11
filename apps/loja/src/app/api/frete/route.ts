@@ -7,8 +7,8 @@ const Entrada = z.object({ cep: z.string().regex(/^\d{8}$/), itens: z.array(z.ob
 export async function POST(req: Request) {
   const entrada = Entrada.safeParse(await req.json().catch(() => null));
   if (!entrada.success) return Response.json({ erro: 'Confira o CEP e os itens da sacola.' }, { status: 400 });
-  if (!await dentroDoLimite('frete', 20, 15)) return Response.json({ erro: 'Aguarde um pouco antes de consultar novamente.' }, { status: 429 });
   try {
+    if (!await dentroDoLimite('frete', 20, 15)) return Response.json({ erro: 'Aguarde um pouco antes de consultar novamente.' }, { status: 429 });
     const itens = [];
     for (const item of entrada.data.itens) {
       const [p] = await db.select().from(produtos).where(and(eq(produtos.id, item.produtoId), eq(produtos.ativo, true)));
@@ -17,8 +17,8 @@ export async function POST(req: Request) {
     }
     const opcoes = await cotarFrete(entrada.data.cep, itens);
     return Response.json({ opcoes, erro: opcoes.length ? undefined : 'Não encontramos entrega para esse CEP. Fale com a loja.' }, { headers: { 'Cache-Control': 'no-store' } });
-  } catch (e) {
-    console.error('Frete:', (e as Error).message);
+  } catch {
+    console.error('Falha ao consultar frete.');
     return Response.json({ erro: 'Não foi possível consultar o frete agora. Tente novamente ou fale com a loja.' }, { status: 503 });
   }
 }

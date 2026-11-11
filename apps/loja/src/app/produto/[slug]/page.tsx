@@ -21,7 +21,7 @@ export default async function Produto({ params }: { params: Promise<{ slug: stri
         <p className="small"><Link href="/">Início</Link> / <Link href={`/?c=${encodeURIComponent(p.categoria)}`}>{p.categoria}</Link></p>
         <h1 style={{ fontSize: 'clamp(28px,3.2vw,40px)' }}>{p.nome}</h1>
         <Preco valor={preco} anterior={p.precoPromo ? p.preco : null} />
-        <p className="small">Entrega para todo o Brasil. <Link href="/entregas">Frete grátis acima de R$ 350</Link>.</p>
+        <p className="small">Consulte a entrega pelo CEP. <Link href="/entregas">Frete econômico grátis acima de R$ 350</Link>.</p>
         <p style={{ color: 'var(--ink-2)' }}>{p.descricao}</p>
         <Comprar p={{ id: p.id, slug: p.slug, nome: p.nome, preco, cores: p.cores, estoque: p.estoque, imagem: fs[0] ? `/img/${fs[0].id}` : p.imagem || '' }} />
         <p className="small">Comprou pelo site? Você pode desistir em até 7 dias depois de receber. <Link href="/trocas">Trocas e devoluções</Link></p>

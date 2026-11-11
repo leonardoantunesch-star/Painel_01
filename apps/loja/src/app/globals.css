@@ -353,7 +353,7 @@ main { flex: 1; }
 .carrossel-estilos .cat-img { height: auto; aspect-ratio: 2 / 3; }
 /* Todas as fotos selecionadas têm proporção 4:5. O cartão mais estreito corta apenas as laterais. */
 .carrossel-estilos .cat-img img { object-fit: cover; object-position: center top; }
-.carrossel-estilos a::after { content: ''; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events: none; }
+.carrossel-estilos a::after { content: ''; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.65) 66%, rgba(0,0,0,.8)); pointer-events: none; }
 .carrossel-estilos .cat-nome { position: absolute; z-index: 1; left: 24px; right: 18px; bottom: 24px; display: block; color: #fff; font-size: 13px; font-weight: 500; letter-spacing: .01em; line-height: 1.4; text-transform: uppercase; }
 .carrossel-estilos .cat-nome span { display: none; }
 .carrossel-estilos a:hover .cat-nome { text-decoration: underline; text-underline-offset: 5px; }
@@ -446,7 +446,7 @@ main { flex: 1; }
 .editorial.editorial-campanha { position:relative; isolation:isolate; display:flex; align-items:flex-end; padding:0; min-height:clamp(460px,45vw,680px); overflow:hidden; background:#000; }
 .campanha-fotos { position:absolute; inset:0; z-index:-2; display:grid; grid-template-columns:1fr 1fr; }
 .campanha-fotos img { width:100%; height:100%; min-height:0; object-fit:cover; object-position:center top; }
-.editorial-campanha::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.05) 75%); }
+.editorial-campanha::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.6) 33%,rgba(0,0,0,.05) 75%); }
 .editorial-campanha .editorial-copy { width:min(1600px,calc(100% - 96px)); margin:0 auto; padding:48px 0; }
 .editorial-campanha h1 { font-size:clamp(40px,4.5vw,68px); }
 .editorial-campanha .editorial-copy p { max-width:44ch; margin-top:16px; }
@@ -586,3 +586,61 @@ main { flex: 1; }
 .pre-social { max-width:1400px; }
 @media(max-width:1200px) { .pre-colunas { grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 28px; } .footer-miolo { min-height:330px; } }
 @media(max-width:760px) { .pre-colunas { grid-template-columns:1fr 1fr; gap:32px 20px; } .pre-colunas h2 { font-size:19px; margin-bottom:16px; } .footer-miolo { min-height:0; } .footer-coluna { padding-top:24px; border-top:1px solid #ddd; } .pre-colunas .pre-acao { margin-top:20px; padding-top:0; min-height:44px; } }
+
+.faixa-topo { position:relative; }
+.avisos-ciclo { min-height:38px; padding:9px 44px; display:grid; place-items:center; text-align:center; font-size:11px; line-height:1.5; }
+.aviso-slide:not([hidden]) { animation:aviso-entrar .5s ease both; }
+.aviso-slide a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.aviso-proximo { position:absolute; right:16px; top:0; min-width:32px; height:100%; border:0; background:none; color:#fff; font-size:21px; cursor:pointer; }
+@keyframes aviso-entrar { from { transform:translateY(5px); } to { transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .aviso-slide:not([hidden]) { animation:none; } }
+
+/* A categoria ocupa toda a altura da barra: sem lacuna até o painel. */
+.hd-bar > .menu-modelos { align-self: stretch; align-items: center; }
+
+.sobre-resumo { padding-block: clamp(36px, 5vw, 64px); text-align: center; }
+.sobre-resumo h2 { font-size: clamp(18px, 2vw, 24px); font-weight: 800; margin: 0 0 12px; }
+.sobre-resumo p { max-width: 76ch; margin: 6px auto 0; color: #444; font-size: 14px; line-height: 1.65; }
+.sobre-resumo-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; padding: 8px 18px; border: 1px solid #111; border-radius: 3px; color: #111; font-size: 12px; font-weight: 700; text-transform: uppercase; text-decoration: none; }
+.sobre-resumo-link:hover { color: #fff; background: #111; }
+.pre-social-redes { display: grid; gap: 12px; }
+.pre-social-redes .rede-grupo { display: grid; grid-template-columns: 142px 29px; gap: 12px; }
+
+/* Políticas, consentimento e ajustes de acessibilidade */
+.pagina-politica h1 { font-size: clamp(28px, 4vw, 44px); }
+.pagina-politica li + li { margin-top: 8px; }
+.pagina-politica a:not(.btn), .cookies-aviso a { text-decoration: underline; text-underline-offset: 3px; }
+.politicas-links { display: flex; flex-wrap: wrap; gap: 0 20px; border-top: 1px solid #ddd; margin-top: 16px; padding-top: 12px; }
+.politicas-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.identificacao-empresa { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; font-style: normal; font-size: 12px; color: #444; overflow-wrap: anywhere; }
+.identificacao-empresa a { color: inherit; min-height: 44px; display: inline-flex; align-items: center; }
+.ft .identificacao-empresa { justify-content: center; }
+.cookies-preferencias { background: none; border: 0; color: #252525; font: inherit; padding: 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ft-final-links .cookies-preferencias { font-size: 10px; }
+.cookies-aviso { background: #f4f4f4; color: #171717; padding: 16px clamp(16px, 4vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; border-bottom: 1px solid #ddd; }
+.cookies-aviso p, .cookies-dialogo p { font-size: 14px; line-height: 1.55; color: #333; margin: 6px 0; }
+.cookies-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.cookies-acoes .btn { min-height: 44px; font-size: 11px; }
+.cookies-dialogo { width: min(530px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: clamp(18px, 4vw, 32px); border: 1px solid #333; background: #fff; color: #171717; }
+.cookies-dialogo::backdrop { background: rgba(0,0,0,.55); }
+.cookies-dialogo label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; }
+.cookies-dialogo input { width: 20px; height: 20px; accent-color: #111; }
+.cookies-dialogo .cookies-acoes { margin-top: 18px; }
+.pre-colunas .footer-horarios { color: #595959; }
+.ft .legal-line { color: #555; }
+.aviso-pausa { position: absolute; left: 8px; top: 0; height: 100%; min-width: 32px; border: 0; color: #fff; background: none; font: inherit; cursor: pointer; }
+.aviso-pausa[aria-pressed=true] { font-size: 11px; }
+.fretes label:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.form input:not([type=radio]):not([type=checkbox]), .form select, .form textarea { border-color: #767676; }
+.form input[aria-invalid=true], .form textarea[aria-invalid=true] { border-color: var(--bad); }
+@media(max-width: 600px) {
+  .cookies-acoes .btn { flex: 1 1 auto; }
+  .cookies-aviso > div { width: 100%; }
+  .ft .identificacao-empresa { justify-content: flex-start; }
+  .cart-item { grid-template-columns: 64px minmax(0, 1fr); }
+  .cart-item > .preco { grid-column: 2; }
+  .field .row > input { min-width: 0; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

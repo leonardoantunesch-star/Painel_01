@@ -8,13 +8,14 @@ import type { Pix } from '@/lib/mp';
 import { pagamentoLigado, criarPixPedido, criarCartao } from '@/lib/pagamento';
 import { precoPix, resumoCompra } from '@/lib/precos';
 import { validarFrete } from '@/lib/frete';
+import { telefoneBrasil } from '@/lib/validacao';
 import { contato, whatsappUrl } from '@/lib/contato';
 
 const Item = z.object({ produtoId: z.number().int().positive(), tamanho: z.string().max(4), cor: z.string().max(40), qtd: z.number().int().min(1).max(10) });
 const Dados = z.object({
   chave: z.string().uuid(),
   nome: z.string().trim().min(2, 'Escreva seu nome.').max(80),
-  whatsapp: z.string().trim().regex(/^[\d\s()+-]{10,20}$/, 'Escreva o WhatsApp com DDD.'),
+  whatsapp: z.string().trim().max(20).refine(v => !!telefoneBrasil(v), 'Escreva o WhatsApp com DDD.'),
   pagamento: z.enum(['pix','cartao']), entrega: z.enum(['retirada','entrega']),
   endereco: z.string().trim().max(200).optional(), cep: z.string().regex(/^\d{8}$/).optional(), freteToken: z.string().max(2000).optional(),
   email: z.string().trim().email('Confira o e-mail.').max(120), site: z.string().max(0).optional(),
@@ -29,10 +30,10 @@ export async function fecharPedido(entrada: unknown): Promise<Resultado> {
   const d = p.data;
   if (d.entrega === 'entrega' && (!d.endereco || d.endereco.length < 8 || !d.cep || !d.freteToken)) return { erro: 'Informe o endereço completo com cidade e estado e calcule o frete.', campo: 'endereco' };
   if (!pagamentoLigado()) return { erro: 'O pagamento online está temporariamente indisponível. Fale com a loja.' };
-  if (!(await dentroDoLimite('pedido', 5, 15))) return { erro: 'Muitas tentativas. Aguarde alguns minutos ou fale com a loja.' };
   const hash = createHash('sha256').update(JSON.stringify(d)).digest('hex');
   const externo = `checkout:${d.chave}`;
   try {
+    if (!(await dentroDoLimite('pedido', 5, 15))) return { erro: 'Muitas tentativas. Aguarde alguns minutos ou fale com a loja.' };
     let [pedido] = await db.select().from(pedidos).where(and(eq(pedidos.canal, 'loja'), eq(pedidos.externoId, externo)));
     if (pedido && pedido.checkout?.hash !== hash) return { erro: 'Este pedido já foi registrado. Confira sua conta antes de iniciar outra compra.' };
     if (!pedido) {
@@ -74,7 +75,7 @@ export async function fecharPedido(entrada: unknown): Promise<Resultado> {
       if (!pedido.checkout?.cartaoUrl) await db.update(pedidos).set({ checkout: { ...pedido.checkout!, cartaoUrl } }).where(eq(pedidos.id, pedido.id));
       return { codigo: pedido.codigo, total: pedido.total, link, cartaoUrl };
     } catch (e) {
-      console.error('Pagamento:', (e as Error).message);
+      console.error('Falha na criação do pagamento do pedido.');
       return { codigo: pedido.codigo, total: pedido.total, link, pagamentoErro: true };
     }
   } catch (e) {

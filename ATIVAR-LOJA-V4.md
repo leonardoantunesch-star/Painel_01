@@ -68,6 +68,24 @@ A migração está pronta, mas não foi executada: nenhuma conexão de banco est
 
 - Cinco chamadas inferiores do rodapé com maior destaque: 13px, peso 800, preto puro, caixa alta, alinhamento uniforme e chevron fino à esquerda, conforme a referência. Links e destinos preservados.
 
+## Revisão 13 — avisos em ciclo e login do painel
+
+- As três mensagens do topo da loja aparecem uma por vez, com cinco segundos por mensagem, transição suave e ciclo contínuo. Link Heel Clothing mantido. O ciclo pausa com mouse ou foco; movimento reduzido desativa a troca automática, mantendo o botão de avanço manual.
+- Painel: cookie de sessão sem Max-Age, token limitado a uma hora e novo nome de cookie para invalidar os acessos anteriores. Uma nova abertura/recarregamento de documento exige login. Navegação interna continua funcionando após autenticação.
+- Um ingresso de até 30 segundos permite a navegação imediatamente após o login; ele é consumido na primeira resposta ou na confirmação de entrada. Retorno de página pelo cache de navegação redireciona para login.
+- Formulário solicita autocomplete desativado. Navegadores e gerenciadores de senhas podem ignorar essa indicação; senhas já gravadas devem ser removidas no navegador.
+- Pedidos: a listagem não consulta a coluna checkout, que não é utilizada nessa tela. Isso evita depender dessa coluna nova enquanto a migração da loja estiver pendente. Outros recursos de checkout ainda exigem a migração documentada.
+- Página de erro de pedidos em português, com nova tentativa, login e código para correlacionar nos logs.
+- Checagem de tipos da loja e dos módulos de autenticação passou. Testes com assinatura JWT real verificaram cookies, validade, reabertura, navegação interna, token inválido e logout.
+- O erro da hospedagem não pôde ser confirmado por logs de produção. A dependência da coluna nova foi corrigida, mas outras causas de servidor/banco exigem os logs da Vercel. Não houve publicação nem alterações no banco real.
+
+## Revisão 14 — estabilidade do menu
+
+- Removido o fechamento imediato ao sair do botão de categoria. O menu aguarda 300 ms para permitir a passagem pelo espaço até o painel e cancela o fechamento ao entrar nele.
+- Ao sair para o fundo, o menu fecha após o intervalo. Clique no fundo, botão fechar, navegação e Escape continuam disponíveis.
+- Clique no botão da categoria mantém o menu aberto, inclusive depois da abertura por hover.
+- Checagem de tipos e teste da sequência de passagem do mouse executados. A interação visual no navegador continua pendente.
+
 ## Visual
 
 - Cabeçalho preto, marca original à esquerda, categorias ao lado e ações à direita, conforme a referência Serafine.
@@ -122,3 +140,7 @@ O número da loja continua omitido até confirmação: a listagem pública infor
 - https://docs.melhorenvio.com.br/reference/calculo-de-fretes-por-produtos
 - https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-preferences/additional-settings/payment-methods
 - https://www.mercadopago.com.br/developers/pt/reference/online-payments/checkout-pro-preferences/create-preference/post
+
+## Revisão 16 · privacidade, segurança e acessibilidade
+
+Consulte [AUDITORIA-LOJA-V16.md](AUDITORIA-LOJA-V16.md) para preencher os dados comerciais, confirmar os fluxos de privacidade e devolução e validar as integrações na Vercel. O Google Analytics é opcional e depende da configuração da propriedade e do consentimento do visitante.

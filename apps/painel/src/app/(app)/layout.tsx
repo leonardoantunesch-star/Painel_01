@@ -1,3 +1,4 @@
+import { EntradaPainel } from '@/components/EntradaPainel';
 import { redirect } from 'next/navigation';
 import { usuarioAtual, PODE } from '@/lib/auth';
 import { sair } from '../login/actions';
@@ -28,6 +29,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const itens = ITENS.filter((i) => PODE[i.area].includes(u.papel)).map(({ area, ...i }) => i);
   return (
     <div className="shell">
+      <EntradaPainel />
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
       <Lateral itens={itens} marca={<LogoCompleta className="brand-g" decorativa />} nome={u.nome} papel={PAPEL[u.papel]}>
         <form action={sair}><button type="submit" className="sair">Sair</button></form>

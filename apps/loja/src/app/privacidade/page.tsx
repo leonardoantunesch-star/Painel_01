@@ -1,24 +1,45 @@
+import Link from 'next/link';
+import { PreferenciasCookies } from '@/components/Cookies';
+import { IdentificacaoEmpresa } from '@/components/IdentificacaoEmpresa';
+import { PaginaPolitica } from '@/components/PaginaPolitica';
 import { loja } from '@/lib/dados';
-export const metadata = { title: 'Privacidade' };
+import { dadosEmpresa } from '@/lib/empresa';
+
+export const metadata = { title: 'Política de Privacidade' };
+
 export default async function Privacidade() {
-  const l = await loja();
-  return (
-    <div className="wrap legal">
-      <div className="draft" role="note"><strong>Rascunho para a loja revisar.</strong> Falta: nome empresarial e CNPJ da loja, e-mail de contato, prazo para guardar pedidos e mensagens, e confirmar a hospedagem (Vercel) e o banco de dados (Supabase).</div>
-      <h1 style={{ fontSize: 'clamp(30px,4vw,44px)' }}>Privacidade</h1>
-      <p>Esta página explica como a {l.nome} usa os dados de quem compra ou fala com a loja.</p>
-      <h2>O que guardamos e para quê</h2>
-      <ul>
-        <li><strong>Pedido:</strong> nome, WhatsApp, e-mail, CEP e endereço (só se escolher entrega) e as peças. Para preparar, cobrar e entregar o pedido (LGPD, art. 7º, V).</li>
-        <li><strong>Opinião:</strong> nome, contato (opcional) e o texto. Para responder e melhorar o atendimento. A mensagem pode ser lida por uma ferramenta de inteligência artificial para separar elogios e problemas, sem seu telefone ou e-mail.</li>
-        <li><strong>Minha conta:</strong> para entrar, mandamos um código de 6 números para o WhatsApp já cadastrado nas suas compras. Guardamos só uma versão cifrada do código, que vale por 10 minutos. O acesso fica salvo no seu navegador por 7 dias, num cookie necessário para o login.</li>
-        <li><strong>Sacola:</strong> fica só no seu navegador, até você finalizar ou limpar.</li>
-      </ul>
-      <p>Não usamos cookies de propaganda nem ferramentas de rastreamento. Os dados de cartão são informados diretamente no ambiente do Mercado Pago.</p>
-      <h2>Com quem os dados podem ser compartilhados</h2>
-      <p>Hospedagem do site e banco de dados (servidores que podem ficar fora do Brasil), WhatsApp (quando você combina o pedido por lá) e, se a loja ligar a inteligência artificial, a Anthropic, que processa o texto das mensagens. O Mercado Pago recebe os dados necessários para processar o pagamento. O Melhor Envio recebe o CEP e os dados das peças para calcular o frete. Não vendemos dados.</p>
-      <h2>Seus direitos</h2>
-      <p>Você pode pedir acesso, correção ou exclusão dos seus dados{l.whatsapp ? ` pelo WhatsApp ${l.whatsapp}` : ''}{l.email ? ` ou pelo e-mail ${l.email}` : ''}. Também pode reclamar à ANPD (gov.br/anpd).</p>
-    </div>
-  );
+  const empresa = dadosEmpresa(await loja());
+  return <PaginaPolitica titulo="Política de Privacidade">
+    <p>Veja quais dados a Eder Modas usa ao atender você, receber um pedido ou oferecer acesso à sua conta.</p>
+    <IdentificacaoEmpresa empresa={empresa} />
+    <h2>Dados usados e finalidades</h2>
+    <ul>
+      <li><strong>Compra e entrega.</strong> Nome, WhatsApp e itens para registrar o pedido e prestar atendimento. O e-mail vai ao processador de pagamento. CEP e endereço são solicitados para entrega.</li>
+      <li><strong>Conta.</strong> Usamos o telefone cadastrado para localizar suas compras e enviar o código de acesso pelo WhatsApp. O código tem validade de dez minutos e é guardado na forma de hash.</li>
+      <li><strong>Opiniões.</strong> Usamos a mensagem e, se informados, nome, nota e contato para atender e melhorar o serviço. O formulário é privado.</li>
+      <li><strong>Segurança.</strong> O controle de tentativas usa um identificador derivado do IP para limitar abusos. A hospedagem pode processar dados de conexão nos registros do serviço.</li>
+    </ul>
+    <p>Tratamos os dados necessários à compra e ao atendimento para executar o pedido, atender solicitações e cumprir obrigações aplicáveis. A medição de navegação é opcional e depende da sua escolha.</p>
+    <h2>Serviços que recebem dados</h2>
+    <ul>
+      <li><strong>Mercado Pago.</strong> Recebe a referência do pedido, um identificador técnico da compra, o e-mail e o valor para gerar e confirmar a cobrança. Os dados de cartão são informados no ambiente do Mercado Pago.</li>
+      <li><strong>Melhor Envio.</strong> Recebe o CEP de destino e os dados dos itens para cotação. Para enviar o pedido, os dados necessários de entrega são compartilhados com o serviço logístico escolhido.</li>
+      <li><strong>WhatsApp.</strong> Processa o número e o conteúdo das conversas ou códigos enviados pelo canal.</li>
+      <li><strong>Hospedagem e banco de dados.</strong> Processam ou guardam informações necessárias para operar o site e o painel.</li>
+      <li><strong>Análise de atendimento.</strong> Quando a loja habilita o recurso, a Anthropic pode processar textos de atendimento e informações operacionais no painel. Evite escrever dados sensíveis na mensagem.</li>
+    </ul>
+    <p>Esses serviços podem processar informações fora do Brasil, conforme a infraestrutura contratada.</p>
+    <h2>Armazenamento e retenção</h2>
+    <p>Dados de pedidos e contatos ficam no sistema da loja para atendimento, execução da compra e obrigações aplicáveis. A retenção varia conforme o tipo de registro. Você pode pedir informações sobre o prazo aplicável ao seu cadastro pelo canal abaixo.</p>
+    <h2 id="cookies">Cookies e armazenamento no navegador</h2>
+    <ul>
+      <li><strong>Necessários.</strong> A sacola fica neste navegador até ser limpa ou a compra ser concluída. A sessão da conta pode durar até sete dias. A chave da tentativa de compra fica na sessão da aba para evitar pedidos duplicados.</li>
+      <li><strong>Preferências.</strong> Sua escolha sobre análises fica neste navegador por até 180 dias e pode ser alterada a qualquer momento.</li>
+      <li><strong>Análises opcionais.</strong> Se configurado e autorizado, o Google Analytics usa identificadores de navegador e informações de navegação para medir acessos à página inicial e aos produtos. A integração não envia dados de formulários nem termos de busca nas visualizações configuradas.</li>
+    </ul>
+    <p><PreferenciasCookies /></p>
+    <h2>Seus direitos</h2>
+    <p>Você pode solicitar acesso, correção, exclusão quando aplicável, informações sobre compartilhamento e revogação do consentimento. Registros que precisem ser conservados por obrigação legal ou outra hipótese prevista na LGPD são avaliados separadamente.</p>
+    <p><Link className="btn line" href="/privacidade/solicitacoes">Solicitar acesso, correção ou exclusão</Link></p>
+  </PaginaPolitica>;
 }

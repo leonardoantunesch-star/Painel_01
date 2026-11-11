@@ -58,7 +58,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         </div>
       </section>
 
-      <div className="service-strip"><div className="wrap"><span>Entregamos em todo o Brasil</span><span>Frete grátis acima de R$ 350</span><span>5% OFF no Pix</span></div></div>
+      <div className="service-strip"><div className="wrap"><span>Consulte a entrega pelo CEP</span><span>Frete econômico grátis acima de R$ 350</span><span>5% OFF no Pix</span></div></div>
 
       {cats.length > 0 && <nav className="cats-sec wrap" aria-label="Comprar por categoria">
         <div className="sec-h"><h2>Estilos</h2></div>
@@ -75,12 +75,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
       <section className="loja-sec" aria-labelledby="h-loja">
         <div className="loja-txt">
-          <span className="eyebrow">Em Itaúna, perto de você</span><h2 id="h-loja">Da nossa loja.<br />Para todo o Brasil.</h2>
-          <p>Receba em casa ou retire na Eder Modas, em Itaúna. Frete grátis acima de R$ 350 e 5% de desconto nas peças pagas com Pix.</p>
+          <span className="eyebrow">Em Itaúna, perto de você</span><h2 id="h-loja">Compre online.<br />Receba ou retire.</h2>
+          <p>Receba em casa ou retire na Eder Modas, em Itaúna. Frete econômico grátis acima de R$ 350 e 5% de desconto nas peças pagas com Pix.</p>
           <div className="row" style={{ marginTop: 28 }}>
             {wa ? <a className="btn claro" href={wa} target="_blank" rel="noopener">Separar meu tamanho<span className="sr"> no WhatsApp (abre em nova aba)</span></a> : <Link className="btn claro" href="/?todas=1">Ver as peças</Link>}
           </div>
         </div>
+      </section>
+
+      <section className="sobre-resumo wrap" aria-labelledby="h-sobre-resumo">
+        <h2 id="h-sobre-resumo">Eder Modas, moda masculina em Itaúna</h2>
+        <p>Da camiseta para o dia a dia à polo para sair, nossa coleção reúne peças para vestir do seu jeito.</p>
+        <p>Somos revendedores oficiais Heel Clothing. Compre no site para receber em casa ou retire na loja em Itaúna.</p>
+        <Link className="sobre-resumo-link" href="/sobre">Ver mais<span className="sr"> sobre a Eder Modas</span></Link>
       </section>
       </>}
 

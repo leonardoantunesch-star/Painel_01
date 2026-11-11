@@ -20,8 +20,10 @@ export function AntesRodape({ loja: l }: { loja: Loja }) {
       <nav className="footer-coluna" aria-label="Sobre a gente"><h2>Sobre a gente</h2><div className="footer-miolo footer-lista"><Link href="/sobre">Conheça a Eder Modas</Link><Link href="/sobre#heel-clothing">Heel Clothing</Link><Link href="/entregas">Nossa loja e entregas</Link><Link href="/opiniao">Fale com a gente</Link><Link href="/privacidade">Política de privacidade</Link><ConexaoSegura /></div><Link className="pre-acao" href="/sobre">Site institucional</Link></nav>
     </div>
     <div className="pre-social">
-      <div className="rede-grupo"><span>SIGA A GENTE:</span><a className="rede-icone" href={contato.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da Eder Modas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a></div>
-      <div className="rede-grupo"><span>ENTRE EM CONTATO:</span><a className="rede-icone" href={whatsappUrl(l.whatsapp || contato.telefone)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Eder Modas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18 4 21l4-1a9 9 0 1 0-3-2Z"/><path d="m8 7 2 3-1 1c1 2 2 3 4 4l1-1 3 2c-1 3-4 2-7 0S6 10 8 7Z"/></svg></a></div>
+      <div className="pre-social-redes">
+        <div className="rede-grupo"><span>SIGA A GENTE:</span><a className="rede-icone" href={contato.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da Eder Modas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a></div>
+        <div className="rede-grupo"><span>ENTRE EM CONTATO:</span><a className="rede-icone" href={whatsappUrl(l.whatsapp || contato.telefone)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Eder Modas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18 4 21l4-1a9 9 0 1 0-3-2Z"/><path d="m8 7 2 3-1 1c1 2 2 3 4 4l1-1 3 2c-1 3-4 2-7 0S6 10 8 7Z"/></svg></a></div>
+      </div>
       <span className="pre-pais">Brasil · R$</span>
     </div>
   </section>;
