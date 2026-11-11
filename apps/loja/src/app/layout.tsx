@@ -6,6 +6,7 @@ import { loja, catalogo } from '@/lib/dados';
 import { Suspense } from 'react';
 import { BotaoSacola } from '@/components/Sacola';
 import { AntesRodape } from '@/components/AntesRodape';
+import { fotoVitrine } from '@/lib/fotos-vitrine';
 import { Cabecalho } from '@/components/Cabecalho';
 import { LogoCompleta, Monograma } from '@/components/Marca';
 
@@ -20,12 +21,16 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   // O menu mostra só as categorias que têm peças à venda (e "Ofertas" quando há promoção).
   const ps = await catalogo().catch(() => []);
   const cats = [...new Set(ps.map((p) => p.categoria))];
+  const gruposMenu = ['Novidades', ...cats, ...(ps.some(p => p.precoPromo) ? ['Ofertas'] : [])].map(nome => {
+    const modelos = (nome === 'Novidades' ? [...ps].sort((a,b) => b.id-a.id) : nome === 'Ofertas' ? ps.filter(p => p.precoPromo) : ps.filter(p => p.categoria === nome)).slice(0,3);
+    return { nome, href: `/?c=${encodeURIComponent(nome)}`, modelos: modelos.map(p => ({ nome: p.nome, href: `/produto/${p.slug}`, imagem: fotoVitrine(p.imagem) })) };
+  }).filter(g => g.modelos.length > 0);
   const temOferta = ps.some((p) => p.precoPromo);
   return (
     <html lang="pt-BR"><body>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
 
-      <Suspense fallback={null}><Cabecalho cats={cats} temOferta={temOferta}
+      <Suspense fallback={null}><Cabecalho cats={cats} temOferta={temOferta} gruposMenu={gruposMenu}
 
         marca={<><LogoCompleta className="logo-g" decorativa /><Monograma className="logo-p" decorativa /><span className="sr">{l.nome}, página inicial</span></>}
         marcaMenu={<LogoCompleta className="logo-menu" titulo={l.nome} />}

@@ -47,18 +47,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       {!listagem && <>
       <section className="editorial editorial-campanha" aria-labelledby="h1">
         <div className="campanha-fotos" aria-hidden="true">
-          <Foto f={F.azulFrente} sizes="(max-width: 760px) 100vw, 50vw" prioridade />
-          <Foto f={F.rosaFrente} sizes="50vw" />
+          <div className="campanha-foto campanha-foto-azul"><Foto f={F.azulFrente} sizes="(max-width: 760px) 100vw, 50vw" prioridade /></div>
+          <div className="campanha-foto campanha-foto-rosa"><Foto f={F.rosaFrente} sizes="50vw" /></div>
         </div>
         <div className="editorial-copy">
-          <span className="eyebrow">Eder Modas · Itaúna, MG</span>
-          <h1 id="h1">Seu estilo.<br />Todos os dias.</h1>
-          <p>Vista do seu jeito. Escolha suas peças e receba em qualquer lugar do Brasil.</p>
+          <h1 id="h1">VISTA SUA PRESENÇA.</h1>
           <div className="editorial-actions">
-            <Link className="btn" href="/?todas=1">Explorar a coleção <span aria-hidden="true">↗</span></Link>
-            <Link className="editorial-link" href="/?c=Novidades">Ver novidades <span aria-hidden="true">→</span></Link>
+            <Link className="btn" href="/?todas=1">EXPLORE A COLEÇÃO</Link>
           </div>
-          <span className="editorial-note">Moda masculina. Atendimento de perto.</span>
         </div>
       </section>
 

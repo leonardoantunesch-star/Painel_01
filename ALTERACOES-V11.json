@@ -1,0 +1,16 @@
+{
+  "alterados": [
+    "ATIVAR-LOJA-V4.md",
+    "apps/loja/src/app/globals.css",
+    "apps/loja/src/app/layout.tsx",
+    "apps/loja/src/app/page.tsx",
+    "apps/loja/src/components/AntesRodape.tsx",
+    "apps/loja/src/components/Cabecalho.tsx",
+    "apps/loja/src/components/FormasRodape.tsx",
+    "apps/loja/src/components/MenuModelos.tsx",
+    "apps/loja/src/app/sobre/page.tsx",
+    "apps/loja/src/app/trocas/page.tsx"
+  ],
+  "inalterados": 302,
+  "removidos": []
+}

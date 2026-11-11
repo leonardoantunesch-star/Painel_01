@@ -39,6 +39,31 @@ A migração está pronta, mas não foi executada: nenhuma conexão de banco est
 - Não foram incluídas imagens de PAC ou Jadlog. Os ícones são informativos; não mudam os serviços habilitados na conta do Melhor Envio.
 - Checagem de tipos passou. Validação de renderização no navegador e ativação do HTTPS na hospedagem continuam pendentes.
 
+## Revisão visual 8
+
+- SIGA A GENTE com ícone quadrado do Instagram e ENTRE EM CONTATO com ícone quadrado do WhatsApp, ambos com links e rótulos acessíveis.
+- Links inferiores: COMPRE AGORA, DESCUBRA MAIS, AJUDA & CONTATO, SERVIÇO CLIENTE e SITE INSTITUCIONAL, em negrito com chevron à esquerda.
+- SITE INSTITUCIONAL abre a nova página /sobre, com apresentação da Eder Modas e contatos.
+- Capa ampliada para ocupar a altura da tela abaixo do cabeçalho. Enquadramento azul ampliado em 10% e reposicionado para aproximar o tamanho e a altura do modelo na foto rosa. Saturação ajustada por CSS nas duas fotos; pixels originais preservados.
+- TypeScript e simulações de navegação passaram; aparência ainda depende de revisão no navegador.
+
+## Revisão visual 10
+
+- Menu superior com abertura ampla por categoria: navegação lateral e até três fotografias de produtos ativos, com nomes e links reais. Novidades e ofertas seguem os dados do catálogo.
+- Abre por passagem do mouse ou clique e aceita teclado. Fecha por Escape, botão de fechar, clique no fundo ou navegação; Escape devolve o foco ao botão de abertura.
+- Menu móvel com categorias expansíveis e fotos de modelos; foco limitado aos elementos visíveis da gaveta.
+- Capa mantém a frase aprovada VISTA SUA PRESENÇA. e o botão EXPLORE A COLEÇÃO.
+- TypeScript: zero diagnósticos. Revisão de interação no navegador ainda pendente. A configuração do checkout e suas pendências continuam as descritas abaixo.
+
+## Revisão visual 11
+
+- Contato reorganizado em CHAT, horários seg-sex 09h às 18h / sáb 09h às 13h / Exceto Feriados, telefone próprio da Eder Modas, horários repetidos, e-mail e localizador.
+- Serviços: Promoções, Devoluções gratuitas, Status do pedido e Pagamento seguro. Bandeiras existentes mantidas, em cinza, duas por linha; envios Correios e Sedex também em cinza.
+- Sobre a gente contém somente links reais da Eder Modas, com selo HTTPS condicional e acesso institucional. Títulos, alinhamentos, espaçamentos e ações inferiores uniformizados.
+- Devoluções gratuitas para compras online solicitadas em até sete dias após o recebimento, com instrução de contato para logística reversa antes da postagem.
+- Prévia de dois blocos editoriais criada separadamente: ESTILO PARA O DIA A DIA e PRONTO PARA SAIR. A prévia não foi inserida automaticamente no site; depende da escolha das imagens.
+- TypeScript e verificações de navegação passaram; revisão visual no navegador permanece pendente.
+
 ## Visual
 
 - Cabeçalho preto, marca original à esquerda, categorias ao lado e ações à direita, conforme a referência Serafine.

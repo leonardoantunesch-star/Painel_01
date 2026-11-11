@@ -1,13 +1,14 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { MenuModelos, type GrupoMenu } from './MenuModelos';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 // Barra do topo, no estilo da Heel: faixa de avisos, marca, categorias, Ofertas, busca, conta e sacola.
 // Fica presa no alto da página (não acompanha a rolagem). No celular, as categorias abrem numa gaveta lateral.
-type Props = { cats: string[]; temOferta: boolean; marca: React.ReactNode; marcaMenu: React.ReactNode; sacola: React.ReactNode };
+type Props = { gruposMenu: GrupoMenu[]; cats: string[]; temOferta: boolean; marca: React.ReactNode; marcaMenu: React.ReactNode; sacola: React.ReactNode };
 
-export function Cabecalho({ cats, temOferta, marca, marcaMenu, sacola }: Props) {
+export function Cabecalho({ cats, temOferta, gruposMenu, marca, marcaMenu, sacola }: Props) {
   const path = usePathname(); const qs = useSearchParams(); const router = useRouter();
   const [menu, setMenu] = useState(false);
   const [busca, setBusca] = useState(false);
@@ -23,7 +24,7 @@ export function Cabecalho({ cats, temOferta, marca, marcaMenu, sacola }: Props) 
     const esc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setMenu(false); botaoMenu.current?.focus(); }
       if (e.key === 'Tab') {
-        const itens = painel.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])');
+        const itens = Array.from(painel.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), summary') ?? []).filter(el => el.getClientRects().length > 0);
         if (!itens?.length) return;
         const primeiro = itens[0], ultimo = itens[itens.length - 1];
         if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
@@ -46,7 +47,7 @@ export function Cabecalho({ cats, temOferta, marca, marcaMenu, sacola }: Props) 
       <div className="faixa-topo"><div className="topo-mensagens"><span>5% OFF em compras no PIX</span><span>Revendedor oficial <a href="https://www.heelclothing.com.br/" target="_blank" rel="noopener noreferrer">Heel Clothing</a></span><span>Entrega para todo o Brasil · Frete grátis acima de R$ 350</span></div></div>
       <div className="hd-bar">
         <Link className="logo" href="/">{marca}</Link>
-        <nav className="nav-d" aria-label="Categorias"><ul>{links.map((l) => <li key={l.href}><Link href={l.href} aria-current={l.ativo ? 'page' : undefined}>{l.nome}</Link></li>)}</ul></nav>
+        <MenuModelos key={path + qsTxt} grupos={gruposMenu} />
         <div className="acoes">
           <button ref={botaoMenu} type="button" className="hd-ico hd-menu" aria-expanded={menu} aria-controls="gaveta-menu" onClick={() => setMenu(true)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span className="sr">Abrir menu</span>
@@ -72,10 +73,11 @@ export function Cabecalho({ cats, temOferta, marca, marcaMenu, sacola }: Props) 
             <div className="gaveta-topo">{marcaMenu}<button type="button" className="hd-ico" onClick={() => { setMenu(false); botaoMenu.current?.focus(); }} autoFocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg><span className="sr">Fechar menu</span></button></div>
             <nav aria-label="Menu do celular"><ul>
               <li><Link href="/?todas=1" onClick={() => setMenu(false)}>Todas as peças</Link></li>
-              {links.map((l) => <li key={l.href}><Link href={l.href} aria-current={l.ativo ? 'page' : undefined} onClick={() => setMenu(false)}>{l.nome}</Link></li>)}
+
               <li><Link href="/conta" onClick={() => setMenu(false)}>Minha conta</Link></li>
               <li><Link href="/sacola" onClick={() => setMenu(false)}>Sacola</Link></li>
             </ul></nav>
+            <MenuModelos grupos={gruposMenu} movel navegar={() => setMenu(false)} />
           </div>
         </div>
       )}
