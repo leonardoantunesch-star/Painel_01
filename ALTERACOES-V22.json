@@ -2,11 +2,9 @@
   "alterados": [
     "apps/loja/src/app/globals.css",
     "apps/loja/src/app/layout.tsx",
-    "apps/loja/src/app/page.tsx",
-    "apps/loja/src/components/AvisosTopo.tsx",
     "apps/loja/src/components/MenuModelos.tsx",
-    "apps/loja/src/lib/categorias.ts"
+    "apps/loja/src/lib/dados.ts"
   ],
-  "inalterados": 320,
+  "inalterados": 322,
   "removidos": []
 }

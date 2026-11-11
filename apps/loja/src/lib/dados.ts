@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import 'server-only';
 import { createHash } from 'crypto';
 import { headers } from 'next/headers';
@@ -12,9 +13,9 @@ export async function loja(): Promise<Loja> {
   } catch { return { nome: 'Eder Modas', whatsapp: '', pix: '', email: '', cidade: '', instagram: '' }; }
 }
 
-export async function catalogo() {
+export const catalogo = cache(async function catalogo() {
   return db.select().from(produtos).where(eq(produtos.ativo, true)).orderBy(asc(produtos.categoria), asc(produtos.nome));
-}
+});
 export async function fotos(produtoId: number) {
   return db.select({ id: imagens.id, largura: imagens.largura, altura: imagens.altura }).from(imagens).where(eq(imagens.produtoId, produtoId)).orderBy(asc(imagens.ordem), asc(imagens.id));
 }

@@ -31,7 +31,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
     const itens = ps.filter(p => g.categorias.includes(p.categoria));
     return {
       nome: g.nome, href: `/?c=${encodeURIComponent(g.nome)}`, modelos: exemplos(itens),
-      subdivisoes: g.categorias.filter(nome => itens.some(p => p.categoria === nome)).map(nome => ({
+      subdivisoes: g.categorias.filter(nome => nome !== g.nome && itens.some(p => p.categoria === nome)).map(nome => ({
         nome, href: `/?c=${encodeURIComponent(nome)}`,
         modelos: exemplos(itens.filter(p => p.categoria === nome)),
       })),

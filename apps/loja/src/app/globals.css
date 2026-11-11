@@ -541,7 +541,7 @@ main { flex: 1; }
 /* Abertura visual das categorias com produtos ativos do catálogo. */
 .menu-modelos > ul > li > button { min-height:44px; padding:0; color:#fff; background:none; border:0; border-bottom:1px solid transparent; font:inherit; font-size:12px; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
 .menu-modelos > ul > li > button[aria-expanded=true] { border-bottom-color:#fff; }
-.menu-modelos-fundo { position:fixed; inset:0; z-index:-1; border:0; background:rgba(0,0,0,.45); backdrop-filter:blur(3px); cursor:pointer; }
+.menu-modelos-fundo { position:fixed; inset:0; z-index:-1; border:0; background:rgba(0,0,0,.45);  cursor:pointer; }
 .menu-modelos-painel { position:absolute; top:100%; left:3%; right:3%; display:grid; grid-template-columns:minmax(180px,24%) 1fr; color:#000; background:#fff; border-radius:0 0 12px 12px; overflow:hidden; box-shadow:0 16px 40px #0002; z-index:3; max-height:calc(100svh - 160px); overflow-y:auto; }
 .menu-modelos-lateral { background:#f3f3f3; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:36px; }
 .hd .menu-modelos-lateral a, .menu-modelos-lateral button { color:#333; background:none; border:0; text-align:left; font:inherit; font-size:14px; min-height:36px; text-decoration:none; text-transform:none; letter-spacing:0; padding:0; cursor:pointer; }
@@ -668,14 +668,14 @@ main { flex: 1; }
 /* Movimento discreto nas entradas e na navegação. */
 @keyframes entrada-suave { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes entrada-capa { from { opacity: .5; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
-.hd-bar { animation: entrada-suave .45s ease-out both; }
-#conteudo > * { animation: entrada-suave .55s ease-out both; }
-.campanha-fotos { animation: entrada-capa 1s ease-out both; }
-.editorial-campanha .editorial-copy { animation: entrada-suave .75s .12s ease-out both; }
-.menu-modelos-painel, .hd-busca, .gaveta-painel { animation: entrada-suave .3s ease-out both; }
-.menu-modelos-fotos > a { animation: entrada-suave .4s ease-out both; }
-.menu-modelos-fotos > a:nth-child(2) { animation-delay: .05s; }
-.menu-modelos-fotos > a:nth-child(3) { animation-delay: .1s; }
+.hd-bar { animation: entrada-suave .25s ease-out; }
+
+
+.editorial-campanha .editorial-copy { animation: entrada-suave .4s ease-out; }
+.menu-modelos-painel, .hd-busca, .gaveta-painel { animation: entrada-suave .18s ease-out; }
+
+
+
 .menu-modelos > ul > li > button { position: relative; border-bottom-color: transparent !important; }
 .menu-modelos > ul > li > button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
 .menu-modelos > ul > li > button:hover::after, .menu-modelos > ul > li > button:focus-visible::after, .menu-modelos > ul > li > button[aria-expanded=true]::after { transform: scaleX(1); }
