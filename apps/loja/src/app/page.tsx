@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { VideoCampanha } from '@/components/VideoCampanha';
 import { catalogo, loja } from '@/lib/dados';
 import { CardProduto } from '@/components/CardProduto';
 import { Carrossel } from '@/components/Carrossel';
@@ -46,7 +45,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   return (
     <>
       {!listagem && <>
-      <section className="editorial" aria-labelledby="h1">
+      <section className="editorial editorial-campanha" aria-labelledby="h1">
+        <div className="campanha-fotos" aria-hidden="true">
+          <Foto f={F.azulFrente} sizes="(max-width: 760px) 100vw, 50vw" prioridade />
+          <Foto f={F.rosaFrente} sizes="50vw" />
+        </div>
         <div className="editorial-copy">
           <span className="eyebrow">Eder Modas · Itaúna, MG</span>
           <h1 id="h1">Seu estilo.<br />Todos os dias.</h1>
@@ -57,7 +60,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           </div>
           <span className="editorial-note">Moda masculina. Atendimento de perto.</span>
         </div>
-        <VideoCampanha />
       </section>
 
       <div className="service-strip"><div className="wrap"><span>Entregamos em todo o Brasil</span><span>Frete grátis acima de R$ 350</span><span>5% OFF no Pix</span></div></div>

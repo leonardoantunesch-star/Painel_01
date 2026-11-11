@@ -1,0 +1,21 @@
+{
+  "alterados": [
+    "ATIVAR-LOJA-V4.md",
+    "apps/loja/public/pagamentos/correios.svg",
+    "apps/loja/public/pagamentos/mastercard.svg",
+    "apps/loja/public/pagamentos/mercado-pago.svg",
+    "apps/loja/public/pagamentos/pix.svg",
+    "apps/loja/public/pagamentos/sedex.svg",
+    "apps/loja/public/pagamentos/visa.svg",
+    "apps/loja/src/app/globals.css",
+    "apps/loja/src/app/layout.tsx",
+    "apps/loja/src/app/page.tsx",
+    "apps/loja/src/components/AntesRodape.tsx",
+    "apps/loja/src/components/Cabecalho.tsx",
+    "apps/loja/src/components/Carrossel.tsx",
+    "apps/loja/src/components/ConexaoSegura.tsx",
+    "apps/loja/src/components/FormasRodape.tsx"
+  ],
+  "inalterados": 295,
+  "removidos": []
+}

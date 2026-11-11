@@ -24,9 +24,9 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR"><body>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
-      {process.env.LOJA_PUBLICADA !== '1' && <aside className="aviso-exemplo" aria-label="Aviso">Loja em montagem: produtos e preços de exemplo.</aside>}
+
       <Suspense fallback={null}><Cabecalho cats={cats} temOferta={temOferta}
-        avisos={['Entrega para todo o Brasil · Frete grátis acima de R$ 350', '5% OFF no Pix · Cartão pelo Mercado Pago', 'Compre online ou retire na loja em Itaúna']}
+
         marca={<><LogoCompleta className="logo-g" decorativa /><Monograma className="logo-p" decorativa /><span className="sr">{l.nome}, página inicial</span></>}
         marcaMenu={<LogoCompleta className="logo-menu" titulo={l.nome} />}
         sacola={<BotaoSacola />} /></Suspense>
@@ -36,6 +36,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         <div className="ft-brand"><LogoCompleta className="logo-ft" titulo={`${l.nome} for man`} /><span>Moda masculina em Itaúna.</span></div>
         <div className="ft-final-links"><Link href="/conta">Minha conta</Link><Link href="/trocas">Trocas e devoluções</Link><Link href="/privacidade">Privacidade</Link><a href={contato.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></div>
         <p className="legal-line">© {new Date().getFullYear()} {l.nome}. Todos os direitos reservados. Desenvolvido por <a href="https://nexora13-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Nexora ↗</a>.</p>
+        {process.env.LOJA_PUBLICADA !== '1' && <aside className="aviso-exemplo" aria-label="Aviso">Loja em montagem: produtos e preços de exemplo.</aside>}
       </div></footer>
     </body></html>
   );

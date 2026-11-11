@@ -5,26 +5,19 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 // Barra do topo, no estilo da Heel: faixa de avisos, marca, categorias, Ofertas, busca, conta e sacola.
 // Fica presa no alto da página (não acompanha a rolagem). No celular, as categorias abrem numa gaveta lateral.
-type Props = { cats: string[]; temOferta: boolean; avisos: string[]; marca: React.ReactNode; marcaMenu: React.ReactNode; sacola: React.ReactNode };
+type Props = { cats: string[]; temOferta: boolean; marca: React.ReactNode; marcaMenu: React.ReactNode; sacola: React.ReactNode };
 
-export function Cabecalho({ cats, temOferta, avisos, marca, marcaMenu, sacola }: Props) {
+export function Cabecalho({ cats, temOferta, marca, marcaMenu, sacola }: Props) {
   const path = usePathname(); const qs = useSearchParams(); const router = useRouter();
   const [menu, setMenu] = useState(false);
   const [busca, setBusca] = useState(false);
   const [termo, setTermo] = useState(qs.get('q') ?? '');
-  const [aviso, setAviso] = useState(0);
   const botaoMenu = useRef<HTMLButtonElement>(null);
   const painel = useRef<HTMLDivElement>(null);
   const cat = qs.get('c');
   const qsTxt = qs.toString();
   useEffect(() => { setMenu(false); setBusca(false); }, [path, qsTxt]);
   useEffect(() => { setTermo(qs.get('q') ?? ''); }, [qsTxt]);
-  // Avisos trocam sozinhos (como na Heel); com "menos movimento" ligado no aparelho, fica parado no primeiro.
-  useEffect(() => {
-    if (avisos.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setAviso((n) => (n + 1) % avisos.length), 5000);
-    return () => clearInterval(t);
-  }, [avisos.length]);
   useEffect(() => {
     if (!menu) return;
     const esc = (e: KeyboardEvent) => {
@@ -50,7 +43,7 @@ export function Cabecalho({ cats, temOferta, avisos, marca, marcaMenu, sacola }:
 
   return (
     <header className="hd">
-      {avisos.length > 0 && <div className="faixa-topo"><p aria-live="polite">{avisos[aviso % avisos.length]}</p></div>}
+      <div className="faixa-topo"><div className="topo-mensagens"><span>5% OFF em compras no PIX</span><span>Revendedor oficial <a href="https://www.heelclothing.com.br/" target="_blank" rel="noopener noreferrer">Heel Clothing</a></span><span>Entrega para todo o Brasil · Frete grátis acima de R$ 350</span></div></div>
       <div className="hd-bar">
         <Link className="logo" href="/">{marca}</Link>
         <nav className="nav-d" aria-label="Categorias"><ul>{links.map((l) => <li key={l.href}><Link href={l.href} aria-current={l.ativo ? 'page' : undefined}>{l.nome}</Link></li>)}</ul></nav>

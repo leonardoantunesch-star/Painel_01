@@ -439,3 +439,74 @@ main { flex: 1; }
   .pre-social { margin-top: 24px; align-items: flex-start; }
 }
 
+
+/* Revisão 5: mensagens fixas, campanha fotográfica e rodapé editorial. */
+.topo-mensagens { width: min(1580px,calc(100% - 48px)); margin: auto; min-height: 38px; display:flex; align-items:center; justify-content:space-between; gap:12px 32px; font-size:11px; }
+.topo-mensagens a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.editorial.editorial-campanha { position:relative; isolation:isolate; display:flex; align-items:flex-end; padding:0; min-height:clamp(460px,45vw,680px); overflow:hidden; background:#000; }
+.campanha-fotos { position:absolute; inset:0; z-index:-2; display:grid; grid-template-columns:1fr 1fr; }
+.campanha-fotos img { width:100%; height:100%; min-height:0; object-fit:cover; object-position:center top; }
+.editorial-campanha::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.05) 75%); }
+.editorial-campanha .editorial-copy { width:min(1600px,calc(100% - 96px)); margin:0 auto; padding:48px 0; }
+.editorial-campanha h1 { font-size:clamp(40px,4.5vw,68px); }
+.editorial-campanha .editorial-copy p { max-width:44ch; margin-top:16px; }
+.editorial-campanha .editorial-actions { margin-top:22px; }
+.editorial-campanha .editorial-note { display:none; }
+.fileira .wrap { width:min(1600px,calc(100% - 64px)); }
+.carrossel-produtos .trilho { grid-auto-columns:calc((100% - 5 * 20px) / 6); gap:20px; scrollbar-width:none; }
+.carrossel-produtos .trilho::-webkit-scrollbar { display:none; }
+.carrossel-produtos .card-p .img { aspect-ratio:4/5; }
+.carrossel-estilos .trilho { scroll-snap-type:none; scroll-behavior:auto; }
+.pre-rodape { padding:56px 32px 44px; }
+.pre-colunas { max-width:1240px; grid-template-columns:1fr 1fr 1.28fr 1.28fr 1.28fr; gap:20px; min-height:360px; }
+.pre-colunas h2 { font-size:21px; }
+.pre-colunas > * { gap:12px; }
+.pre-editorial img { aspect-ratio:16/9; }
+.pre-colunas .pre-acao { padding-top:30px; font-size:10px; }
+.pre-social { max-width:1240px; margin:64px auto 0; border:0; padding-top:0; }
+.ft { background:#eee; color:#444; border:0; padding:32px 0; }
+.ft .wrap { display:grid; grid-template-columns:200px 1fr; gap:18px 48px; align-items:center; max-width:1240px; }
+.ft-brand { display:block; margin:0; grid-row:1 / span 3; }
+.ft-brand .logo-ft { width:180px; color:#000; margin-bottom:12px; }
+.ft-brand span { font-size:10px; }
+.ft-final-links { justify-content:center; gap:4px 24px; }
+.ft a { color:#333; font-size:10px; }
+.ft .legal-line { margin:0; padding:0; border:0; text-align:center; font-size:10px; line-height:1.8; }
+.ft .legal-line a { color:#000; }
+.ft .aviso-exemplo { grid-column:2; border:0; background:transparent; font-size:10px; padding:0; }
+.ft :focus-visible { outline-color:#000; }
+@media(max-width:1100px) {
+ .carrossel-produtos .trilho { grid-auto-columns:calc((100% - 2 * 16px) / 3); gap:16px; }
+ .pre-colunas { grid-template-columns:repeat(3,minmax(0,1fr)); min-height:0; gap:32px; }
+}
+@media(max-width:760px) {
+ .topo-mensagens { width:calc(100% - 32px); padding:8px 0; font-size:10px; flex-direction:column; gap:3px; }
+ .editorial.editorial-campanha { min-height:560px; }
+ .campanha-fotos { grid-template-columns:1fr; }
+ .campanha-fotos img:nth-child(2) { display:none; }
+ .editorial-campanha .editorial-copy { width:calc(100% - 48px); padding:32px 0; }
+ .fileira .wrap { width:calc(100% - 32px); }
+ .carrossel-produtos .trilho { grid-auto-columns:43%; gap:12px; }
+ .pre-rodape { padding:32px 24px; }
+ .pre-colunas { grid-template-columns:1fr 1fr; gap:28px 18px; }
+ .pre-colunas h2 { font-size:17px; }
+ .pre-colunas .pre-acao { padding-top:12px; }
+ .pre-social { margin-top:32px; }
+ .ft .wrap { grid-template-columns:1fr; gap:16px; }
+ .ft-brand { grid-row:auto; display:flex; align-items:center; gap:18px; }
+ .ft .aviso-exemplo { grid-column:auto; }
+}
+
+
+.rodape-bandeiras { width:100%; margin-top:10px; }
+.rodape-bandeiras h3 { margin:0 0 8px; font-size:11px; font-weight:700; text-transform:uppercase; }
+.rodape-bandeiras ul { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0 0 18px; padding:0; }
+.rodape-bandeiras li { display:flex; align-items:center; justify-content:center; padding:5px; min-width:50px; height:38px; border:1px solid #e5e5e5; border-radius:6px; background:#fff; }
+.rodape-bandeiras img { width:48px; height:28px; object-fit:contain; }
+.selo-https { display:flex; gap:10px; align-items:center; margin-top:8px; color:#18783c; }
+.selo-https strong { display:block; font-size:9px; letter-spacing:.035em; }
+.selo-https small { display:block; font-size:9px; color:#555; }
+
+/* Três mensagens no topo, com quebra em telas menores. */
+.topo-mensagens { flex-wrap: wrap; justify-content: space-between; padding-block: 8px; }
+@media (max-width: 1080px) { .topo-mensagens { justify-content: center; column-gap: 24px; } }

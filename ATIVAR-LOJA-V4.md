@@ -1,5 +1,44 @@
 # Eder Modas — revisão 4
 
+## Estado da ativação local — 10/11/2026
+
+O arquivo `apps/loja/.env.local` foi criado na pasta revisada, preservando quaisquer valores existentes. Ele não é incluído nos ZIPs.
+
+Configurado localmente:
+- Segredo de assinatura das cotações de frete e sal dos limites de acesso, ambos aleatórios.
+- Mercado Pago e Melhor Envio em modo de testes.
+- CEP de origem 35680-030 e contato eder.modas@yahoo.com.br, conforme o cadastro público da loja. Confirmar se a expedição utiliza outro endereço ou contato.
+
+Ainda faltam valores reais de `DATABASE_URL`, `SITE_URL`, `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET` e `MELHOR_ENVIO_TOKEN`. Preencher diretamente no `.env.local`, sem enviar credenciais em mensagens. Também faltam os pesos e medidas reais em `apps/loja/config/embalagens.json`.
+
+A migração está pronta, mas não foi executada: nenhuma conexão de banco está disponível. Não foram feitas cobranças, compras de etiquetas nem publicação. A configuração local não altera automaticamente as variáveis na Vercel.
+
+## Revisão visual 5
+
+- Topo fixo com somente “5% OFF em compras no PIX” e “Revendedor oficial Heel Clothing”. Heel Clothing sublinhado leva a https://www.heelclothing.com.br/.
+- Aviso de loja em montagem transferido para o final da página, mantendo a identificação do ambiente de exemplo.
+- Capa substituída por duas fotografias da loja com texto sobreposto e tratamento de contraste. No celular, uma fotografia ocupa a capa. O vídeo não aparece mais na abertura.
+- Destaques sem setas, com largura ampliada e seis peças visíveis no computador. Rolagem por toque mantida em telas menores.
+- Estilos preservados, com animação de 1,1 segundo e interrupção por toque ou rolagem manual. Preferência de movimento reduzido preservada.
+- Rodapé com cinco colunas brancas, faixa de Instagram e base cinza com marca, links e crédito da Nexora, conforme a organização da referência. Não foram copiados selos, dados empresariais ou redes sociais de outra empresa.
+- TypeScript: zero diagnósticos. Simulações da home, catálogo, categorias, busca, ofertas e WhatsApp passaram. A revisão visual no navegador continua pendente.
+- Regras e pendências de ativação do checkout da revisão 4 continuam válidas. A pasta original Painel_01 não foi alterada por esta revisão.
+
+## Revisão visual 6
+
+- Acrescentados arquivos vetoriais locais para Mastercard, Visa, Pix, Mercado Pago, Correios e Sedex no rodapé. Nenhum arquivo de marca da Eder Modas foi alterado.
+- Cadeado com a indicação “Conexão protegida — HTTPS · dados criptografados”, renderizado somente quando a página está aberta via HTTPS. Não é um selo emitido por certificadora nem uma garantia de segurança de toda a loja. A verificação é do protocolo usado pelo navegador.
+- Não foram incluídas imagens de PAC ou Jadlog. Os ícones são informativos; não mudam os serviços habilitados na conta do Melhor Envio.
+- Checagem de tipos passou. Validação de renderização no navegador e ativação do HTTPS na hospedagem continuam pendentes.
+
+## Revisão visual 7
+
+- Topo atualizado com as três mensagens solicitadas, sem rotação, incluindo entrega nacional e frete grátis acima de R$ 350.
+- Acrescentados arquivos vetoriais locais para Mastercard, Visa, Pix, Mercado Pago, Correios e Sedex no rodapé. Nenhum arquivo de marca da Eder Modas foi alterado.
+- Cadeado com a indicação “Conexão protegida — HTTPS · dados criptografados”, renderizado somente quando a página está aberta via HTTPS. Não é um selo emitido por certificadora nem uma garantia de segurança de toda a loja. A verificação é do protocolo usado pelo navegador.
+- Não foram incluídas imagens de PAC ou Jadlog. Os ícones são informativos; não mudam os serviços habilitados na conta do Melhor Envio.
+- Checagem de tipos passou. Validação de renderização no navegador e ativação do HTTPS na hospedagem continuam pendentes.
+
 ## Visual
 
 - Cabeçalho preto, marca original à esquerda, categorias ao lado e ações à direita, conforme a referência Serafine.
