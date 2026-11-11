@@ -702,3 +702,20 @@ main { flex: 1; }
 .editoriais-estilo a:focus-visible { outline:3px solid #111; outline-offset:6px; }
 .pre-editorial img { height:auto; object-fit:contain; object-position:center; }
 @media(max-width:600px) { .editoriais-estilo { grid-template-columns:1fr; gap:24px; padding-top:24px; padding-bottom:24px; } }
+
+/* Convite sem recorte do modelo e sem sobreposição do texto. */
+.novidades-convite { display:grid; grid-template-columns:minmax(0, 0.9fr) minmax(0, 1.1fr); min-height:0; padding:0; background:#f3f2ef; align-items:center; }
+.novidades-convite > img { position:static; width:100%; height:420px; object-fit:contain; object-position:center; }
+.novidades-convite-caixa { width:100%; padding:40px; background:#fff; }
+@media(max-width:600px) {
+  .novidades-convite { grid-template-columns:1fr; min-height:0; padding:0; }
+  .novidades-convite > img { height:320px; }
+  .novidades-convite-caixa { padding:24px; }
+  .novidades-convite-caixa .btn { white-space:normal; text-align:center; }
+}
+/* Zoom somente em dispositivos com mouse e sem preferência por movimento reduzido. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .card-p .img img { transition:transform .45s ease; }
+  .card-p:hover .img img { transform:scale(1.06); }
+}
+@media(prefers-reduced-motion:reduce) { .card-p .img img { transition:none; transform:none; } }
