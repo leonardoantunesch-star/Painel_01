@@ -1,0 +1,24 @@
+{
+  "alterados": [
+    "apps/loja/public/editorial/novidades-real-480.webp",
+    "apps/loja/public/editorial/novidades-real-960.webp",
+    "apps/loja/public/editorial/promocao-real-480.webp",
+    "apps/loja/public/editorial/promocao-real-960.webp",
+    "apps/loja/public/institucional/galeria-alternative-480.webp",
+    "apps/loja/public/institucional/galeria-alternative-960.webp",
+    "apps/loja/public/institucional/galeria-contraste-480.webp",
+    "apps/loja/public/institucional/galeria-contraste-960.webp",
+    "apps/loja/public/institucional/galeria-estampas-480.webp",
+    "apps/loja/public/institucional/galeria-estampas-960.webp",
+    "apps/loja/public/institucional/galeria-offwhite-480.webp",
+    "apps/loja/public/institucional/galeria-offwhite-960.webp",
+    "apps/loja/src/app/globals.css",
+    "apps/loja/src/components/AntesRodape.tsx",
+    "apps/loja/src/components/Carrossel.tsx",
+    "apps/loja/src/components/MenuModelos.tsx",
+    "apps/loja/src/app/sobre/institucional.css",
+    "apps/loja/src/app/sobre/page.tsx"
+  ],
+  "inalterados": 342,
+  "removidos": []
+}

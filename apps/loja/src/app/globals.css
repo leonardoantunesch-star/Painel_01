@@ -541,7 +541,6 @@ main { flex: 1; }
 /* Abertura visual das categorias com produtos ativos do catálogo. */
 .menu-modelos > ul > li > button { min-height:44px; padding:0; color:#fff; background:none; border:0; border-bottom:1px solid transparent; font:inherit; font-size:12px; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
 .menu-modelos > ul > li > button[aria-expanded=true] { border-bottom-color:#fff; }
-.menu-modelos-fundo { position:fixed; inset:0; z-index:-1; border:0; background:rgba(0,0,0,.45);  cursor:pointer; }
 .menu-modelos-painel { position:absolute; top:100%; left:3%; right:3%; display:grid; grid-template-columns:minmax(180px,24%) 1fr; color:#000; background:#fff; border-radius:0 0 12px 12px; overflow:hidden; box-shadow:0 16px 40px #0002; z-index:3; max-height:calc(100svh - 160px); overflow-y:auto; }
 .menu-modelos-lateral { background:#f3f3f3; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:36px; }
 .hd .menu-modelos-lateral a, .menu-modelos-lateral button { color:#333; background:none; border:0; text-align:left; font:inherit; font-size:14px; min-height:36px; text-decoration:none; text-transform:none; letter-spacing:0; padding:0; cursor:pointer; }
@@ -744,3 +743,17 @@ main .sec-h { margin-bottom:36px; gap:28px; }
  .pre-colunas { column-gap:24px; row-gap:40px; }
  .pre-social { padding-top:40px; padding-bottom:32px; }
 }
+
+.pre-editorial img.foto-rodape-real {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: brightness(1.08) contrast(.96);
+}
+
+@media (max-width: 760px) {
+  .pre-editorial > a > p { min-block-size: 2lh; }
+  .pre-colunas .pre-editorial .pre-acao { margin-top: auto; padding-top: 20px; min-height: 64px; }
+}
+
+.rede-icone svg.marca-rede { width:18px; height:18px; fill:currentColor; stroke:none; }
