@@ -694,3 +694,11 @@ main { flex: 1; }
   .menu-modelos > ul { gap: clamp(12px, 1.3vw, 24px); }
   .menu-modelos > ul > li > button { font-size: 11px; }
 }
+
+/* Campanhas editoriais com enquadramento integral e imagens responsivas. */
+.editoriais-estilo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; padding-top:48px; padding-bottom:48px; }
+.editoriais-estilo a { display:block; min-width:0; }
+.editoriais-estilo img { display:block; width:100%; height:auto; }
+.editoriais-estilo a:focus-visible { outline:3px solid #111; outline-offset:6px; }
+.pre-editorial img { height:auto; object-fit:contain; object-position:center; }
+@media(max-width:600px) { .editoriais-estilo { grid-template-columns:1fr; gap:24px; padding-top:24px; padding-bottom:24px; } }

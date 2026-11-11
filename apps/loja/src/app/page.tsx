@@ -22,27 +22,28 @@ function Fileira({ id, titulo, texto, ps, novos, verTudo, fundo }: { id: string;
   );
 }
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ c?: string; q?: string; todas?: string }> }) {
-  const { c, q, todas } = await searchParams;
+export default async function Home({ searchParams }: { searchParams: Promise<{ c?: string; q?: string; todas?: string; estilo?: string }> }) {
+  const { c, q, todas, estilo } = await searchParams;
   const [ps, l] = await Promise.all([catalogo(), loja()]);
   const cats = [...new Set(ps.map((p) => p.categoria))];
   const grupoCategoria = categoriasLoja.find(g => g.nome === c);
   const filtro = c && (grupoCategoria || cats.includes(c) || c === 'Ofertas' || c === 'Novidades') ? c : null;
+  const selecaoEstilo = estilo === 'dia-a-dia' ? { titulo: 'Estilo para o dia a dia', categorias: ['Camisetas', 'Bermudas', 'Shorts'] } : estilo === 'para-sair' ? { titulo: 'Pronto para sair', categorias: ['Camisas', 'Polos', 'Calças'] } : null;
   const recentes = [...ps].sort((a, b) => b.id - a.id);
   // Busca: cada palavra precisa aparecer no nome, na categoria ou na cor (sem diferenciar acentos).
   const sem = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const termos = sem(String(q ?? '').slice(0, 60)).split(/\s+/).filter(Boolean);
   const busca = termos.length ? termos.join(' ') : null;
   const lista = busca ? ps.filter((p) => { const t = sem([p.nome, p.categoria, ...p.cores].join(' ')); return termos.every((w) => t.includes(w)); })
-    : filtro === 'Ofertas' ? ps.filter((p) => p.precoPromo) : filtro === 'Novidades' ? recentes.slice(0, 12) : filtro ? ps.filter((p) => grupoCategoria ? grupoCategoria.categorias.includes(p.categoria) : p.categoria === filtro) : ps;
+    : selecaoEstilo ? ps.filter(p => selecaoEstilo.categorias.includes(p.categoria)) : filtro === 'Ofertas' ? ps.filter((p) => p.precoPromo) : filtro === 'Novidades' ? recentes.slice(0, 12) : filtro ? ps.filter((p) => grupoCategoria ? grupoCategoria.categorias.includes(p.categoria) : p.categoria === filtro) : ps;
   const novos = new Set(recentes.slice(0, 4).map((p) => p.id));
   const destaques = [...ps.filter((p) => p.destaque), ...recentes].filter((p, i, a) => a.indexOf(p) === i).filter((p) => /camis|polo/i.test(p.categoria + ' ' + p.nome)).slice(0, 6);
   const temOferta = ps.some((p) => p.precoPromo);
   const wa = whatsappUrl(l.whatsapp || contato.telefone);
 
   // Categoria, busca ou "ver todas": página só com a lista, sem a vitrine por cima (como nas lojas de grife).
-  const listagem = !!(filtro || busca || todas);
-  const tituloLista = busca ? `Busca: ${String(q).slice(0, 60)}` : filtro ?? 'Todas as peças';
+  const listagem = !!(filtro || busca || todas || selecaoEstilo);
+  const tituloLista = busca ? `Busca: ${String(q).slice(0, 60)}` : selecaoEstilo?.titulo ?? filtro ?? 'Todas as peças';
 
   return (
     <>
@@ -75,14 +76,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       <Fileira id="destaques" titulo="Em destaque" texto="Uma seleção para começar." ps={destaques} novos={novos} verTudo="/?todas=1" />
 
 
-      <section className="loja-sec" aria-labelledby="h-loja">
-        <div className="loja-txt">
-          <span className="eyebrow">Em Itaúna, perto de você</span><h2 id="h-loja">Compre online.<br />Receba ou retire.</h2>
-          <p>Receba em casa ou retire na Eder Modas, em Itaúna. Frete econômico grátis acima de R$ 350 e 5% de desconto nas peças pagas com Pix.</p>
-          <div className="row" style={{ marginTop: 28 }}>
-            {wa ? <a className="btn claro" href={wa} target="_blank" rel="noopener">Separar meu tamanho<span className="sr"> no WhatsApp (abre em nova aba)</span></a> : <Link className="btn claro" href="/?todas=1">Ver as peças</Link>}
-          </div>
-        </div>
+      <section className="editoriais-estilo wrap" aria-label="Inspirações para vestir">
+        <Link href="/?estilo=dia-a-dia" prefetch={false} aria-label="Estilo para o dia a dia — ver camisetas, bermudas e shorts">
+          <img src="/editorial/dia-a-dia-960.webp" srcSet="/editorial/dia-a-dia-480.webp 480w, /editorial/dia-a-dia-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw" alt="Modelo com camiseta azul Heel Clothing. Estilo para o dia a dia." width={960} height={1280} loading="lazy" decoding="async" />
+        </Link>
+        <Link href="/?estilo=para-sair" prefetch={false} aria-label="Pronto para sair — ver camisas, polos e calças">
+          <img src="/editorial/pronto-para-sair-960.webp" srcSet="/editorial/pronto-para-sair-480.webp 480w, /editorial/pronto-para-sair-960.webp 960w" sizes="(max-width: 600px) 100vw, 50vw" alt="Modelo com polo laranja. Pronto para sair." width={960} height={1280} loading="lazy" decoding="async" />
+        </Link>
       </section>
 
       <section className="novidades-convite wrap" aria-labelledby="h-novidades-convite">
