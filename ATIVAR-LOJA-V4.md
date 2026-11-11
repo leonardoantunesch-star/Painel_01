@@ -64,6 +64,10 @@ A migração está pronta, mas não foi executada: nenhuma conexão de banco est
 - Prévia de dois blocos editoriais criada separadamente: ESTILO PARA O DIA A DIA e PRONTO PARA SAIR. A prévia não foi inserida automaticamente no site; depende da escolha das imagens.
 - TypeScript e verificações de navegação passaram; revisão visual no navegador permanece pendente.
 
+## Revisão visual 12
+
+- Cinco chamadas inferiores do rodapé com maior destaque: 13px, peso 800, preto puro, caixa alta, alinhamento uniforme e chevron fino à esquerda, conforme a referência. Links e destinos preservados.
+
 ## Visual
 
 - Cabeçalho preto, marca original à esquerda, categorias ao lado e ações à direita, conforme a referência Serafine.

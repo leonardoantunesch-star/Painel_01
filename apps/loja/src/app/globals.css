@@ -574,7 +574,8 @@ main { flex: 1; }
 .footer-email { display:grid; gap:5px; margin-bottom:26px; font-size:12px; }
 .pre-colunas .footer-email a { font-size:11px; }
 .footer-localizador { display:inline-flex; min-height:44px; align-items:center; }
-.pre-colunas .pre-acao { margin-top:auto; padding-top:32px; min-height:64px; white-space:nowrap; font-size:11px; }
+.pre-colunas .pre-acao { margin-top:auto; padding-top:32px; min-height:64px; white-space:nowrap; font-size:13px; font-weight:800; color:#000; text-transform:uppercase; letter-spacing:0; line-height:1.25; text-decoration:none; opacity:1; }
+.pre-colunas .pre-acao:hover { color:#000; text-decoration:underline; text-underline-offset:4px; }
 .pre-editorial > a:not(.pre-acao) { display:block; }
 .rodape-bandeiras { margin-top:14px; }
 .rodape-bandeiras h3 { font-size:10px; margin-bottom:10px; }
