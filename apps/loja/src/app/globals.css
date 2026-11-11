@@ -668,3 +668,27 @@ main { flex: 1; }
   .novidades-convite-caixa { padding: 24px; }
   .novidades-convite-caixa .btn { width: 100%; }
 }
+
+/* Movimento discreto nas entradas e na navegação. */
+@keyframes entrada-suave { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes entrada-capa { from { opacity: .5; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+.hd-bar { animation: entrada-suave .45s ease-out both; }
+#conteudo > * { animation: entrada-suave .55s ease-out both; }
+.campanha-fotos { animation: entrada-capa 1s ease-out both; }
+.editorial-campanha .editorial-copy { animation: entrada-suave .75s .12s ease-out both; }
+.menu-modelos-painel, .hd-busca, .gaveta-painel { animation: entrada-suave .3s ease-out both; }
+.menu-modelos-fotos > a { animation: entrada-suave .4s ease-out both; }
+.menu-modelos-fotos > a:nth-child(2) { animation-delay: .05s; }
+.menu-modelos-fotos > a:nth-child(3) { animation-delay: .1s; }
+.menu-modelos > ul > li > button { position: relative; border-bottom-color: transparent !important; }
+.menu-modelos > ul > li > button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.menu-modelos > ul > li > button:hover::after, .menu-modelos > ul > li > button:focus-visible::after, .menu-modelos > ul > li > button[aria-expanded=true]::after { transform: scaleX(1); }
+.menu-modelos-lateral button { text-align: left; }
+.menu-modelos-lateral button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 5px; font-weight: 700; }
+.menu-modelos-conteudo > .menu-ver-categoria { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.menu-subdivisao { padding-left: 12px; }
+@media(prefers-reduced-motion: reduce) {
+  .hd-bar, #conteudo > *, .campanha-fotos, .editorial-campanha .editorial-copy, .menu-modelos-painel, .hd-busca, .gaveta-painel, .menu-modelos-fotos > a { animation: none; }
+  .menu-modelos > ul > li > button::after { transition: none; }
+}
+

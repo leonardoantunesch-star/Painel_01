@@ -25,10 +25,18 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   // O menu mostra só as categorias que têm peças à venda (e "Ofertas" quando há promoção).
   const ps = await catalogo().catch(() => []);
   const cats = [...new Set(ps.map((p) => p.categoria))];
-  const gruposMenu = ['Novidades', ...cats, ...(ps.some(p => p.precoPromo) ? ['Ofertas'] : [])].map(nome => {
-    const modelos = (nome === 'Novidades' ? [...ps].sort((a,b) => b.id-a.id) : nome === 'Ofertas' ? ps.filter(p => p.precoPromo) : ps.filter(p => p.categoria === nome)).slice(0,3);
-    return { nome, href: `/?c=${encodeURIComponent(nome)}`, modelos: modelos.map(p => ({ nome: p.nome, href: `/produto/${p.slug}`, imagem: fotoVitrine(p.imagem) })) };
-  }).filter(g => g.modelos.length > 0);
+  const exemplos = (itens: typeof ps) => itens.slice(0, 3).map(p => ({ nome: p.nome, href: `/produto/${p.slug}`, imagem: fotoVitrine(p.imagem) }));
+  const gruposMenu = [
+    { nome: 'Novidades', href: '/?c=Novidades', itens: [...ps].sort((a,b) => b.id-a.id).slice(0,12) },
+    { nome: 'Roupas', href: '/?todas=1', itens: ps },
+    { nome: 'Ofertas', href: '/?c=Ofertas', itens: ps.filter(p => p.precoPromo) },
+  ].filter(g => g.itens.length > 0).map(g => ({
+    nome: g.nome, href: g.href, modelos: exemplos(g.itens),
+    subdivisoes: [...new Set(g.itens.map(p => p.categoria))].map(nome => ({
+      nome, href: `/?c=${encodeURIComponent(nome)}`,
+      modelos: exemplos(g.itens.filter(p => p.categoria === nome)),
+    })),
+  }));
   const temOferta = ps.some((p) => p.precoPromo);
   return (
     <html lang="pt-BR"><body>
