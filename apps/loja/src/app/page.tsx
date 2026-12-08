@@ -1,6 +1,6 @@
 import { categoriasLoja } from '@/lib/categorias';
 import Link from 'next/link';
-import { catalogo, loja } from '@/lib/dados';
+import { catalogo, loja, vitrine } from '@/lib/dados';
 import { CardProduto } from '@/components/CardProduto';
 import { Carrossel } from '@/components/Carrossel';
 import { contato, whatsappUrl } from '@/lib/contato';
@@ -24,7 +24,7 @@ function Fileira({ id, titulo, texto, ps, novos, verTudo, fundo }: { id: string;
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ c?: string; q?: string; todas?: string; estilo?: string }> }) {
   const { c, q, todas, estilo } = await searchParams;
-  const [ps, l] = await Promise.all([catalogo(), loja()]);
+  const [ps, l, v] = await Promise.all([catalogo(), loja(), vitrine()]);
   const cats = [...new Set(ps.map((p) => p.categoria))];
   const grupoCategoria = categoriasLoja.find(g => g.nome === c);
   const filtro = c && (grupoCategoria || cats.includes(c) || c === 'Ofertas' || c === 'Novidades') ? c : null;
@@ -48,15 +48,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
   return (
     <>
       {!listagem && <>
-      <section className="editorial editorial-campanha" aria-labelledby="h1">
-        <div className="campanha-fotos" aria-hidden="true">
-          <div className="campanha-foto campanha-foto-azul"><Foto f={F.azulFrente} sizes="(max-width: 760px) 100vw, 50vw" prioridade /></div>
-          <div className="campanha-foto campanha-foto-rosa"><Foto f={F.rosaFrente} sizes="50vw" /></div>
+      {/* Capa com três fotos de ponta a ponta e o título no centro. Textos e botões vêm do painel (Loja online). */}
+      <section className="capa3" aria-labelledby="h1">
+        <div className="capa3-fotos" aria-hidden="true">
+          <Foto f={F.capaVermelha} sizes="(max-width: 760px) 100vw, 34vw" prioridade />
+          <Foto f={F.capaAzul} sizes="34vw" />
+          <Foto f={F.capaCaramelo} sizes="34vw" />
         </div>
-        <div className="editorial-copy">
-          <h1 id="h1">VISTA SUA PRESENÇA.</h1>
-          <div className="editorial-actions">
-            <Link className="btn" href="/?todas=1">EXPLORE A COLEÇÃO</Link>
+        <div className="capa3-txt">
+          <h1 id="h1">{v.capa.titulo}</h1>
+          {v.capa.subtitulo && <p>{v.capa.subtitulo}</p>}
+          <div className="capa3-links">
+            <Link href={v.capa.link1}>{v.capa.botao1}</Link>
+            {v.capa.botao2 && <Link href={v.capa.link2}>{v.capa.botao2}</Link>}
           </div>
         </div>
       </section>
@@ -67,11 +71,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           const fotos: Record<string, FotoVitrine> = { Camisetas: F.catCamisetas, Camisas: F.catPolos, Polos: F.catPolos, Regatas: F.catRegatas, Moletons: F.catMoletons };
           const f = fotos[k];
           const produto = ps.find((p) => p.categoria === k && p.imagem);
-          return <li key={k}><Link href={`/?c=${encodeURIComponent(k)}`}><span className="cat-img">{f ? <Foto f={f} sizes="(max-width: 760px) 75vw, (max-width: 1100px) 38vw, 340px" /> : <img src={(k === 'Manga longa' ? '/produtos/fotos/gola-alta-preta.webp' : produto?.imagem) || '/produtos/camiseta.svg'} alt={k} width={880} height={1100} loading="lazy" />}</span><span className="cat-nome">{k}<span aria-hidden="true">↗</span></span></Link></li>;
+          return <li key={k}><Link href={`/?c=${encodeURIComponent(k)}`}><span className="cat-img">{f ? <Foto f={f} sizes="(max-width: 760px) 75vw, (max-width: 1100px) 38vw, 340px" /> : <img src={(k === 'Manga longa' ? '/produtos/fotos/gola-alta-preta.webp' : produto?.imagem) || '/produtos/camiseta.svg'} alt="" width={880} height={1100} loading="lazy" />}</span><span className="cat-nome">{k}<span aria-hidden="true">↗</span></span></Link></li>;
         })}</Carrossel>
       </nav>}
 
-      <Fileira id="destaques" titulo="Em destaque" texto="Uma seleção para começar." ps={destaques} novos={novos} verTudo="/?todas=1" />
+      <Fileira id="destaques" titulo={v.destaques.titulo} texto={v.destaques.texto} ps={destaques} novos={novos} verTudo="/?todas=1" />
 
 
       <section className="editoriais-estilo wrap" aria-label="Inspirações para vestir">
@@ -92,9 +96,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         </div>
       </section>
       <section className="sobre-resumo wrap" aria-labelledby="h-sobre-resumo">
-        <h2 id="h-sobre-resumo">Eder Modas, moda masculina para vestir do seu jeito</h2>
-        <p>Em Itaúna, a Eder Modas reúne camisetas, camisas, peças de manga longa, moletons e regatas. Encontre combinações para o trabalho, os passeios e os momentos de descanso.</p>
-        <p>Explore a coleção, confira os tamanhos disponíveis e conte com nossa equipe para escolher suas peças.</p>
+        <h2 id="h-sobre-resumo">{v.sobre.titulo}</h2>
+        {v.sobre.texto.split(/\n+/).filter(Boolean).map((t, i) => <p key={i}>{t}</p>)}
         <details className="sobre-expansivel">
           <summary className="sobre-resumo-link"><span className="sobre-abrir">Ver mais</span><span className="sobre-fechar">Ver menos</span><span className="sr"> sobre a Eder Modas</span></summary>
           <div className="sobre-texto">
@@ -121,7 +124,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         {listagem && <nav className="breadcrumb" aria-label="Caminho da página"><Link href="/">Início</Link><span aria-hidden="true">/</span><span>{tituloLista}</span></nav>}
         <div className="sec-h">{listagem ? <h1 id="h-prod" className="titulo-lista">{tituloLista}</h1> : <h2 id="h-prod">Explore a coleção</h2>}<p className="small">{lista.length} {lista.length === 1 ? 'peça' : 'peças'}</p></div>
         {ps.length > 0 && <nav className="chips" aria-label="Filtrar por categoria"><Link href="/?todas=1" aria-current={!filtro && !busca ? 'page' : undefined}>Todas</Link>{cats.map((k) => <Link key={k} href={`/?c=${encodeURIComponent(k)}`} aria-current={filtro === k ? 'page' : undefined}>{k}</Link>)}{temOferta && <Link href="/?c=Ofertas" aria-current={filtro === 'Ofertas' ? 'page' : undefined}>Ofertas</Link>}</nav>}
-        {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : lista.length === 0 ? <p className="vazio">Nenhuma peça encontrada. <Link href="/?todas=1">Ver todas as peças</Link></p> : <><div className="grid-p">{lista.map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>
+        {ps.length === 0 ? <p className="vazio">As peças da loja aparecem aqui em breve.</p> : lista.length === 0 ? <p className="vazio">Nenhuma peça encontrada. <Link href="/?todas=1">Ver todas as peças</Link></p> : <><h2 className="sr">Peças</h2><div className="grid-p">{lista.map((p) => <CardProduto key={p.id} p={p} novo={novos.has(p.id)} />)}</div>
         </>}
       </section>}
 

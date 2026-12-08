@@ -1,7 +1,8 @@
+import Link from 'next/link';
 import { brl, dataBR, nomeMes } from '@eder/db';
 
 const W = 720, H = 240, PL = 64, PR = 14, PT = 14, PB = 30;
-const kfmt = (c: number) => { const r = c / 100; return Math.abs(r) >= 1000 ? `${(r / 1000).toFixed(0)} mil` : r.toFixed(0); };
+const kfmt = (c: number) => { const r = c / 100; return Math.abs(r) >= 1000 ? `${(r / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil` : r.toFixed(0); };
 
 function escala(vals: number[]) {
   let lo = Math.min(0, ...vals), hi = Math.max(...vals, 1);
@@ -61,5 +62,43 @@ export function Mini({ valores, rotulos, cor = '#111111', titulo }: { valores: n
     <svg viewBox={`0 0 ${valores.length * (w + g)} ${h + 16}`} width={valores.length * (w + g)} height={h + 16} role="img" aria-label={`${titulo}: ${rotulos.map((r, i) => `${r} ${valores[i]}`).join(', ')}`}>
       {valores.map((v, i) => <g key={i}><rect x={i * (w + g)} y={h - (h * v) / max} width={w} height={Math.max(1, (h * v) / max)} rx="3" fill={cor} opacity={i === valores.length - 1 ? 1 : 0.45} /><text x={i * (w + g) + w / 2} y={h + 13} fontSize="10" textAnchor="middle" fill="#666666">{rotulos[i]}</text></g>)}
     </svg>
+  );
+}
+
+// Vendas por semana (8 semanas): barras pretas, a semana atual cheia e as anteriores em cinza.
+export function GraficoSemanas({ dados }: { dados: { semana: string; total: number; n: number }[] }) {
+  const Wd = 640, Hd = 220, pl = 52, pr = 8, pt = 18, pb = 30;
+  const max = Math.max(1, ...dados.map((d) => d.total));
+  // Escala com passos redondos (1, 2 ou 5 vezes uma potência de 10, em reais).
+  const { y, ticks } = (() => { const bruto = max / 100 / 4, pot = 10 ** Math.floor(Math.log10(Math.max(bruto, 1))), passo = [1, 2, 5, 10].map((k) => k * pot).find((k) => k >= bruto)! * 100; const hi = Math.max(passo, Math.ceil((max * 1.08) / passo) * passo); return { y: (v: number) => pt + (Hd - pt - pb) * (1 - v / hi), ticks: Array.from({ length: Math.round(hi / passo) + 1 }, (_, i) => i * passo) }; })();
+  const bw = (Wd - pl - pr) / dados.length;
+  return (
+    <figure style={{ margin: 0 }}>
+      <svg viewBox={`0 0 ${Wd} ${Hd}`} width="100%" role="img" aria-label={`Vendas por semana. ${dados.map((d) => `Semana de ${dataBR(d.semana).slice(0, 5)}: ${brl(d.total)}`).join('; ')}.`}>
+        {ticks.map((t, i) => <g key={i}><line x1={pl} x2={Wd - pr} y1={y(t)} y2={y(t)} stroke="#E6E6E6" /><text x={pl - 8} y={y(t) + 4} textAnchor="end" fontSize="11" fill="#666666">{kfmt(t)}</text></g>)}
+        {dados.map((d, i) => { const w = Math.min(44, bw * 0.56), x0 = pl + i * bw + (bw - w) / 2, atual = i === dados.length - 1; return <g key={d.semana}>
+          <rect x={x0} y={y(d.total)} width={w} height={Math.max(d.total ? 2 : 0, y(0) - y(d.total))} fill={atual ? '#111111' : '#BDBDBD'} />
+          {atual && d.total > 0 && <text x={x0 + w / 2} y={y(d.total) - 6} textAnchor="middle" fontSize="11" fontWeight="700" fill="#111111">{kfmt(d.total)}</text>}
+          <text x={x0 + w / 2} y={Hd - 10} textAnchor="middle" fontSize="11" fill="#666666">{dataBR(d.semana).slice(0, 5)}</text></g>; })}
+      </svg>
+      <details className="ver" style={{ marginTop: 6 }}><summary>Ver os números</summary>
+        <div className="tbl-wrap"><table><thead><tr><th>Semana de</th><th className="num">Pedidos</th><th className="num">Vendas</th></tr></thead>
+          <tbody>{dados.map((d) => <tr key={d.semana}><td>{dataBR(d.semana)}</td><td className="num">{d.n}</td><td className="num">{brl(d.total)}</td></tr>)}</tbody></table></div>
+      </details>
+    </figure>
+  );
+}
+
+// Barras horizontais com rótulo e valor (andamento dos pedidos, canais de venda).
+export function Barras({ itens, formato = 'n' }: { itens: { rotulo: string; valor: number; tom?: string; href?: string }[]; formato?: 'n' | 'brl' }) {
+  const max = Math.max(1, ...itens.map((i) => i.valor));
+  return (
+    <ul className="barras">{itens.map((i) => (
+      <li key={i.rotulo}>
+        <span className="barras-r">{i.href ? <Link href={i.href}>{i.rotulo}</Link> : i.rotulo}</span>
+        <span className="barras-v">{formato === 'brl' ? brl(i.valor) : i.valor}</span>
+        <span className="barras-t" aria-hidden="true"><span className={i.tom ?? ''} style={{ width: `${Math.max(i.valor ? 3 : 0, (i.valor / max) * 100)}%` }} /></span>
+      </li>))}
+    </ul>
   );
 }

@@ -3,7 +3,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { contato, whatsappUrl } from '@/lib/contato';
-import { loja, catalogo } from '@/lib/dados';
+import { loja, catalogo, vitrine } from '@/lib/dados';
 import { Suspense } from 'react';
 import { Cookies, PreferenciasCookies } from '@/components/Cookies';
 import { IdentificacaoEmpresa } from '@/components/IdentificacaoEmpresa';
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Root({ children }: { children: React.ReactNode }) {
-  const l = await loja();
+  const [l, v] = await Promise.all([loja(), vitrine()]);
   // O menu mostra só as categorias que têm peças à venda (e "Ofertas" quando há promoção).
   const ps = await catalogo().catch(() => []);
   const cats = [...new Set(ps.map((p) => p.categoria))];
@@ -42,7 +42,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR"><body>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
 
-      <Suspense fallback={null}><Cabecalho cats={cats} temOferta={temOferta} gruposMenu={gruposMenu}
+      <Suspense fallback={null}><Cabecalho avisos={v.avisos} cats={cats} temOferta={temOferta} gruposMenu={gruposMenu}
 
         marca={<><LogoCompleta className="logo-g" decorativa /><Monograma className="logo-p" decorativa /><span className="sr">{l.nome}, página inicial</span></>}
         marcaMenu={<LogoCompleta className="logo-menu" titulo={l.nome} />}

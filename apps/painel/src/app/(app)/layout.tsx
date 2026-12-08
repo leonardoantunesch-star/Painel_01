@@ -10,7 +10,9 @@ export const dynamic = 'force-dynamic';
 const ITENS = [
   { href: '/', grupo: 'Loja', nome: 'Visão geral', ic: 'inicio', area: 'inicio' },
   { href: '/pedidos', grupo: 'Loja', nome: 'Vendas', ic: 'pedidos', area: 'pedidos' },
-  { href: '/produtos', grupo: 'Loja', nome: 'Produtos e estoque', ic: 'produtos', area: 'produtos' },
+  { href: '/loja', grupo: 'Loja', nome: 'Loja online', ic: 'loja', area: 'loja' },
+  { href: '/produtos', grupo: 'Loja', nome: 'Produtos', ic: 'produtos', area: 'produtos' },
+  { href: '/pedidos/estoque', grupo: 'Loja', nome: 'Estoque', ic: 'estoque', area: 'pedidos' },
   { href: '/compras', grupo: 'Loja', nome: 'Compras', ic: 'compras', area: 'compras' },
   { href: '/analise', grupo: 'Loja', nome: 'Curva ABC', ic: 'analise', area: 'analise' },
   { href: '/caixa', grupo: 'Dinheiro', nome: 'Caixa e previsão', ic: 'caixa', area: 'caixa' },

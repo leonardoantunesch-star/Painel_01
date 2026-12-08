@@ -13,3 +13,4 @@ export * as mp from './integracoes/mercadopago';
 export * from './core/gestao';
 export * from './core/cripto';
 export * as ml from './integracoes/mercadolivre';
+export * from './core/vitrine';

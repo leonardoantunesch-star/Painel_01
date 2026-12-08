@@ -1,5 +1,5 @@
 import 'server-only';
-import { db, config, contas, lancamentos, pedidos, clientes, mensagens, riscoPorCliente, preverCaixa, urgencia, hoje, addDias, difDias, mesDe, media, type Analise } from '@eder/db';
+import { db, config, contas, lancamentos, pedidos, clientes, mensagens, riscoPorCliente, preverCaixa, urgencia, hoje, addDias, difDias, mesDe, media, produtos, entradasEstoque, type Analise } from '@eder/db';
 import { and, desc, eq, gte, isNull, sql } from 'drizzle-orm';
 import { analisar } from './ia';
 
@@ -104,5 +104,47 @@ export async function retrato() {
     contasAPagar7dias: pagarSemana.map((c) => ({ descricao: c.descricao, valor: c.valor / 100, vencimento: c.vencimento })),
     cobranca: { totalVencido: vencidas.reduce((s, c) => s + c.valor, 0) / 100, clientesComAtraso: new Set(vencidas.map((c) => c.clienteId)).size, devedores, comecandoAAtrasar: riscos.filter((r) => r.piorando).map((r) => nomes.get(r.clienteId)?.nome) },
     clientes: { problemasMaisRepetidos: t.lista.slice(0, 4).map((x) => ({ tema: x.tema, vezes: x.ocorrencias, clientes: x.clientes })), notaMediaAvaliacoes: Number(t.notaGeral.toFixed(1)), filaUrgente: f.slice(0, 3).map((x) => ({ cliente: x.m.autorNome, motivo: x.u.motivo })) },
+  };
+}
+
+// Números da operação para a visão geral: pedidos por situação, vendas por semana, canais,
+// mais vendidos, estoque acabando e os últimos pedidos. Tudo em centavos.
+export async function operacao() {
+  const [porStatus, semanas, canais, top, ticket, prods, ultimos, novas] = await Promise.all([
+    db.select({ status: pedidos.status, n: sql<number>`count(*)::int`, total: sql<number>`coalesce(sum(${pedidos.total}),0)::int` }).from(pedidos)
+      .where(sql`${pedidos.status} in ('aguardando','pago','enviado') or ${pedidos.criadoEm} > now() - interval '30 days'`).groupBy(pedidos.status),
+    db.execute<{ semana: string; total: number; n: number }>(sql`
+      select to_char(date_trunc('week', (${pedidos.criadoEm} at time zone 'America/Sao_Paulo')), 'YYYY-MM-DD') as semana,
+             coalesce(sum(${pedidos.total}),0)::int as total, count(*)::int as n
+      from ${pedidos} where ${pedidos.status} <> 'cancelado' and ${pedidos.criadoEm} > date_trunc('week', now() at time zone 'America/Sao_Paulo') - interval '7 weeks'
+      group by 1 order by 1`),
+    db.select({ canal: pedidos.canal, n: sql<number>`count(*)::int`, total: sql<number>`coalesce(sum(${pedidos.total}),0)::int` }).from(pedidos)
+      .where(sql`${pedidos.status} <> 'cancelado' and ${pedidos.criadoEm} > now() - interval '30 days'`).groupBy(pedidos.canal),
+    db.execute<{ nome: string; q: number; total: number }>(sql`
+      select i->>'nome' as nome, sum((i->>'qtd')::int)::int as q, sum((i->>'qtd')::int * (i->>'preco')::int)::int as total
+      from ${pedidos}, jsonb_array_elements(${pedidos.itens}) i
+      where ${pedidos.status} <> 'cancelado' and ${pedidos.criadoEm} > now() - interval '30 days'
+      group by 1 order by 2 desc limit 5`),
+    db.select({ n: sql<number>`count(*)::int`, total: sql<number>`coalesce(sum(${pedidos.total}),0)::int` }).from(pedidos)
+      .where(sql`${pedidos.status} <> 'cancelado' and ${pedidos.criadoEm} > now() - interval '30 days'`),
+    db.select({ id: produtos.id, nome: produtos.nome, estoque: produtos.estoque, minimo: produtos.estoqueMinimo }).from(produtos).where(eq(produtos.ativo, true)),
+    db.select({ id: pedidos.id, codigo: pedidos.codigo, canal: pedidos.canal, total: pedidos.total, status: pedidos.status, criadoEm: pedidos.criadoEm }).from(pedidos).orderBy(desc(pedidos.criadoEm)).limit(6),
+    db.select({ n: sql<number>`count(*)::int` }).from(mensagens).where(eq(mensagens.status, 'nova')),
+  ]);
+  const st = (s: string) => porStatus.find((r) => r.status === s) ?? { n: 0, total: 0 };
+  // Oito semanas, com zero nas que não tiveram venda.
+  const mapa = new Map([...semanas].map((s) => [s.semana, s]));
+  const seg = new Date(hoje() + 'T12:00:00'); seg.setDate(seg.getDate() - ((seg.getDay() + 6) % 7));
+  const vendasSemana = Array.from({ length: 8 }, (_, i) => { const d = new Date(seg); d.setDate(d.getDate() - 7 * (7 - i)); const k = d.toISOString().slice(0, 10); const x = mapa.get(k); return { semana: k, total: Number(x?.total ?? 0), n: Number(x?.n ?? 0) }; });
+  const estoque = prods.map((p) => { const e = entradasEstoque(p.estoque); return { id: p.id, nome: p.nome, total: e.reduce((s, [, n]) => s + n, 0), baixos: e.filter(([, n]) => n <= p.minimo) }; });
+  return {
+    aguardando: st('aguardando'), separar: st('pago'), enviados: st('enviado'),
+    andamento30: (['aguardando', 'pago', 'enviado', 'entregue', 'cancelado'] as const).map((s) => ({ status: s, n: st(s).n })),
+    vendasSemana, canais: canais.sort((a, b) => b.total - a.total),
+    maisVendidos: [...top].map((t) => ({ nome: t.nome, q: Number(t.q), total: Number(t.total) })),
+    ticket: ticket[0].n ? Math.round(ticket[0].total / ticket[0].n) : 0, pedidos30: ticket[0].n,
+    semEstoque: estoque.filter((p) => p.total <= 0),
+    acabando: estoque.filter((p) => p.total > 0 && p.baixos.length > 0).slice(0, 6),
+    ultimos, mensagensNovas: novas[0].n,
   };
 }

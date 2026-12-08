@@ -48,7 +48,9 @@ export function Lateral({ itens, marca, nome, papel, children }: { itens: Item[]
           <div className="grupo" key={g}>
             <p className="grupo-t" id={`g-${k}`}>{g}</p>
             <ul aria-labelledby={`g-${k}`}>{itens.filter((i) => i.grupo === g).map((i) => {
-              const aqui = i.href === '/' ? p === '/' : p.startsWith(i.href);
+              // Fica marcado o item de endereço mais específico (Estoque fica dentro de Vendas, por exemplo).
+              const casa = (h: string) => h === '/' ? p === '/' : p === h || p.startsWith(h + '/');
+              const aqui = casa(i.href) && !itens.some((o) => o.href.length > i.href.length && casa(o.href));
               const on = indo ? indo === i.href : aqui;
               return <li key={i.href}><Link href={i.href} aria-current={aqui ? 'page' : undefined} data-on={on ? '' : undefined} data-indo={indo === i.href ? '' : undefined}
                 onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !aqui) setIndo(i.href); }}><Icone n={i.ic} />{i.nome}</Link></li>;

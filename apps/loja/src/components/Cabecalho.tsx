@@ -3,13 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AvisosTopo } from './AvisosTopo';
 import { MenuModelos, type GrupoMenu } from './MenuModelos';
+import type { Aviso } from '@eder/db';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 // Barra do topo, no estilo da Heel: faixa de avisos, marca, categorias, Ofertas, busca, conta e sacola.
 // Fica presa no alto da página (não acompanha a rolagem). No celular, as categorias abrem numa gaveta lateral.
-type Props = { gruposMenu: GrupoMenu[]; cats: string[]; temOferta: boolean; marca: React.ReactNode; marcaMenu: React.ReactNode; sacola: React.ReactNode };
+type Props = { avisos: Aviso[]; gruposMenu: GrupoMenu[]; cats: string[]; temOferta: boolean; marca: React.ReactNode; marcaMenu: React.ReactNode; sacola: React.ReactNode };
 
-export function Cabecalho({ cats, temOferta, gruposMenu, marca, marcaMenu, sacola }: Props) {
+export function Cabecalho({ avisos, cats, temOferta, gruposMenu, marca, marcaMenu, sacola }: Props) {
   const path = usePathname(); const qs = useSearchParams(); const router = useRouter();
   const [menu, setMenu] = useState(false);
   const [busca, setBusca] = useState(false);
@@ -45,7 +46,7 @@ export function Cabecalho({ cats, temOferta, gruposMenu, marca, marcaMenu, sacol
 
   return (
     <header className="hd">
-      <AvisosTopo />
+      <AvisosTopo avisos={avisos} />
       <div className="hd-bar">
         <Link className="logo" href="/">{marca}</Link>
         <MenuModelos key={path + qsTxt} grupos={gruposMenu} />

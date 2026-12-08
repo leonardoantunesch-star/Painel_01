@@ -2,7 +2,7 @@ import { cache } from 'react';
 import 'server-only';
 import { createHash } from 'crypto';
 import { headers } from 'next/headers';
-import { db, config, produtos, limites, imagens, pedidos } from '@eder/db';
+import { db, config, produtos, limites, imagens, pedidos, montarVitrine, VITRINE_PADRAO, type Vitrine } from '@eder/db';
 import { and, asc, eq, gt, sql } from 'drizzle-orm';
 
 export type Loja = { nome: string; whatsapp: string; pix: string; email: string; cidade: string; instagram: string };
@@ -12,6 +12,14 @@ export async function loja(): Promise<Loja> {
     return { nome: 'Eder Modas', whatsapp: '', pix: '', email: '', cidade: '', instagram: '', ...(c?.valor as object) };
   } catch { return { nome: 'Eder Modas', whatsapp: '', pix: '', email: '', cidade: '', instagram: '' }; }
 }
+
+// Textos da capa, avisos e seções, editados no painel (Loja online). Sem banco, usa o padrão.
+export const vitrine = cache(async function vitrine(): Promise<Vitrine> {
+  try {
+    const [c] = await db.select().from(config).where(eq(config.chave, 'vitrine'));
+    return montarVitrine(c?.valor);
+  } catch { return VITRINE_PADRAO; }
+});
 
 export const catalogo = cache(async function catalogo() {
   return db.select().from(produtos).where(eq(produtos.ativo, true)).orderBy(asc(produtos.categoria), asc(produtos.nome));

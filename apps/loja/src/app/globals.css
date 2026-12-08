@@ -757,3 +757,22 @@ main .sec-h { margin-bottom:36px; gap:28px; }
 }
 
 .rede-icone svg.marca-rede { width:18px; height:18px; fill:currentColor; stroke:none; }
+
+/* Capa com três fotos (editável no painel, em Loja online): título central em caixa alta sobre as fotos. */
+.capa3 { position: relative; isolation: isolate; min-height: clamp(460px, 46vw, 700px); display: grid; place-items: center; overflow: hidden; background: #111; color: #fff; text-align: center; }
+.capa3-fotos { position: absolute; inset: 0; z-index: -2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.capa3-fotos img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+.capa3::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.42) 55%, rgba(0,0,0,.62)); }
+.capa3-txt { width: min(880px, calc(100% - 40px)); padding: 64px 0; display: grid; justify-items: center; gap: 16px; }
+.capa3 h1 { font-size: clamp(34px, 5vw, 72px); line-height: 1; font-weight: 750; letter-spacing: -.03em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+.capa3-txt p { max-width: 52ch; font-size: clamp(14px, 1.3vw, 17px); color: #F2F2F2; text-wrap: pretty; }
+.capa3-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 10px; }
+.capa3-links a { color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; padding: 8px 0; }
+.capa3-links a:hover { text-decoration-thickness: 2px; }
+.capa3 :focus-visible { outline-color: #fff; }
+@media (max-width: 760px) {
+  .capa3 { min-height: 78svh; place-items: end center; }
+  .capa3-fotos { grid-template-columns: 1fr; }
+  .capa3-fotos img:not(:first-child) { display: none; }
+  .capa3-txt { padding: 40px 0 44px; }
+}

@@ -55,6 +55,7 @@ export const PODE: Record<string, Papel[]> = {
   metas: ['dono', 'financeiro'],
   analise: ['dono'],
   config: ['dono'],
+  loja: ['dono'],
 };
 
 export async function exigir(area: keyof typeof PODE) {
