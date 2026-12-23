@@ -144,7 +144,7 @@ function montarMenu() {
     ] },
     { label: 'Ajuda', submenu: [
       { label: `Versão ${app.getVersion()}`, enabled: false },
-      { label: 'Feito pela Nexora', enabled: false },
+      { label: 'Feito pela ChromaSync', enabled: false },
     ] },
   ]));
 }

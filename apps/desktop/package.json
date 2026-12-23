@@ -3,7 +3,7 @@
   "version": "1.2.1",
   "private": true,
   "description": "Painel de gestão da Eder Modas para Windows",
-  "author": "Nexora",
+  "author": "ChromaSync",
   "main": "src/main.js",
   "scripts": {
     "dev": "electron .",

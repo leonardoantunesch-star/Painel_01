@@ -1,6 +1,6 @@
 # Eder Modas · loja online + painel de gestão
 
-Feito pela Nexora. Dois sites separados que usam o mesmo banco de dados:
+Feito pela ChromaSync. Dois sites separados que usam o mesmo banco de dados:
 
 | Pasta | O que é | Quem usa |
 |---|---|---|

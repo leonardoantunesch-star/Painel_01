@@ -20,7 +20,7 @@ A migração está pronta, mas não foi executada: nenhuma conexão de banco est
 - Capa substituída por duas fotografias da loja com texto sobreposto e tratamento de contraste. No celular, uma fotografia ocupa a capa. O vídeo não aparece mais na abertura.
 - Destaques sem setas, com largura ampliada e seis peças visíveis no computador. Rolagem por toque mantida em telas menores.
 - Estilos preservados, com animação de 1,1 segundo e interrupção por toque ou rolagem manual. Preferência de movimento reduzido preservada.
-- Rodapé com cinco colunas brancas, faixa de Instagram e base cinza com marca, links e crédito da Nexora, conforme a organização da referência. Não foram copiados selos, dados empresariais ou redes sociais de outra empresa.
+- Rodapé com cinco colunas brancas, faixa de Instagram e base cinza com marca, links e crédito da ChromaSync, conforme a organização da referência. Não foram copiados selos, dados empresariais ou redes sociais de outra empresa.
 - TypeScript: zero diagnósticos. Simulações da home, catálogo, categorias, busca, ofertas e WhatsApp passaram. A revisão visual no navegador continua pendente.
 - Regras e pendências de ativação do checkout da revisão 4 continuam válidas. A pasta original Painel_01 não foi alterada por esta revisão.
 

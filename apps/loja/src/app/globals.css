@@ -830,3 +830,14 @@ html.lenis, html.lenis body { height: auto; }
 }
 @keyframes abertura-fundo { from { background-color: #0D0D0D; } to { background-color: #fff; } }
 @keyframes abertura-esconde { from { visibility: hidden; } to { visibility: visible; } }
+
+/* Rodapé preto, igual ao topo da loja. */
+.ft { background: #000; color: #C9C9C9; }
+.ft-brand .logo-ft { color: #fff; }
+.ft a, .ft .cookies-preferencias { color: #E2E2E2; }
+.ft a:hover, .ft .cookies-preferencias:hover { color: #fff; }
+.ft .identificacao-empresa, .ft .legal-line { color: #B8B8B8; }
+.ft .identificacao-empresa strong, .ft .legal-line a { color: #fff; }
+.ft .aviso-exemplo { color: #E2E2E2; }
+.ft :focus-visible { outline-color: #fff; }
+@media (max-width: 600px) { .ft .identificacao-empresa { justify-content: center; } }

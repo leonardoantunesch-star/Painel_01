@@ -60,7 +60,7 @@ export default async function Root({ children }: { children: React.ReactNode }) 
         <div className="ft-brand"><LogoCompleta className="logo-ft" titulo={`${l.nome} for man`} /><span>Moda masculina em Itaúna.</span></div>
         <div className="ft-final-links"><Link href="/conta">Minha conta</Link><Link href="/trocas">Trocas e devoluções</Link><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link><Link href="/privacidade/solicitacoes">Direitos sobre seus dados</Link><PreferenciasCookies /><a href={contato.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></div>
         <IdentificacaoEmpresa empresa={dadosEmpresa(l)} />
-        <p className="legal-line">© {new Date().getFullYear()} {l.nome}. Todos os direitos reservados. Desenvolvido por <a href="https://nexora13-eight.vercel.app/" target="_blank" rel="noopener noreferrer">Nexora ↗</a>.</p>
+        <p className="legal-line">© {new Date().getFullYear()} {l.nome}. Todos os direitos reservados. Desenvolvido por <a href="https://nexora13-eight.vercel.app/" target="_blank" rel="noopener noreferrer">ChromaSync ↗</a>.</p>
         {process.env.LOJA_PUBLICADA !== '1' && <aside className="aviso-exemplo" aria-label="Aviso">Loja em montagem: produtos e preços de exemplo.</aside>}
       </div></footer>
     </body></html>
