@@ -543,9 +543,9 @@ main { flex: 1; }
 .menu-modelos > ul > li > button[aria-expanded=true] { border-bottom-color:#fff; }
 .menu-modelos-painel { position:absolute; top:100%; left:3%; right:3%; display:grid; grid-template-columns:minmax(180px,24%) 1fr; color:#000; background:#fff; border-radius:0 0 12px 12px; overflow:hidden; box-shadow:0 16px 40px #0002; z-index:3; max-height:calc(100svh - 160px); overflow-y:auto; }
 .menu-modelos-lateral { background:#f3f3f3; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:36px; }
-.hd .menu-modelos-lateral a, .menu-modelos-lateral button { color:#333; background:none; border:0; text-align:left; font:inherit; font-size:14px; min-height:36px; text-decoration:none; text-transform:none; letter-spacing:0; padding:0; cursor:pointer; }
+.hd .menu-modelos-lateral a { color:#333; background:none; border:0; text-align:left; font:inherit; font-size:14px; min-height:36px; text-decoration:none; text-transform:none; letter-spacing:0; padding:0; cursor:pointer; }
 .menu-modelos-lateral strong { margin-bottom:12px; }
-.menu-modelos-conteudo { position:relative; padding:40px; }
+.menu-modelos-conteudo { position:relative; padding:40px 40px 20px; }
 .menu-modelos-fotos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
 .hd .menu-modelos-fotos a { position:relative; display:block; padding:0; min-height:0; border:0; border-radius:8px; overflow:hidden; color:#fff; text-decoration:none; }
 .menu-modelos-fotos img { width:100%; aspect-ratio:3/4; height:auto; object-fit:cover; object-position:center top; }
@@ -678,9 +678,7 @@ main { flex: 1; }
 .menu-modelos > ul > li > button { position: relative; border-bottom-color: transparent !important; }
 .menu-modelos > ul > li > button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
 .menu-modelos > ul > li > button:hover::after, .menu-modelos > ul > li > button:focus-visible::after, .menu-modelos > ul > li > button[aria-expanded=true]::after { transform: scaleX(1); }
-.menu-modelos-lateral button { text-align: left; }
-.menu-modelos-lateral button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 5px; font-weight: 700; }
-.menu-modelos-conteudo > .menu-ver-categoria { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.hd .menu-modelos-lateral a:hover, .hd .menu-modelos-lateral a[data-ativa] { text-decoration: underline; text-underline-offset: 5px; font-weight: 700; }
 .menu-subdivisao { padding-left: 12px; }
 @media(prefers-reduced-motion: reduce) {
   .hd-bar, #conteudo > *, .campanha-fotos, .editorial-campanha .editorial-copy, .menu-modelos-painel, .hd-busca, .gaveta-painel, .menu-modelos-fotos > a { animation: none; }
@@ -776,3 +774,43 @@ main .sec-h { margin-bottom:36px; gap:28px; }
   .capa3-fotos img:not(:first-child) { display: none; }
   .capa3-txt { padding: 40px 0 44px; }
 }
+
+/* Abertura do site, no ritmo da Heel: a marca se forma, a barra enche e a cortina sobe. */
+.abertura { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #0D0D0D; color: #fff; pointer-events: none; animation: abertura-sair .75s cubic-bezier(.76, 0, .24, 1) 1.65s forwards; }
+.abertura-conteudo { width: min(420px, 70vw); display: grid; justify-items: center; gap: 26px; animation: abertura-recuar .4s ease-in 1.55s forwards; }
+.abertura svg { width: 100%; height: auto; display: block; overflow: visible; }
+.abertura-letra { transform: translateY(84px); animation: abertura-subir .7s cubic-bezier(.22, .61, .36, 1) forwards; }
+.abertura-flecha { opacity: 0; animation: abertura-subir .55s cubic-bezier(.22, .61, .36, 1) forwards; }
+.abertura-flecha.f1 { transform: translate(-46px, 41px); }
+.abertura-flecha.f2 { transform: translate(46px, 41px); }
+.abertura-man { opacity: 0; transform: translateX(18px); animation: abertura-subir .6s cubic-bezier(.22, .61, .36, 1) .8s forwards; }
+.abertura-barra { display: block; width: 120px; height: 2px; background: rgba(255,255,255,.2); overflow: hidden; }
+.abertura-barra > span { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; animation: abertura-encher 1.15s cubic-bezier(.65, 0, .35, 1) .35s forwards; }
+@keyframes abertura-subir { to { opacity: 1; transform: none; } }
+@keyframes abertura-encher { to { transform: scaleX(1); } }
+@keyframes abertura-recuar { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes abertura-sair { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* Textos da capa: o título sobe palavra por palavra; depois entram o texto e os links. */
+.capa3 { --espera: .1s; }
+.abertura ~ main .capa3 { --espera: 2s; }
+.capa3-palavra { display: inline-block; clip-path: inset(-20% -1em -6% -1em); animation: capa-soltar .01s linear calc(var(--espera) + var(--i) * .07s + .8s) both; }
+.capa3-palavra > span { display: inline-block; animation: capa-palavra .8s cubic-bezier(.16, 1, .3, 1) calc(var(--espera) + var(--i) * .07s) both; }
+.capa3-txt > p { animation: capa-texto .7s ease-out calc(var(--espera) + .45s) both; }
+.capa3-links a { animation: capa-texto .7s ease-out calc(var(--espera) + .6s) both; }
+.capa3-links a + a { animation-delay: calc(var(--espera) + .7s); }
+.capa3-fotos img { animation: capa-foto 1.6s cubic-bezier(.16, 1, .3, 1) calc(var(--espera) - .1s) both; }
+@keyframes capa-palavra { from { transform: translateY(115%); } to { transform: none; } }
+@keyframes capa-soltar { from { clip-path: inset(-20% -1em -6% -1em); } to { clip-path: inset(-1em); } }
+@keyframes capa-texto { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes capa-foto { from { transform: scale(1.06); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .abertura { display: none; }
+  .capa3-palavra, .capa3-palavra > span, .capa3-txt > p, .capa3-links a, .capa3-fotos img { animation: none; }
+}
+@media print { .abertura { display: none; } }
+
+/* Rolagem suave (RolagemSuave.tsx) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }

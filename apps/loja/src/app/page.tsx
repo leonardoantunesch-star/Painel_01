@@ -1,4 +1,5 @@
 import { categoriasLoja } from '@/lib/categorias';
+import { Fragment, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { catalogo, loja, vitrine } from '@/lib/dados';
 import { CardProduto } from '@/components/CardProduto';
@@ -56,7 +57,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           <Foto f={F.capaCaramelo} sizes="34vw" />
         </div>
         <div className="capa3-txt">
-          <h1 id="h1">{v.capa.titulo}</h1>
+          {/* Cada palavra sobe de trás da linha, uma depois da outra. O espaço fica fora do <span> para o leitor de tela. */}
+          <h1 id="h1">{v.capa.titulo.trim().split(/\s+/).map((p, i) => <Fragment key={i}>{i > 0 && ' '}<span className="capa3-palavra" style={{ '--i': i } as CSSProperties}><span>{p}</span></span></Fragment>)}</h1>
           {v.capa.subtitulo && <p>{v.capa.subtitulo}</p>}
           <div className="capa3-links">
             <Link href={v.capa.link1}>{v.capa.botao1}</Link>

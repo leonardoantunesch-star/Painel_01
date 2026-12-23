@@ -12,6 +12,8 @@ import { idAnalytics } from '@/lib/medicao';
 import { BotaoSacola } from '@/components/Sacola';
 import { AntesRodape } from '@/components/AntesRodape';
 import { fotoVitrine } from '@/lib/fotos-vitrine';
+import { Abertura } from '@/components/Abertura';
+import { RolagemSuave } from '@/components/RolagemSuave';
 import { Cabecalho } from '@/components/Cabecalho';
 import { LogoCompleta, Monograma } from '@/components/Marca';
 
@@ -40,6 +42,8 @@ export default async function Root({ children }: { children: React.ReactNode }) 
   const temOferta = ps.some((p) => p.precoPromo);
   return (
     <html lang="pt-BR"><body>
+      <Abertura />
+      <Suspense fallback={null}><RolagemSuave /></Suspense>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
 
       <Suspense fallback={null}><Cabecalho avisos={v.avisos} cats={cats} temOferta={temOferta} gruposMenu={gruposMenu}
