@@ -814,3 +814,19 @@ main .sec-h { margin-bottom:36px; gap:28px; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Menu do topo: zoom leve na foto com o mouse por cima (ou com o foco do teclado). */
+.menu-modelos-painel .menu-modelos-fotos img { transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) { .menu-modelos-painel .menu-modelos-fotos a:hover img { transform: scale(1.05); } }
+.menu-modelos-painel .menu-modelos-fotos a:focus-visible img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .menu-modelos-painel .menu-modelos-fotos img { transition: none; transform: none !important; } }
+
+/* Abertura no celular: a barra do Safari flutua sobre a página, e a cortina (position: fixed) não chega atrás dela.
+   Enquanto a cortina está parada, a página fica escondida e o fundo todo fica preto; quando ela sobe, a página aparece. */
+@media (max-width: 1080px) and (prefers-reduced-motion: no-preference) {
+  html:has(.abertura) { animation: abertura-fundo 1.85s step-end; }
+  body:has(.abertura) { animation: abertura-esconde 1.85s step-end; }
+  .abertura { visibility: visible; }
+}
+@keyframes abertura-fundo { from { background-color: #0D0D0D; } to { background-color: #fff; } }
+@keyframes abertura-esconde { from { visibility: hidden; } to { visibility: visible; } }

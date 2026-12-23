@@ -1,6 +1,6 @@
 import { categoriasLoja } from '@/lib/categorias';
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { contato, whatsappUrl } from '@/lib/contato';
 import { loja, catalogo, vitrine } from '@/lib/dados';
@@ -18,6 +18,8 @@ import { Cabecalho } from '@/components/Cabecalho';
 import { LogoCompleta, Monograma } from '@/components/Marca';
 
 export const dynamic = 'force-dynamic';
+// Barra do navegador no celular em preto, igual ao topo da loja.
+export const viewport: Viewport = { themeColor: '#000000' };
 export async function generateMetadata(): Promise<Metadata> {
   const l = await loja();
   return { title: { default: `${l.nome}${l.cidade ? ' · ' + l.cidade : ''}`, template: `%s · ${l.nome}` }, description: `Moda masculina da ${l.nome}${l.cidade ? ' em ' + l.cidade : ''}. Consulte a entrega pelo CEP. Frete econômico grátis acima de R$ 350 e 5% OFF no Pix.`, robots: process.env.LOJA_PUBLICADA === '1' ? undefined : { index: false, follow: false } };
