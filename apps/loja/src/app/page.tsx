@@ -79,16 +79,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
 
       <Fileira id="destaques" titulo={v.destaques.titulo} texto={v.destaques.texto} ps={destaques} novos={novos} verTudo="/?todas=1" />
 
-
-      <section className="editoriais-estilo wrap" aria-label="Inspirações para vestir">
-        <Link href="/?estilo=dia-a-dia" prefetch={false} aria-label="Estilo para o dia a dia — ver camisetas, bermudas e shorts">
-          <img src="/editorial/dia-a-dia-natural-768.webp" srcSet="/editorial/dia-a-dia-natural-480.webp 480w, /editorial/dia-a-dia-natural-768.webp 768w" sizes="(max-width: 600px) 100vw, 50vw" alt="Modelo com camiseta azul Heel Clothing. Estilo para o dia a dia." width={960} height={1280} loading="lazy" decoding="async" />
-        </Link>
-        <Link href="/?estilo=para-sair" prefetch={false} aria-label="Pronto para sair — ver camisas, polos e calças">
-          <img src="/editorial/pronto-para-sair-natural-768.webp" srcSet="/editorial/pronto-para-sair-natural-480.webp 480w, /editorial/pronto-para-sair-natural-768.webp 768w" sizes="(max-width: 600px) 100vw, 50vw" alt="Modelo com polo laranja. Pronto para sair." width={960} height={1280} loading="lazy" decoding="async" />
-        </Link>
-      </section>
-
       <section className="novidades-convite wrap" aria-labelledby="h-novidades-convite">
         <img src="/vitrine/azul-frente-1080.webp" alt="Modelo com camiseta azul da Eder Modas" width={1080} height={1350} loading="lazy" />
         <div className="novidades-convite-caixa">
